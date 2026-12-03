@@ -1,0 +1,344 @@
+<title>Phong cách app Viomni</title>
+<!-- Mẫu đủ khối, duyệt 25/11. Nguồn: kit/mau-da-duyet.src.html → node build.mjs mau-da-duyet.src.html mau-da-duyet.html.
+     Trái = bản TRƯỚC 25/11 (lớp .o, lịch sử). Phải = phong cách đang chạy, vẽ theo code origin/main (lớp .p) — chép khối từ bên phải.
+     27/11: dựng lại theo kit đồng bộ code (tab icon đặc + nhãn, chấm đỏ không số, Ứng dụng lưới 4 cột, đầu nhóm HOA, Tối đen). -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>{{KIT}}</style>
+
+{{ICONS}}
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Viomni · App mobile</span>
+    <h1>Kính cho thanh điều hướng, nền đặc cho nội dung</h1>
+    <p class="lede">Kính chỉ ở thanh tab, thanh trên khi cuộn, thanh chọn nhiều. Đang chọn màu mực. Huy hiệu là chấm đỏ.</p>
+  </header>
+
+  <section aria-label="So sánh">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Chọn màn">
+        <button type="button" data-screen="apps" aria-pressed="false">Ứng dụng</button>
+        <button type="button" data-screen="don" aria-pressed="true">Đơn hàng</button>
+        <button type="button" data-screen="thu" aria-pressed="false">Ghi thu</button>
+        <button type="button" data-screen="kho" aria-pressed="false">Kho</button>
+        <button type="button" data-screen="ct" aria-pressed="false">Chi tiết đơn</button>
+      </div>
+      <div class="seg" role="group" aria-label="Chế độ màu">
+        <button type="button" data-th="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-th="dark" aria-pressed="false">Tối</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- ============ HIỆN TẠI ============ -->
+      <div class="col">
+        <span class="tag old"><i></i>Trước 25/11</span>
+        <div class="ph-hold"><div class="phone o">
+          <div class="island"></div><div class="home"></div>
+          <!-- Đơn hàng -->
+          <div class="scr" data-s="don">
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll">
+              <div class="hdr"><div class="brand"><svg class="i" style="width:30px;height:24px;color:var(--a-blue)"><use href="#i-v"/></svg><span>Vi<b>omni</b></span></div><div class="gbtn"><svg class="i"><use href="#i-bell"/></svg></div></div>
+              <div class="search"><svg class="i"><use href="#i-search"/></svg>Tìm khách, mã đơn</div>
+              <div class="gseg"><span class="on">Cần thu 4</span><span>Đang xử lý</span><span>Tất cả</span></div>
+              <div class="card sum"><span>Còn phải thu</span><span class="v tnum">512.000.000đ</span></div>
+              <div class="sec">Tuần này</div>
+              <div class="card">
+                <div class="row"><div class="l"><div class="n">Phạm Minh Đức</div><div class="s">DH-2611-014 · 5 cây: KAWAI BL-71, YAMAHA W106…</div></div><div class="r"><div class="tnum">203.500.000đ</div><div class="st blue">Thu một phần</div></div></div>
+                <div class="row"><div class="l"><div class="n">Lê Thu Hà</div><div class="s">DH-2611-012 · 1 cây: YAMAHA U2H · 2455019</div></div><div class="r"><div class="tnum">58.000.000đ</div><div class="st amb">Chưa thu</div></div></div>
+                <div class="row"><div class="l"><div class="n">Trường Mầm non Hoa Sen</div><div class="s">DH-2611-010 · 3 cây</div></div><div class="r"><div class="tnum">186.000.000đ</div><div class="st blue">Thu một phần</div></div></div>
+              </div>
+              <div class="sec">Trước đó</div>
+              <div class="card"><div class="row"><div class="l"><div class="n">Nguyễn Hoàng Long</div><div class="s">DH-2610-087 · 2 cây</div></div><div class="r"><div class="tnum">64.500.000đ</div><div class="st amb">Chưa thu</div></div></div></div>
+            </div>
+            <div class="fab"><svg class="i"><use href="#i-plus"/></svg></div>
+            <div class="tabs"><span><svg class="i"><use href="#i-inbox"/></svg>Hộp thư</span><span class="on"><svg class="i"><use href="#i-order"/></svg>Đơn hàng</span><span><svg class="i"><use href="#i-box"/></svg>Kho</span><span><svg class="i"><use href="#i-task"/></svg>Việc</span><span><svg class="i"><use href="#i-grid"/></svg>Thêm</span></div>
+          </div>
+          <!-- Ghi thu -->
+          <div class="scr" data-s="thu" hidden>
+            <div class="scrim"></div>
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="t">Ghi thu<small>DH-2611-014</small></div>
+              <div class="big tnum">203.500.000đ<small>còn phải thu 203.500.000đ</small></div>
+              <div class="chips"><span>Tiền mặt</span><span class="on">Chuyển khoản</span><span>Thẻ</span><span>Khác</span></div>
+              <div class="card"><div class="kv"><span>Ngày thu</span><span>Hôm nay, 12/11 ›</span></div><div class="kv"><span>Ghi chú</span><span>Thêm ›</span></div></div>
+              <div class="cta">Ghi thu</div>
+            </div>
+          </div>
+          <!-- Kho -->
+          <div class="scr" data-s="kho" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll">
+              <div class="hdr"><div class="brand"><svg class="i" style="width:30px;height:24px;color:var(--a-blue)"><use href="#i-v"/></svg><span>Vi<b>omni</b></span></div><div class="gbtn"><svg class="i"><use href="#i-bell"/></svg></div></div>
+              <div class="search"><svg class="i"><use href="#i-search"/></svg><span style="flex:1">Tìm serial, model</span><svg class="i" style="color:var(--a-ink)"><use href="#i-filter"/></svg></div>
+              <div class="card"><div class="stats tnum"><div><b>4 cây</b><span>Còn bán</span></div><div><b>102.900.000đ</b><span>Niêm yết</span></div><div><b>1 cây</b><span>Tồn lâu</span></div></div><div class="kv"><span>Vốn</span><span class="tnum" style="color:var(--a-ink);font-weight:600">69.223.643đ</span></div></div>
+              <div class="gseg"><span class="on">Còn bán 4</span><span>Đã có khách 0</span></div>
+              <div class="sec"><span>Piano Upright cũ · 2 cây</span><span class="link">Chọn</span></div>
+              <div class="card">
+                <div class="row"><div class="l"><div class="n" style="font-weight:600">YAMAHA U3H</div><div class="s"><span class="serial">2076942</span> · Ep 61 · 87 ngày</div></div><div class="r"><div class="tnum" style="font-weight:600">35.500.000đ</div><div class="st gray">Chưa kiểm</div></div></div>
+                <div class="row"><div class="l"><div class="n" style="font-weight:600">YAMAHA U1H</div><div class="s"><span class="serial">4410023</span> · Ep 61 · <span style="color:var(--a-amber-ink)">194 ngày</span></div></div><div class="r"><div class="tnum" style="font-weight:600">28.900.000đ</div><div class="st gray">Chưa kiểm</div></div></div>
+              </div>
+              <div class="sec">Piano điện cũ · 2 cây</div>
+              <div class="card">
+                <div class="row"><div class="l"><div class="n" style="font-weight:600">KAWAI CA48A</div><div class="s"><span class="serial">K880102</span> · Hmn 12 · 23 ngày</div></div><div class="r"><div class="tnum" style="font-weight:600">17.500.000đ</div><div class="st amb">Lỗi</div></div></div>
+                <div class="row"><div class="l"><div class="n" style="font-weight:600">ROLAND HP704</div><div class="s"><span class="serial">R2230981</span> · Hmn 12 · 23 ngày</div></div><div class="r"><div class="tnum" style="font-weight:600">21.000.000đ</div><div class="st gray">Chưa kiểm</div></div></div>
+              </div>
+            </div>
+            <div class="tabs"><span><svg class="i"><use href="#i-inbox"/></svg>Hộp thư</span><span><svg class="i"><use href="#i-order"/></svg>Đơn hàng</span><span class="on"><svg class="i"><use href="#i-box"/></svg>Kho</span><span><svg class="i"><use href="#i-task"/></svg>Việc</span><span><svg class="i"><use href="#i-grid"/></svg>Thêm</span></div>
+          </div>
+          <!-- Ứng dụng -->
+          <div class="scr" data-s="apps" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll" style="padding-bottom:40px">
+              <div class="atop">
+                <div class="comp"><span class="bdg"><svg class="i"><use href="#i-v"/></svg></span><div><small>Viomni</small><b>Công ty TNP</b></div><svg class="i" style="width:16px;height:16px;color:var(--a-muted)"><use href="#i-updown"/></svg></div>
+                <div class="acts"><span class="gbtn"><svg class="i"><use href="#i-bell"/></svg></span><span class="av">Đ</span></div>
+              </div>
+              <div class="greet"><b>Xin chào, Đức</b><span>Chọn không gian làm việc để bắt đầu</span></div>
+              <div class="agrid">
+                <div class="atile c-home"><div class="aico"><svg class="i"><use href="#i-house"/></svg></div><b>Bàn làm việc</b><span class="sub">Tổng quan · Việc bán hàng · Nhắc việc</span></div>
+                <div class="atile c-sales"><div class="aico"><svg class="i"><use href="#i-bag"/></svg><span class="ocnt">5</span></div><b>Bán hàng</b><span class="sub">Hộp thư · Khách hàng · Tiềm năng</span></div>
+                <div class="atile c-stock"><div class="aico"><svg class="i"><use href="#i-box"/></svg></div><b>Kho</b><span class="sub">Hàng sắp về · Tồn kho · Giữ hàng</span></div>
+                <div class="atile c-work"><div class="aico"><svg class="i"><use href="#i-task"/></svg><span class="ocnt">3</span></div><b>Công việc</b><span class="sub">Dự án · Việc lưu trữ · Tài liệu</span></div>
+                <div class="atile c-fin"><div class="aico"><svg class="i"><use href="#i-wallet"/></svg></div><b>Tài chính</b><span class="sub">Sổ chi phí · Tổng hợp · Hàng sắp về</span></div>
+                <div class="atile c-hr"><div class="aico"><svg class="i"><use href="#i-users"/></svg></div><b>Nhân sự</b><span class="sub">Bảng công · Đơn từ · KPI</span></div>
+                <div class="atile c-sys"><div class="aico"><svg class="i"><use href="#i-gear"/></svg></div><b>Hệ thống</b><span class="sub">Cài đặt · Nhật ký · Nhân viên</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- Chi tiết đơn -->
+          <div class="scr" data-s="ct" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll" style="padding-bottom:40px">
+              <div class="navd"><span class="gbtn"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></span><span class="t">Phạm Minh Đức</span><span></span></div>
+              <div class="card dsum" style="margin-top:6px"><div class="top"><b>2/5 cây xong</b><span class="c tnum">còn 203.500.000đ</span></div><small>DH-2611-014</small>
+                <div class="prog"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span></div></div>
+              <div class="sec">Cần xem</div>
+              <div class="card"><div class="drow"><svg class="i alert"><use href="#i-alert"/></svg><div class="l"><div class="n">KAWAI BL-71 1452098</div><div class="s">Nứt bảng cộng hưởng góc trái — Bảo</div></div><span class="sc tnum" style="color:var(--a-amber-ink)">6/10</span></div></div>
+              <div class="sec">Ở xưởng</div>
+              <div class="card"><div class="drow"><div class="l"><div class="n">YAMAHA W106 W3006104</div><div class="s">Bộ phím · Hoàng · hạn 15/11</div></div><span class="sc tnum" style="color:var(--a-amber-ink)">8/10</span></div></div>
+              <div class="sec">Sẵn sàng giao</div>
+              <div class="card"><div class="drow"><div class="l"><div class="n">YAMAHA U3H 2810452</div><div class="s">Kho chính · Dãy B</div></div><span class="sc tnum" style="color:var(--a-blue)">10/10</span></div></div>
+              <div class="sec">Chưa vào xưởng</div>
+              <div class="card"><div class="drow"><div class="l"><div class="n">YAMAHA U1H 1873311</div><div class="s">Nguyên thùng · JP-2610</div></div></div></div>
+              <div class="sec">Đã giao</div>
+              <div class="card"><div class="drow"><div class="l"><div class="n">KAWAI KS-2F 2210744</div><div class="s">05/11</div></div></div></div>
+              <div class="card" style="margin-top:14px"><div class="kv"><span>Tổng đơn</span><span class="tnum">303.500.000đ</span></div><div class="kv"><span>Đã thu</span><span class="tnum">100.000.000đ</span></div></div>
+            </div>
+          </div>
+        </div></div>
+        <ul class="pts bad" data-pts="o"></ul>
+      </div>
+
+      <!-- ============ ĐỀ XUẤT ============ -->
+      <div class="col">
+        <span class="tag new"><i></i>Đang chạy</span>
+        <div class="ph-hold"><div class="phone p">
+          <div class="island"></div><div class="home"></div>
+          <!-- Đơn hàng -->
+          <div class="scr" data-s="don" id="p-don">
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll">
+              <div class="hdr"><span class="ttl2">Đơn hàng</span><span class="ibtn" aria-label="Thông báo"><svg class="i"><use href="#i-bell"/></svg><i class="ndot"></i></span></div>
+              <div class="sf"><svg class="i"><use href="#i-search"/></svg><span class="sp">Tìm khách, mã đơn</span></div>
+              <div class="seg2"><span class="on">Cần thu<em class="chipn">4</em></span><span>Đang xử lý</span><span>Tất cả</span></div>
+              <div class="hero"><span class="lb"><span>Còn phải thu</span><span>4 đơn</span></span><span class="v tnum">512.000.000đ</span></div>
+              <div class="hdr2">Tuần này</div>
+              <div class="grp">
+                <div class="r"><span class="n">Phạm Minh Đức</span><span class="amt tnum">203.500.000đ</span><span class="s">DH-2611-014 · 5 cây</span><span class="pill blue">Thu một phần</span></div>
+                <div class="r"><span class="n">Lê Thu Hà</span><span class="amt tnum">58.000.000đ</span><span class="s">DH-2611-012 · 1 cây</span><span class="pill amb">Chưa thu</span></div>
+                <div class="r"><span class="n">Trường Mầm non Hoa Sen</span><span class="amt tnum">186.000.000đ</span><span class="s">DH-2611-010 · 3 cây</span><span class="pill blue">Thu một phần</span></div>
+              </div>
+              <div class="hdr2">Trước đó</div>
+              <div class="grp">
+                <div class="r"><span class="n">Nguyễn Hoàng Long</span><span class="amt tnum">64.500.000đ</span><span class="s">DH-2610-087 · 2 cây</span><span class="pill amb">Chưa thu</span></div>
+              </div>
+            </div>
+            <div class="fab" aria-label="Tạo đơn"><svg class="i"><use href="#i-plus"/></svg></div>
+            <div class="tabs"><span><i class="ti"><svg class="tb"><use href="#t-chat"/></svg><i class="ndot"></i></i>Hộp thư</span><span class="on"><i class="ti"><svg class="tb"><use href="#t-receipt-f"/></svg></i>Đơn hàng</span><span><i class="ti"><svg class="tb"><use href="#t-package"/></svg></i>Kho</span><span><i class="ti"><svg class="tb"><use href="#t-check"/></svg></i>Việc</span><span><i class="ti"><svg class="tb"><use href="#t-grid"/></svg></i>Tất cả</span></div>
+          </div>
+          <!-- Ghi thu -->
+          <div class="scr" data-s="thu" hidden>
+            <div class="under" data-clone="p-don"></div>
+            <div class="dim"></div>
+            <div class="sheet" id="p-sheet">
+              <div class="grab"></div>
+              <div class="shd"><div class="ttl">Ghi thu<small>DH-2611-014</small></div><button type="button" class="close" aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button></div>
+              <div class="amtbox"><span class="v tnum">203.500.000đ</span><small class="tnum">còn phải thu 203.500.000đ</small></div>
+              <div class="pm" role="group" aria-label="Hình thức">
+                <button type="button" aria-pressed="false">Tiền mặt</button><button type="button" aria-pressed="true">Chuyển khoản</button><button type="button" aria-pressed="false">Thẻ</button><button type="button" aria-pressed="false">Khác</button>
+              </div>
+              <div class="grp">
+                <div class="kv"><span>Ngày thu</span><span class="val">Hôm nay, 12/11<svg class="i"><use href="#i-chev"/></svg></span></div>
+                <div class="kv"><span>Ghi chú</span><span class="val">Thêm<svg class="i"><use href="#i-chev"/></svg></span></div>
+              </div>
+              <button type="button" class="bigbtn">Ghi thu</button>
+            </div>
+          </div>
+          <!-- Kho -->
+          <div class="scr" data-s="kho" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll">
+              <div class="hdr"><span class="ttl2">Kho</span><span class="ibtn" aria-label="Thông báo"><svg class="i"><use href="#i-bell"/></svg></span></div>
+              <div class="sf"><svg class="i"><use href="#i-search"/></svg><span class="sp">Tìm serial, model</span><svg class="i flt"><use href="#i-filter"/></svg></div>
+              <div class="hero" style="margin-top:14px">
+                <span class="lb">Niêm yết</span><span class="v tnum">102.900.000đ</span>
+                <div class="stat3 tnum"><div><b>69.223.643đ</b><span>Vốn</span></div><div><b>4 cây</b><span>Còn bán</span></div><div><b class="warn">1 cây</b><span>Tồn lâu</span></div></div>
+              </div>
+              <div class="seg2"><span class="on">Còn bán<em>4</em></span><span>Đã có khách<em>0</em></span></div>
+              <div class="hdr2" style="padding-top:4px"><span>Piano Upright cũ · 2</span><span class="act">Chọn</span></div>
+              <div class="grp">
+                <div class="r"><span class="n">YAMAHA U3H</span><span class="amt tnum">35.500.000đ</span><span class="s tnum">2076942 · 87 ngày</span><span class="pill gray">Chưa kiểm</span></div>
+                <div class="r"><span class="n">YAMAHA U1H</span><span class="amt tnum">28.900.000đ</span><span class="s tnum">4410023 · <span class="warn">194 ngày</span></span><span class="pill gray">Chưa kiểm</span></div>
+              </div>
+              <div class="hdr2"><span>Piano điện cũ · 2</span></div>
+              <div class="grp">
+                <div class="r"><span class="n">KAWAI CA48A</span><span class="amt tnum">17.500.000đ</span><span class="s tnum">K880102 · 23 ngày</span><span class="pill red">Lỗi</span></div>
+                <div class="r"><span class="n">ROLAND HP704</span><span class="amt tnum">21.000.000đ</span><span class="s tnum">R2230981 · 23 ngày</span><span class="pill gray">Chưa kiểm</span></div>
+              </div>
+            </div>
+            <div class="tabs"><span><i class="ti"><svg class="tb"><use href="#t-chat"/></svg><i class="ndot"></i></i>Hộp thư</span><span><i class="ti"><svg class="tb"><use href="#t-receipt"/></svg></i>Đơn hàng</span><span class="on"><i class="ti"><svg class="tb"><use href="#t-package-f"/></svg></i>Kho</span><span><i class="ti"><svg class="tb"><use href="#t-check"/></svg></i>Việc</span><span><i class="ti"><svg class="tb"><use href="#t-grid"/></svg></i>Tất cả</span></div>
+          </div>
+          <!-- Ứng dụng (apps_page.dart): gọn trong 390×844, không cuộn -->
+          <div class="scr" data-s="apps" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll" style="padding-bottom:0;overflow:hidden">
+              <div class="atop">
+                <span class="comp" role="button" aria-label="Đổi công ty">Công ty Mẫu<svg class="i"><use href="#i-updown"/></svg></span>
+                <div class="acts"><span class="ibtn" aria-label="Thông báo, có mới"><svg class="i"><use href="#i-bell"/></svg><i class="ndot"></i></span><span class="av" aria-label="Tài khoản">A</span></div>
+              </div>
+              <div class="hi">Xin chào, An</div>
+              <div class="today tnum"><div><b class="hot">5</b><span>Tin chưa đọc</span></div><div><b>3</b><span>Việc hôm nay</span></div><div><b class="hot">2</b><span>Quá hạn</span></div></div>
+              <div class="hdr2">Ứng dụng</div>
+              <div class="apgrid">
+                <div class="ap c-home"><span class="sq"><svg class="i"><use href="#i-house"/></svg></span><span>Bàn làm việc</span></div>
+                <div class="ap c-sales"><span class="sq"><svg class="i"><use href="#i-bag"/></svg><i class="ndot"></i></span><span>Bán hàng</span></div>
+                <div class="ap c-stock"><span class="sq"><svg class="i"><use href="#i-box"/></svg></span><span>Kho</span></div>
+                <div class="ap c-work"><span class="sq"><svg class="i"><use href="#i-task"/></svg><i class="ndot"></i></span><span>Công việc</span></div>
+                <div class="ap c-fin"><span class="sq"><svg class="i"><use href="#i-wallet"/></svg></span><span>Tài chính</span></div>
+                <div class="ap c-hr"><span class="sq"><svg class="i"><use href="#i-users"/></svg></span><span>Nhân sự</span></div>
+                <div class="ap c-sys"><span class="sq"><svg class="i"><use href="#i-gear"/></svg></span><span>Hệ thống</span></div>
+              </div>
+            </div>
+            <div class="sf" style="position:absolute;left:16px;right:16px;bottom:34px"><svg class="i"><use href="#i-search"/></svg><span class="sp">Tìm ứng dụng, màn</span></div>
+          </div>
+          <!-- Chi tiết đơn -->
+          <div class="scr" data-s="ct" hidden>
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll" style="padding-bottom:44px">
+              <div class="navd"><span class="back" aria-label="Quay lại"><svg class="i"><use href="#i-chevron-left"/></svg></span><span class="t">Phạm Minh Đức<small>DH-2611-014</small></span><span></span></div>
+              <div class="hero">
+                <span class="lb"><span>Còn phải thu</span><span>2/5 cây xong</span></span><span class="v tnum">203.500.000đ</span>
+                <div class="prog"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span></div>
+                <div class="dstat tnum"><div><b>303.500.000đ</b><span>Tổng đơn</span></div><div><b>100.000.000đ</b><span>Đã thu</span></div></div>
+              </div>
+              <div class="hdr2">Cần xem</div>
+              <div class="grp"><div class="r"><span class="n"><span class="lead"><svg class="i"><use href="#i-alert"/></svg>KAWAI BL-71</span></span><span class="pill amb tnum">6/10</span><span class="s tnum" style="grid-column:1/-1">1452098 · Nứt bảng cộng hưởng</span></div></div>
+              <div class="hdr2">Ở xưởng</div>
+              <div class="grp"><div class="r"><span class="n">YAMAHA W106</span><span class="pill amb tnum">8/10</span><span class="s tnum" style="grid-column:1/-1">W3006104 · Bộ phím · hạn 15/11</span></div></div>
+              <div class="hdr2">Sẵn sàng giao</div>
+              <div class="grp"><div class="r"><span class="n">YAMAHA U3H</span><span class="pill blue tnum">10/10</span><span class="s tnum" style="grid-column:1/-1">2810452 · Kho chính · Dãy B</span></div></div>
+              <div class="hdr2">Chưa vào xưởng</div>
+              <div class="grp"><div class="r"><span class="n">YAMAHA U1H</span><span></span><span class="s tnum" style="grid-column:1/-1">1873311 · Nguyên thùng</span></div></div>
+              <div class="hdr2">Đã giao</div>
+              <div class="grp"><div class="r"><span class="n">KAWAI KS-2F</span><span class="pill gray tnum">05/11</span><span class="s tnum" style="grid-column:1/-1">2210744</span></div></div>
+            </div>
+          </div>
+        </div></div>
+        <ul class="pts good" data-pts="p"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-glass">
+    <h2 id="h-glass">Kính dùng ở đâu</h2>
+    <div class="two">
+      <div class="box">
+        <h3><i style="background:var(--ok)"></i>Giữ kính</h3>
+        <div class="chips">
+          <span class="chip"><svg class="i"><use href="#i-grid"/></svg>Thanh tab</span>
+          <span class="chip"><svg class="i"><use href="#i-top"/></svg>Thanh trên khi cuộn</span>
+          <span class="chip"><svg class="i"><use href="#i-sel"/></svg>Thanh chọn nhiều</span>
+        </div>
+      </div>
+      <div class="box">
+        <h3><i style="background:var(--bad)"></i>Đổi sang nền đặc</h3>
+        <div class="chips">
+          <span class="chip"><svg class="i"><use href="#i-btn"/></svg>Nút chính</span>
+          <span class="chip"><svg class="i"><use href="#i-plus"/></svg>Nút +</span>
+          <span class="chip"><svg class="i"><use href="#i-seg"/></svg>Thanh chọn</span>
+          <span class="chip"><svg class="i"><use href="#i-search"/></svg>Ô tìm</span>
+          <span class="chip"><svg class="i"><use href="#i-bell"/></svg>Chuông</span>
+          <span class="chip"><svg class="i"><use href="#i-sheet"/></svg>Sheet</span>
+          <span class="chip"><svg class="i"><use href="#i-menu"/></svg>Menu, popover</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sys">
+    <h2 id="h-sys">Hệ thống</h2>
+    <div class="kit">
+      <div class="box">
+        <span class="lbl">Nút</span>
+        <div class="stack">
+          <div class="brow"><button type="button" class="b fill">Ghi thu</button><small>1 nút / màn</small></div>
+          <div class="brow"><button type="button" class="b tint">Gửi báo giá</button><small>Phụ · mực 6%</small></div>
+          <div class="brow"><button type="button" class="b gray">Lưu nháp</button><small>Nhẹ</small></div>
+          <div class="brow"><button type="button" class="b plain">Xem tất cả</button><button type="button" class="b danger">Xóa đơn</button></div>
+        </div>
+      </div>
+      <div class="box">
+        <span class="lbl">Bo góc</span>
+        <div class="shapes">
+          <div><span style="border-radius:999px"></span>Nút</div>
+          <div><span style="border-radius:16px"></span>Nhóm 16</div>
+          <div><span style="border-radius:10px"></span>Ô nhập 10</div>
+          <div><span style="border-radius:6px;height:22px;margin-block:6px"></span>Nhãn 6</div>
+          <div><span style="border-radius:16px 16px 0 0;border-bottom:0"></span>Sheet 32</div>
+        </div>
+        <span class="lbl" style="margin-top:4px">Màu</span>
+        <div class="stack" style="gap:8px">
+          <div class="swatch"><i style="background:var(--a-blue-fill)"></i>Xanh Viomni: màu nhấn duy nhất</div>
+          <div class="swatch"><i style="background:var(--a-ink)"></i>Mực: đang chọn (tab, chip, núm)</div>
+          <div class="swatch"><i style="background:var(--a-dot);border-radius:50%;width:12px;height:12px;margin:8px"></i>Chấm đỏ: huy hiệu, không số</div>
+          <div class="chips" style="gap:6px"><span class="pill blue">Thu một phần</span><span class="pill amb">Chưa thu</span><span class="pill red">Lỗi</span><span class="pill gray">Chưa kiểm</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <span class="lbl">Cỡ chữ</span>
+        <div class="types">
+          <div><span class="tnum" style="font:var(--t-money-hero);letter-spacing:var(--t-money-hero-ls);line-height:1.2">512.000.000đ</span><code>32/700</code></div>
+          <div><span style="font:700 28px/1.2 var(--font);letter-spacing:-.02em">Đơn hàng</span><code>28/700</code></div>
+          <div><span style="font:700 20px/1.3 var(--font)">Ghi thu</span><code>20/700</code></div>
+          <div><span style="font:var(--t-list-title)">Phạm Minh Đức</span><code>15/600</code></div>
+          <div><span style="font:var(--t-caption);color:var(--a-muted)">DH-2611-014 · 5 cây</span><code>13</code></div>
+          <div><span style="font:var(--t-overline);color:var(--a-muted);text-transform:uppercase;letter-spacing:.05em">Tuần này</span><code>13/600 HOA</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-dec">
+    <h2 id="h-dec">Đã chốt</h2>
+    <div class="decide">
+      <div class="box"><span class="num">1</span><h3>Đang chọn màu mực</h3><p>Tab: icon đặc + nhãn mực, không viên nền. Xanh để dành cho hành động.</p></div>
+      <div class="box"><span class="num">2</span><h3>Huy hiệu là chấm đỏ</h3><p>Không ghi số ở điều hướng. Số chỉ ở chip trong thanh chọn.</p></div>
+      <div class="box"><span class="num">3</span><h3>Tối mặc định, nền đen</h3><p>Thẻ #1C1C1E, nút xanh đặc #2F6FE0, chữ xanh #5E9BFF.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>window.KIT_POINTS = {
+  don:  { o: ['Kính ở chuông, thanh chọn, nút +', 'Tổng tiền xám, nhỏ', 'Tab đang chọn là viên xanh'], p: ['Tên màn thay logo', 'Tab icon đặc + nhãn mực', 'Tổng tiền là số lớn nhất'] },
+  apps: { o: ['Thẻ to, nhiều chữ phụ', 'Huy hiệu ghi số', 'Chuông, tài khoản là vòng kính'], p: ['Lưới 4 cột ô 58 như iPhone', 'Chấm đỏ, không số', 'Ô tìm ghim đáy'] },
+  ct:   { o: ['Nút quay lại là kính đổ bóng', 'Còn phải thu chữ xám, nhỏ', 'Tổng đơn tách xuống cuối'], p: ['‹ xanh trơn, tên + mã đơn', 'Còn phải thu là số chính', 'Tổng đơn, đã thu ngay dưới'] },
+  thu:  { o: ['Sheet nền kính xám', 'Nút Ghi thu nhạt nhất', 'Chip chọn chỉ khác bóng'], p: ['Sheet nền đặc, ✕ tròn', 'Nút Ghi thu xanh đặc 48', 'Chip chọn nền mực'] },
+  kho:  { o: ['Số tiền chen cột hẹp', 'Thanh chọn kính dày', 'Serial gạch chấm'], p: ['Tên màn thay logo', 'Niêm yết là số chính', 'Lỗi đỏ, tồn lâu vàng'] }
+};</script>
+<script>{{KITJS}}</script>

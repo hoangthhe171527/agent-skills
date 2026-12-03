@@ -1,0 +1,185 @@
+# Nhật ký thay đổi — `uiux-web`
+
+Quy ước phiên bản (semver):
+- **MAJOR**: đổi luật Sàn, đổi hoặc xoá tên token, tên thẻ thành phần hay mã khuôn trang (K-số).
+- **MINOR**: thêm thành phần, khuôn, mẫu, gói ngành, token.
+- **PATCH**: sửa chữ, số, ví dụ.
+
+Nguồn sự thật là `references/*.md`. Trước khi đảo một quyết định, đọc `nghien-cuu/_quyet-dinh-gop.md`. Mỗi mục ghi rõ việc cần làm cho gói hoặc dự án, nếu có.
+
+## 2.1.0 — 2026-12-02
+
+MINOR: Nhập khẩu các cơ chế chống slop thế hệ mới, trung thực dữ liệu, phân mức can thiệp và thang chi phí sửa (tham khảo `unslop-anything`).
+
+### Thêm
+- `references/14-chong-slop.md`: mục §2b **Mẫu mặc định mới (New Default Slop)** (thẻ trắng viền xám 1px, icon ô vuông tint, 3 KPI vô nghĩa, tiêu đề nhóm HOA giãn); mở rộng §5 **Luật nội dung thật (Sàn)** cấm hiện lỗi tải như màn trống, cấm tính tổng từ 1 trang phân trang, cấm gắn nhãn "Trực tiếp" cho dữ liệu cache; nâng cấp §6 **Tự kiểm độ riêng** với **Che logo (Cover the logo)** và **Kiểm đối thủ (Neighbor test)**.
+- `references/12-quy-trinh.md`: bổ sung **Phân mức can thiệp (Triage: Nặng / Nhẹ / Đạt sẵn)** kèm 5 dòng định hướng cho ca Nặng và **Thang chi phí sửa (Fix-cost ladder)** ở Bước 7.
+- `references/11-cham-diem.md`: thêm dòng lỗi mức 4 (Sàn) cho sai sự thật dữ liệu ở §2; thêm 2 dòng bắt buộc **Hiệu năng cảm nhận** và **Chưa kiểm** trong khung báo cáo §7.
+- `SKILL.md`: cập nhật tóm tắt luật nội dung thật và tránh mẫu mặc định mới.
+
+## 2.0.0 — 2026-11-27
+
+Đợt đo và thử thật: token màu đo bằng script, line-height tiếng Việt đo bằng render, xác minh luật Fiori / Redwood, chạy đủ bước 8 trên 3 trang omni-flow, thang điểm 2, chụp đo sản phẩm ngành ở trang công khai, soát cuối. **MAJOR** vì thêm / nâng luật Sàn (mục đầu). Biên bản: `nghien-cuu/do-token-mau.md` · `do-line-height-vi.md` · `xac-minh-fiori-redwood.md` · `thu-nghiem-omni-flow-2711.md` · `do-san-pham-nganh-2711.md` · tự đánh giá `danh-gia-2.0.0.md`.
+
+### Đổi luật Sàn
+- **Sàn mới — line-height tiếng Việt** (05 §3, đo render · B): nhãn / ô một dòng bị cắt dọc (chiều cao cứng + `overflow: hidden` / ellipsis / `line-clamp`) cần line-height **≥ 1.4 (12px: 1.5)**; **CHỮ HOA dấu chồng không cắt dọc** (cần 1.4 → > 1.7 tuỳ phông) → `overflow-x: clip` (vẫn có `…`) hoặc `padding-block ≥ 0.25em`. Lý do Sàn: mất dấu đổi nghĩa (`ĐỘ` → `ĐÔ`) = mất nội dung (qđ 0a).
+- **Sàn cụ thể hoá WCAG 1.4.3** (06 §4 là nhà; 09, 14 chỉ trỏ về): `ink-muted` ≥ 4.5:1 trên **mọi** nền nó đứng (`bg`, `surface-*`, `fill`, `selected`, mọi `*-tint`); **không alpha trên chữ** (`/80`, `opacity` < 1, `color … / a`; miễn control vô hiệu, chữ đang mờ dần).
+- **Đồng bộ mức** (không phải luật mới): tiền viết tắt là Sàn ở mọi chương — 02b nay trỏ về 05 §8; 14 "chữ bị cắt" là Sàn khi chữ thiết yếu / control ra khỏi khung.
+- **Sàn trong chấm điểm** (qđ 29c thay 29a / 29b): còn lỗi Sàn → cổng **SỬA** (không giao) thay vì "trần 79"; mức 4 → **CHẶN**.
+
+### Thêm
+- **Thang điểm 2** (11 §3, qđ 29c): hai đầu ra tách bạch — **cổng** ĐẠT / SỬA / CHẶN và **Q 0–100 không kẹp**: mỗi phát hiện quy về một trong 14 tiêu chí; d = 4 − mức nặng nhất − 0,5 × lỗi khác mức ≥ 2 − 0,5 nếu đa số chỗ (≥ 0); X4 × 2; Q = 100 × Σw·d / Σw·4 − 2√S (S = số Sàn + mức 4); tiêu chí chưa kiểm bỏ khỏi tử và mẫu. **Giao = cổng ĐẠT và Q ≥ 80**; chênh Q < 5 = ngang. Bỏ bảng phạt 25 / 8 / 3 / 1 và trần 59 / 79.
+- 11 §2 bảng **quy đổi nhanh** (Sàn = 3; `kiem-token` = một vấn đề mức 1–2; theme không theo hệ thống = 2; phông không tải = 1–2; `chu-alpha` = Sàn, một vấn đề); 11 §3.3 quy ước đếm (tần suất theo chỗ trong trang, không theo khổ; gốc chung nhiều trang gom "Khung chung"; dòng kết quả `Cổng SỬA · Q 72 · …`); 11 §4 gộp lượt = trung bình trên lượt **đã thấy**, Sàn giữ ≥ 3, mẫu prompt có mã tiêu chí + cờ Sàn, subagent không tự tính cổng / Q; 11 §4b trạng thái bằng `--trang-thai`, thiếu ảnh lớp phủ = GIẢM CẤP, ảnh không hợp lệ (trang đăng nhập, khung xương); 11 §6 chụp trước, đọc kết quả máy sau lượt mắt; 11 §7 khung báo cáo có cổng + Q + bảng d 14 tiêu chí.
+- 06 §5: luật bảng `data-*` qua mô phỏng mù màu, mọi đôi ΔE00 ≥ 10, xen độ sáng. 06 §8: theme mặc định `system`, lưu theo người dùng, gắn lớp trước khi vẽ; app dùng lớp `.dark` tính `matchMedia` khi `system`.
+- 05: tiền đủ số ở KPI, dòng phụ, phễu, thẻ nhóm, chú giải / tooltip (số gọn nhìn thấy + số đủ ở `title` / sr-only vẫn vi phạm); phông đầu `font-family` phải được tải (Chuẩn; Sàn khi phông đang hiện thiếu subset `vietnamese`); bảng tối thiểu line-height theo 7 phông; `line-clamp` chỉ khi line-height ≥ 1.5, không cho chuỗi HOA; bài đo lại khi gói đổi phông.
+- 14: 3 dòng bắt (tiền viết tắt, mã bẻ dòng, biểu đồ nhận focus không tên) + 2 dòng (alpha trên chữ, phông không tải) + ghi chú `do-tinh` mù trên `.tsx` SPA.
+- thanh-phan-2: DataTable mã / tiền / ngày `nowrap`; ChartCard Recharts `accessibilityLayer` + chú giải khác màu; KpiCard tiền đủ ở dòng phụ + lưới 3 + 2. 09: 2.5.3 chỉ cho nhãn (không giá trị ô chọn, không chữ tắt avatar); tên ô sửa tại chỗ / nút lặp theo hàng = việc + đối tượng + giá trị.
+- 12 bước 8: đăng nhập, quét URL, `ban-phim`, giả lập trạng thái, ~5 phút / trang; gói giao subagent (chỉ đọc, không Chrome, chép ảnh ra chỗ riêng, kèm nội dung report); "rà soát không code" vẫn chạy kiểm máy.
+- `Soát nhanh` cho `icon-nghiep-vu.md`, `phu-luc-he-mau.md`.
+
+### Sửa
+- **Token màu** (giữ hue + chroma; 312 → 332 cặp, trước 5 trượt + 2 sát ngưỡng → sau 0): `action` / `focus` Sáng L 0.50 → **0.46** (`action-ink` 6.24 → 7.47 ≥ 7), `action-hover` 0.45 → 0.41, `inverse-action` Tối 0.50 → 0.46; Sáng-hc `action` / `focus` 0.40 → **0.36** (9.57 → 11.35 ≥ 11), `action-hover` 0.34 → 0.30; Tối-hc `selected` 0.36 → 0.35; theme hc thêm `success` / `warning` (Sáng-hc 0.52 / 0.56 — icon cảnh báo 3.78 → 4.81). `data-1…8` đổi thứ tự (lam · cam · **lam trời** · đỏ son · tím hồng · **ô liu** · **lục lam** · xám), L xen đậm / nhạt → 8 / 8 series phân biệt khi protan / deutan / tritan (ΔE00 ≥ 11; trước 3 Sáng, 2 Tối). `token.md`: mọi "≈" thay bằng số đo, hàng hc viết đủ `oklch()`. qđ 13a thêm căn cứ số đo.
+- **Line-height**: tiêu đề ≥ 20 nhiều dòng **≥ 1.3** (1.4 khi mở dòng bằng HOA dấu chồng; Be Vietnam Pro 1.5); đoạn 1.5–1.65 giữ (không chạm từ 14px). Token `leading-*` không đổi (đều đạt). qđ 15 / 15a lên bậc B với số mới; SKILL.md "Số đo nhanh" dòng Tiếng Việt.
+- **Fiori / Redwood** (48 luật [tìm] đối chiếu tài liệu SAPUI5, mã `SAP/openui5`, `@sap-theming/theming-base-content`, SAP CAP, ACR Redwood; sap.com / oracle.com vẫn 403): xác nhận 25 → C · sửa 5 · hạ E 17 · bỏ 1. Sửa: khoá nháp **30 → 15 phút** (mặc định SAP CAP, cấu hình được; `erp-b2b` §5); toast Fiori **3.000 ms mặc định** cho thành công / thông tin ngắn (ghi nguồn, lõi giữ 5–8 s); Wizard **3–8 bước**; thanh lọc Fiori elements **mặc định nút Go**, áp ngay chỉ khi dữ liệu nhỏ (02a K20); FCL cấp 4+ → **cột cuối toàn màn** (02a K21, trước "dịch trái"). Bỏ: "Information không tô xanh" (Horizon: `sapInformativeTextColor` = `sapLinkColor`). Dòng đổi ở tl-ds-doanh-nghiep, 02a K19–K21, 03 (mật độ), thanh-phan-1 / 2 / 4 (ValueHelpDialog, VariantSelect, MessageButton), `erp-b2b`, `kho-pos`, `nhan-su`, `du-an-cong-viec`.
+- **Quy trình / SKILL.md**: 12 (bảng luật, cổng bước 8, đầu ra, Soát nhanh) theo thang 2; SKILL.md bước 8 (kiểm máy đủ script, cổng + Q), Luật cứng (tiếng Việt cắt dọc, `ink-muted` mọi nền, không alpha chữ), bảng Công cụ (`do-tuong-phan`, `mo-trang`, `-Phien`); qđ 29 / 29a / 29b trỏ sang 29c.
+- **Soát cuối** (một nhà, tham chiếu): 02b dòng tiền → trỏ 05 §8; `nganh/README.md` lõi `01`–`17`, quy ước cỡ gói; `_brief-viet.md` cây file khớp `scripts/` hiện có; 13 căn cứ "Google Stitch". Kiểm máy tham chiếu chéo: § chương, `thanh-phan §<Tên>` (66 / 66 thẻ có nhà), K1–K22, tên file, tên script, tên token — 0 gãy.
+
+### Công cụ
+- **Mới**: `do-tuong-phan.mjs` (tương phản WCAG mọi cặp token có nghĩa × 4 theme theo ngưỡng vai 06 §4; ép gam CSS Color 4 + lượng tử 8 bit, khớp Chrome 172 giá trị lệch ≤ 1/255; gợi ý L khi trượt; `data-*` ≥ 3:1 + ΔE2000 khi mù màu, Machado 2009; đọc `token.md` / `DESIGN.md` / CSS; exit 1 khi trượt) · `chup-do/dang-nhap.mjs` (đăng nhập bằng form thật, lưu phiên) · `chup-do/ban-phim.mjs` (lượt C bằng máy: thứ tự Tab, vòng focus so lúc nghỉ, vòng bị khung cắt, không tên, 2.5.3, bẫy focus) · `chup-do/mo-trang.mjs` (giữ trang đã đăng nhập cho `--cdp`) · `chup-do/lib/phien.mjs`, `lib/gia-lap.mjs` · `tests/chay-kiem.ps1` + `tests/fixtures/` (`-Chrome` cho chup-do).
+- **`chup-do`**: `--phien`, `--cho`, `--cho-het`, `--cho-ms`, chờ mạng rảnh; `--js-toi` (theme bằng lớp `.dark`); `--trang-thai tai|trong|loi|khong-quyen --api <mẫu>` (chặn API qua CDP); cuộn khung chính của app shell; phát hiện mới `cat-mep`, `vung-bam-sat` (2.5.8 có khoảng cách), `tien-rut-gon`, `ma-xuong-dong`, `chu-tran-khung`, `cuon-hai-lop`, `anh-khong-hop-le`, `chua-xong-tai`; tương phản trộn alpha / opacity (trước: chữ bán trong suốt bị bỏ qua), miễn `disabled`; bỏ báo nhầm skip link, chữ tắt avatar, span đo Recharts, thanh tab đáy, bảng sr-only, cột chính + cột phụ; **FAIL chỉ cho Sàn** (luật gu hạ WARN). Trên 3 trang: bỏ sót 7 → 0 đã biết, báo nhầm 8 → 2.
+- **`do-tinh`**: `-Phien` / `-Kho` / `-Theme` / `-JsToi` quét trang render (mã nguồn `.tsx` gần như mù — đo bằng fixture); ẩn sr-only trước khi quét (26 báo nhầm `text-occlusion` → 0); `low-contrast` / `text-occlusion` / `gray-on-color` / `broken-image` luôn là lỗi; gộp dòng trùng.
+- **`kiem-token`**: `chu-alpha`, `phong-khong-tai` (đọc cả `index.html` / `package.json` cho `@fontsource`), bắt `text-[clamp(…)]`; file logo / brand-mark miễn màu thô, khung lớp phủ miễn `outline-none` (11 báo nhầm → 0). Trên `omni-flow/src`: `chu-alpha` 82, `phong-khong-tai` 1 (đúng lỗi đã biết).
+- **Kết quả soát cuối**: `tests/chay-kiem.ps1` 27 / 27 (không Chrome); `do-tuong-phan.mjs references/token.md` 332 cặp, 0 trượt, 0 sát ngưỡng, 8 series ΔE00 nhỏ nhất 11.
+
+### Gói ngành
+- **Chụp đo trang công khai** (Chrome 1440 qua CDP, không đăng nhập / giỏ / captcha): `ecom` 5 cửa hàng, `giao-do-dat-cho` 6, `xa-hoi-chat` 5, `y-te` 5, `lms` 4, `du-an-cong-viec` 3 bảng + 1 trang việc; bị chặn: Shopee, Uniqlo VN, Tiki (chủ / PDP), Amazon (tìm), Traveloka, Klook, Trip.com chi tiết. 14 ảnh ở `nghien-cuu/bang-chung/nganh/`.
+- **Căn cứ "đo 27/11 · D"** thêm vào: ô tìm hiện sẵn (5/5), lưới 5 thẻ / bớt 1 cạnh cột lọc (3/4), không cuộn vô tận thuần (4/4), PDP 2 cột (3/3), 2 nút mua ngang hàng (2/2); ô đặt chỗ trên màn đầu (3/3), giá + ảnh trên thẻ (3/3), lọc đặc thù (4/4), vị trí + khoảng cách ở chi tiết (3/3), tham số tìm trong URL (3/4); thời gian tương đối + tuyệt đối khi hover (3/3), sidebar trái + feed giữa (4/4); CourseOutline thu gọn (3/3); đầu cột Kanban tên + số thẻ (3/3).
+- **`ecom`**: bố cục lọc PLP 1440 thành **lựa chọn hợp lệ** — cột lọc trái **hoặc** hàng lọc ngang + "Tất cả bộ lọc" mở đủ nhóm; cả hai giữ dải chip đã áp + số kết quả (Baymard applied filters · B; đo 3/4 hàng ngang · D). Bỏ khỏi "Chưa kiểm".
+- **`y-te`**: "câu ≤ 20 từ" → **tiếng Anh ≤ 20 từ, tiếng Việt ≤ 28 âm tiết** (đếm theo dấu cách ra âm tiết; từ tiếng Việt ~1,3–1,5 âm tiết · E).
+- **Trạng thái**: `xa-hoi-chat` Nháp → **Thử** cho nhánh A bảng tin + B diễn đàn (A2 masonry, D kiểm duyệt vẫn Nháp). `ecom`, `giao-do-dat-cho` giữ Thử (Ổn định cần dựng ≥ 3 trang ≥ 80). `lms`, `y-te`, `du-an-cong-viec` giữ Nháp (trang chủ chốt sau đăng nhập). `fintech`, `crm`, `erp-b2b`, `kho-pos`, `nhan-su`, `quan-tri-saas`, `inbox-cskh` giữ — "chưa đo được vì cần đăng nhập". Trạng thái gói dựa Fiori chưa đổi (đề xuất cuối `xac-minh-fiori-redwood.md`).
+- **Cỡ gói**: cắt hàng lặp lõi thành một dòng "Đã ở lõi, không chép: … (→ …)" ở `giao-do-dat-cho`, `xa-hoi-chat`, `lms`, `inbox-cskh`, `erp-b2b`, `ecom`; `nganh/README.md`: đích ≤ ~15 KB, gói có luật Sàn / an toàn dày được tới ~20 KB, không cắt luật riêng ngành để đạt cỡ.
+
+### Việc cho dự án
+- Gói / `DESIGN.md` đã chép giá trị mặc định `action*` / `data-*` → chép giá trị mới hoặc chạy `do-tuong-phan.mjs` trên `DESIGN.md`; biểu đồ đang dùng `data-3` / `data-6` / `data-7` sẽ đổi màu (thứ tự mới).
+- Tìm ô `overflow: hidden` + ellipsis chứa chữ HOA tiếng Việt (mã, nhãn HOA, tiêu đề cột viết hoa) → `overflow-x: clip`; ô một dòng cắt dọc line-height < 1.4 → nâng.
+- Chạy `kiem-token`: thay `text-*/NN` / `opacity` trên chữ bằng token đã đo; bỏ phông không tải khỏi đầu stack; theme mặc định `system` + lưu.
+- Trang cần đăng nhập: `dang-nhap.mjs` một lần, truyền `-Phien`; app theme bằng lớp → `-JsToi`; file phiên để ngoài repo, xoá khi xong.
+- Báo cáo chấm cũ ghi "thô x → 60 (kẹp)" → chấm lại bằng thang 2 nếu cần so trang.
+- Khoá nháp đặt 30 phút theo `erp-b2b` cũ → xem lại (gợi ý 15, cấu hình được); FCL đang "dịch trái" ở cấp 4 → cột cuối toàn màn.
+- PLP theo `ecom` được dùng hàng lọc ngang (≤ ~8 nhóm + "Tất cả bộ lọc"); trang đặt chỗ vẫn phải hiện giá tổng gồm phí dù đối thủ hiện giá / đêm.
+- Nội dung bệnh nhân tiếng Việt: kiểm câu ≤ 28 âm tiết thay cho "≤ 20 từ".
+
+### Bậc E còn lại (chỉ Chuẩn / Hoàn thiện; đo thêm trước khi nâng)
+- Thang 2: hiệu chỉnh trên 3 trang, một người gán tiêu chí; K1 − K4 = 2 < ngưỡng ngang 5; hệ số 2√S và X4 × 2 chọn từ 6 công thức.
+- Ngưỡng ΔE00 ≥ 10 cho `data-*`; ngưỡng câu tiếng Việt 28 âm tiết; hàng lọc ngang "≤ ~8 nhóm".
+- 17 luật Fiori / Redwood hạ E: Initial Page (K19 Nhập mã giữ Chuẩn nhờ WCAG 4.1.3 + E), ba lựa chọn rời nháp + popover bỏ nháp, làm xám kết quả khi chưa Go, "Lưu bị tắt với view người khác", tab đếm của value help, ví dụ màu ngữ nghĩa, Redwood Foldout ≤ 6 ô…
+- Luật bị thực tế bác, **giữ** (ghi "Chưa kiểm" ở gói): số lượng mỗi giá trị lọc (1/4, Baymard B); PDP không tab ngang (1/3, Baymard B); giá tổng nổi hơn giá / đêm (1/4 — giữ Sàn, luật bảo vệ người tiêu dùng); ResultsMapSplit 1440 (1/4); hạn huỷ có giờ + thành phố (0/2); `role=feed` (1/4); diễn đàn phân trang (1/3).
+
+## 1.1.0 — 2026-11-27
+
+Mở rộng doanh nghiệp, y tế, ngành khách hàng; thêm hệ màu theo số đo và chương icon. Nguồn mới: `nghien-cuu/tl-ds-doanh-nghiep.md` (SAP Fiori, Oracle Redwood, PatternFly, Cloudscape, Primer, Atlassian kéo thả), `nghien-cuu/tl-y-te.md` (NHS, NHS CUI, ISMP 2025, NIST IR 7804, HL7 FHIR, Nghị định 13/2023), `nghien-cuu/tl-ds-nganh-khach-hang.md` (Salesforce Lightning, Zendesk Garden, Polaris admin, eBay Playbook, Orbit, Gestalt, GOV.UK / DfE, Canvas), `nghien-cuu/tl-he-mau-icon.md` (M3 `ContrastCurve`, Ant, Carbon, HIG, W3C DTCG 2025.10, Lucide / Material Symbols / Phosphor). Luật Fiori / Redwood ghi **[tìm]** (trang gốc trả 403, chỉ đọc qua đoạn trích) → tối đa mức **Chuẩn**, không Sàn. Điểm HubSpot / Orbit Itinerary / Canvas đọc gián tiếp → E hoặc D.
+
+### Khuôn trang (K1…K22) — tách 02 (qđ 30b)
+- `02-khuon-trang.md` (33,8 KB) tách thành **mục lục** `02-khuon-trang.md` (bảng K-số · tên · nhánh · file · dùng khi, luật chung mọi khuôn, danh sách khuôn riêng gói) + `02a-khuon-app.md` (K1–K12, K19–K22) + `02b-khuon-mkt-nd.md` (K13–K18). Nội dung khuôn giữ nguyên văn; mã K-số không đổi; mọi "02 K<n>" tra qua mục lục, không phải sửa nơi trỏ.
+- **K19 Nhập mã** (Fiori Initial Page) · **K20 Danh sách phân tích** (Analytical List Page) · **K21 Cột linh hoạt** (Flexible Column Layout) · **K22 Lưới sửa** (trước là "KHUÔN MỚI" trong `erp-b2b`; Moodle grader + Cloudscape inline edit).
+- K3 áp qđ 22a: chế độ sửa → Lưu / Huỷ / nút chốt ở thanh chân dính, căn phải; chế độ xem → hành động ở RecordHeader. Trước đây trang chứng từ đặt thanh nút dính ở **trên** — trang đã dựng theo 1.0.0 cần dời xuống chân.
+- K2 (qđ 34d): thân **2/3 – 1/3**, cột phụ ≥ 320 (trước: cột phụ cố định 320–384); h1 không cắt, bản RecordHeader dính thu gọn được cắt 1 dòng; gợi ý StagePath dưới đầu bản ghi. K10 trỏ TaskList.
+
+### Thẻ thành phần (58 → 66)
+- Mới: **59 ValueHelpDialog** · **60 VariantSelect** · **61 DragHandle + DropIndicator** · **62 MessageButton** · **63 NotificationDrawer** · **64 TypeToConfirmDialog** · **65 StagePath** (thanh giai đoạn bản ghi: ✓ + chữ, `listbox` / `option` hoặc `tablist` khi có panel hướng dẫn, ←/→, kết cục Thắng / Thua; SLDS Path · C) · **66 TaskList** (thứ tự tuỳ ý, cả dòng là link, "Đã xong" chữ trầm, việc cần làm là tag; GOV.UK · C). Thêm dòng ở `thanh-phan.md` và bảng tóm 04 §8.
+- Avatar: hình theo loại — **tròn = người, vuông bo = tổ chức / thương hiệu / bot** (qđ 34d, Garden · C). RecordHeader: highlights ≤ 4 trường.
+- `thanh-phan-2-du-lieu-khoi-trang.md` (30,4 KB) tách thành `thanh-phan-2-du-lieu-so-lieu.md` (18–20, 40–43, 60–61) + `thanh-phan-4-khoi-trang-mau-ghep.md` (44–58, 62). Số thẻ và tên thẻ giữ nguyên; trỏ bằng `thanh-phan §<Tên>` không đổi.
+- Sửa thẻ: DataTable + BulkActionBar (qđ 9a) · StickyActionBar + RecordHeader (qđ 22a) · Alert dialog + DangerZone trỏ TypeToConfirmDialog (qđ 21a).
+
+### Mẫu và lõi khác
+- `16-mau.md` §1 (mức Cao theo qđ 21a; ghi ngoại lệ qđ 21b: TypeToConfirmDialog đặt focus vào ô gõ) · §4 (qđ 34d: **áp ngay** cho chip, menu, checkbox trong menu; **áp bằng nút "Xem N kết quả"** cho panel nhiều nhóm, khoảng giá, vị trí — chưa đổi gì → "Xong"; nhãn chip "**Nhóm: giá trị**") · §6 (qđ 9a; thêm một luật Sàn: hành động hàng loạt không áp lên mục bị giữ ngầm sau khi đổi bộ lọc) · §14 trỏ NotificationDrawer.
+- `04-thanh-phan.md` §2 + thẻ StickyActionBar: vị trí nút theo kiểu thanh (qđ 6a) — thanh dính dưới chân căn phải; form ngắn không dính căn trái theo mép ô.
+- `03-bo-cuc.md` §9: thêm luật mật độ theo thiết bị nhập (qđ 8b).
+
+### Hệ màu & icon
+- `06-mau-token.md`: sửa câu cũ "bậc nền nút 500–600 đạt 4.5:1" → **chọn bậc theo số đo tương phản**, không theo chỉ số bậc (lục / vàng / cam / lam trời thường phải lên 700; chỉ thang cân độ sáng như Carbon 60, M3 ≤ T40 mới chọn theo số bậc); hover nút đặc đậm hơn, không sáng hơn; dựng thang từ seed giữ thương hiệu (OKLCH / Ant / M3 Fidelity, không TonalSpot).
+- **Ngưỡng theo vai** (M3 `ContrastCurve` mức 0): `ink` 7 · `ink-muted` 4.5 · `action` chữ 4.5 · `action-ink` 7 · `*-ink` trên tint 4.5 · `line-strong` 3; không thêm bậc chữ dưới `ink-muted`.
+- **Theme `hc`** (§8b Tăng tương phản): bật bằng `prefers-contrast: more` hoặc `data-contrast`; mỗi màu **4 giá trị** Sáng / Tối / Sáng-hc / Tối-hc; `forced-colors` không `forced-color-adjust: none` cho nội dung.
+- **6 vai token mới**: `action-tint`, `action-tint-ink`, `inverse-surface`, `inverse-ink`, `inverse-action`, `link-visited` (`token.md`).
+- Phụ lục mới: `phu-luc-he-mau.md` (đối chiếu M3 / Ant / Carbon / HIG, dựng từ seed) · `phu-luc-token-dtcg.md` (W3C DTCG 2025.10: `.tokens.json`, Resolver cho theme / hc / mật độ; xuất CSS, Tailwind v4, Flutter).
+- Chương mới **`17-icon.md`** (một bộ cho cả sản phẩm; mặc định web Lucide; cỡ 16 / 20 / 24, nét 1.5–2, `currentColor`; outline mặc định, filled = đang chọn; icon mang nghĩa ≥ 3:1; bảng đổi tên Lucide 1.x) + **`icon-nghiep-vu.md`** (13 nhóm, tên Lucide + Material Symbols đã kiểm).
+- `13-goi-thuong-hieu.md`: thêm **"Hướng màu theo ngành — quy ước"** (điểm xuất phát khi chưa có logo; logo thắng; mọi màu đo trước khi vào `DESIGN.md`).
+- Mỗi gói ngành có dòng **Icon nghiệp vụ** (trỏ → 17). Đã kiểm tên với `lucide-static@1.82.0` (`tags.json`): sửa `trash-2` → `trash` (`trash-2`) ở `quan-tri-saas`, `triangle-alert` → `triangle-exclamation-point` (`triangle-alert`) ở `y-te`; thêm dòng icon cho `fintech`, `ecom`, `inbox-cskh`, `lms`, `giao-do-dat-cho`, `xa-hoi-chat`.
+
+### Gói ngành
+- **Đảo một phần qđ 34**: `erp-b2b` không còn gồm CRM / kho / nhân sự. Còn nhánh chứng từ bán, kế toán / sổ quỹ, mua hàng (E), sản xuất (E), duyệt; thêm nháp-khoá, MessageButton, VariantSelect, ValueHelpDialog, K19 / K20 / K21; mật độ theo qđ 8b. Vẫn **Thử**.
+- Mới, đều **Nháp**: `kho-pos` (POS chưa có nguồn chính thức), `nhan-su`, `du-an-cong-viec` (Gantt chưa có nguồn), `quan-tri-saas`, `y-te` (luật [ATNB] = Sàn theo qđ 34c; khuôn riêng: PatientBanner, Danh sách thuốc + MedicationLine, Kết quả có khoảng tham chiếu, Đặt lịch theo lịch trống).
+- Mới, **Nháp**: **`crm`** (qđ 34e) — lead / liên hệ / công ty / deal / pipeline / hoạt động / chiến dịch; KHUÔN MỚI "Bản ghi CRM" (biến thể K2: RecordHeader dính + highlights ≤ 4 · StagePath · chính 2/3 hoạt động | cột phụ 1/3 ≥ 400 danh sách liên quan), danh sách K1 có ListViewSwitcher, pipeline K8 có tổng theo trường, console / split view (listbox). Căn cứ SLDS (C, đọc trực tiếp repo) + WCAG; HubSpot gián tiếp → E. Chưa chụp đo.
+- Bổ sung 5 gói (trạng thái giữ nguyên vì mỗi gói tự đặt điều kiện "chụp đo ≥ 3 sản phẩm" trước khi lên Thử):
+  - `inbox-cskh` (Nháp): nhánh **A2 Phiếu** (thuộc tính trái · luồng giữa · ngữ cảnh phải, khung kéo đổi bề rộng); thứ tự luồng; thanh định dạng ≤ 4 nhóm, cao 48 / 40; **Alt+F10** vào thanh (Sàn); lưu tường minh (Lưu luôn bật, Huỷ không xoá trắng); lọc → bỏ chọn; bản ghi khách trỏ `crm`. Garden cấm hành động trong toast — giữ qđ 3 (qđ 34d).
+  - `ecom` (Thử): giải mục "áp ngay vs áp theo lô" (bỏ khỏi Chưa kiểm, → 16 §4); ProductCard theo eBay (ảnh 1:1, giá dòng riêng, ≤ 2 nút đè ảnh, thẳng hàng); signal do hệ thống tính; lưới 2 / 3 / 4 / 5 thẻ; mục phụ **Admin người bán** (Polaris). Bỏ 2 hàng Sàn trùng lõi (Xem lại → 16 §1; băng chuyền dừng → 09).
+  - `giao-do-dat-cho` (Thử): một hành động chính mỗi bước; số khách tóm tắt + popover; thẻ hành khách mở rộng; lọc khoảng giá / vị trí áp bằng nút; ItineraryTimeline là **đề xuất E**.
+  - `xa-hoi-chat` (Nháp): nhánh A2 + **KHUÔN MỚI: Lưới masonry** (cột 236, tối thiểu 3 cột); thẻ không đổi chiều cao sau lần vẽ đầu; ảo hoá; thứ tự Tab theo thị giác (Sàn); avatar theo loại.
+  - `lms` (Nháp): ô sổ điểm Muộn / Thiếu / Miễn / Nộp lại / Bị loại có icon / chữ (Sàn); không tước tiến độ khi sửa tiên quyết (Sàn); ba kiểu khoá; hồ sơ ghi danh dùng TaskList; ô chọn trường (DfE); sổ điểm trỏ K22.
+- `nganh/README.md`: bảng chọn gói thêm 6 dòng + `crm` (bỏ "đang viết"); quan hệ **cụm doanh nghiệp** (erp-b2b ↔ kho-pos ↔ nhan-su ↔ crm ↔ quan-tri-saas) và **cụm khách hàng** (crm ↔ inbox-cskh ↔ ecom ↔ giao-do-dat-cho ↔ xa-hoi-chat ↔ lms); danh sách gói còn thiếu bỏ CRM, thêm Marketing automation. Dòng **Icon nghiệp vụ** trỏ → 17.
+- 13 gói ngành: `erp-b2b`, `crm`, `kho-pos`, `nhan-su`, `du-an-cong-viec`, `quan-tri-saas`, `y-te`, `inbox-cskh`, `ecom`, `lms`, `fintech`, `giao-do-dat-cho`, `xa-hoi-chat`.
+
+### Quyết định áp dụng
+6a (vị trí nút theo kiểu thanh) · 8b (mật độ theo thiết bị nhập) · 9a (chọn nhiều qua trang) · 12a (bậc màu theo số đo) · 13a (ngưỡng theo vai + theme `hc`) · 20a (modal ≤ 5 trường giữ nguyên, Cloudscape 1 trường là tuỳ chọn chặt hơn) · 21a (gõ để xác nhận: một đối tượng → tên, nhiều → từ cố định đã dịch) · 21b (focus ô gõ trong TypeToConfirmDialog) · 22a (thanh hành động chứng từ) · 30b (tách 02) · 34b (K19–K22 + 6 thẻ lên lõi) · 34c (định dạng y tế, [ATNB] = Sàn) · 34d (ngành khách hàng: giữ phân trang, chip "Nhóm: giá trị", giữ Hoàn tác trong toast, h1 không cắt; lên lõi K2 2/3 – 1/3, StagePath, TaskList, Avatar theo loại, lọc áp ngay / bằng nút) · 34e (tách `erp-b2b`; gói `crm`) · 36 (icon) · 37 (file token DTCG) · 38 (màu theo ngành là quy ước).
+
+Luật Sàn mới đợt ngành khách hàng: 9 (StagePath 3 ý [Sàn] trong lõi; `crm` 2; `inbox-cskh` 1; `xa-hoi-chat` 1; `lms` 2).
+
+### Việc cho gói hoặc dự án
+- Trang chứng từ đã dựng theo 1.0.0: dời thanh nút chốt từ đầu trang xuống chân dính (qđ 22a).
+- Liên kết tới `thanh-phan-2-du-lieu-khoi-trang.md` (nếu có ở dự án / skill khác): đổi theo cột "Ở đâu" của `thanh-phan.md`.
+- Liên kết thẳng tới một mục trong `02-khuon-trang.md` (ngoài skill): trỏ lại `02a-khuon-app.md` hoặc `02b-khuon-mkt-nd.md` theo bảng mục lục.
+- Trang chi tiết đã dựng theo 1.0.0 có cột phụ cố định 320–384: đổi sang 2/3 – 1/3 (cột phụ ≥ 320).
+- `DESIGN.md` / gói thương hiệu: đo lại bậc màu `action` / trạng thái theo số đo (qđ 12a), thêm giá trị `hc` (4 giá trị mỗi màu) và 6 vai token mới; ghi bộ icon + phiên bản vào "Ghi kèm" (qđ 36). Dự án Lucide 0.x giữ tên cũ (alias), viết mới trên 1.x dùng tên chính.
+- **omni-flow (Viomni):** kiểm avatar công ty / trang / bot trong hộp thư (qđ 34d: vuông bo, khác người) và nhãn chip lọc "Nhóm: giá trị" — chưa đối chiếu code.
+- Trước khi nâng gói mới lên **Thử**: mở lại các trang Fiori bằng Chrome thật; chụp đo ≥ 3 sản phẩm mỗi gói. `crm`: thử dải StagePath (`listbox`) với NVDA / VoiceOver.
+
+## 1.0.0 — 2026-11-27
+
+Bản đầu. Gộp khoảng 30 skill UI/UX web thành một lõi ba tầng (lõi · gói ngành · gói thương hiệu), có hai nhánh bề mặt: [app] và [mkt], thêm [nd] cho trang đọc dài.
+
+### Nguồn
+- **Học liệu (ưu tiên):** NN/g, Laws of UX, W3C WAI (WCAG 2.2, APG, tutorials), WebAIM Million 2026, Material 3, Carbon, Atlassian, Fluent 2, Polaris, USWDS, Baymard, web.dev, practicaltypography, Moodle, 1EdTech. Ghi chép ở `nghien-cuu/tl-*.md`.
+- **Skill cũ đã rút rồi thay thế:**
+  - Bộ tự viết: `uiux-architect` (cổng Logo, quy trình, template), `uiux-erp-workspace`, `uiux-nav-shell`, `uiux-chat-inbox`, `uiux-web-marketing`, `uiux-design`, `uiux-master-craft`, `messenger-ui-pro`.
+  - Bộ ngoài: `impeccable`, `ui-ux-pro-max` (skill lẫn plugin), `hallmark`, `design-taste-frontend` (×3), `gpt-taste`, `high-end-visual-design`, `frontend-design`, `minimalist-ui`, `industrial-brutalist-ui`, `stitch-design-taste`, `redesign-existing-projects`, `baseline-ui`, `improve-ui`, `fixing-accessibility`, `fixing-motion-performance`, `fixing-metadata`, `design-system`, `ui-styling`, `create-design-md`, `component-canvas`, `create-canvas`, `imagegen-frontend-web`, `image-to-code`, `ui-skills-root`.
+  - Ghi chép ở `nghien-cuu/nguon-*.md`.
+- **Giữ riêng:** `brandkit` (sinh logo cho cổng thương hiệu).
+
+### Nội dung
+- 16 chương lõi, `thanh-phan.md` (58 thẻ), `token.md`, phụ lục shadcn / Tailwind v4.
+- 17 khuôn trang (K1–K17).
+- 7 gói ngành:
+  - `erp-b2b`, `ecom`, `fintech`, `giao-do-dat-cho`: trạng thái **Thử**.
+  - `inbox-cskh`, `lms`, `xa-hoi-chat`: trạng thái **Nháp**.
+- Gói thương hiệu mẫu: `goi/viomni.md`, còn 5 câu "Cần chốt".
+- 35 quyết định gộp, cộng các bổ sung 8a, 15a, 18a, 29a, 31a.
+
+### Thay đổi so với các skill cũ
+- **Vùng bấm** trên web là 24×24 (WCAG 2.5.8). 44 chỉ cho nút chính, CTA [mkt] và khi dùng cảm ứng. Bỏ "44 mọi nơi".
+- **Phông** phải có subset `vietnamese`: đây là luật Sàn, đứng trên mọi danh sách ưu tiên hay cấm. Nhiều gợi ý cũ không đạt: Poppins, DM Sans, Satoshi, Clash…
+- **Toast** có nút hoặc báo lỗi thì không tự ẩn. Bỏ "3–5 s mọi toast".
+- **Nút chưa dùng được** dùng `aria-disabled`, không dùng `pointer-events:none`.
+- **Luật riêng ERP / Viomni** (navy, topbar 48, ngân sách màu ≤ 5%) không còn là luật lõi; nay thuộc gói ngành hoặc gói thương hiệu.
+- **Luật landing** (eyebrow, phông "quá phổ biến", gradient) chỉ áp cho nhánh [mkt].
+- **Quy trình** thêm bước nghiệm thu: kiểm máy, chấm điểm ≥ 80 bằng subagent ngữ cảnh mới, so trang thật với bản đã duyệt. Bộ `uiux-architect` cũ thiếu bước này.
+- **`text-xs`** là 12/18 để chữ tiếng Việt có line-height ≥ 1.4.
+- **Mật độ** chỉ đổi các token mật độ (control, hàng bảng, padding ô, khe thanh công cụ), không đổi lề trang.
+
+### Công cụ (qđ 32: mỗi việc một công cụ)
+- `detect-context.mjs`: viết lại. Tìm `DESIGN.md` ở cả thư mục cha, đọc `components.json`, nhận Tailwind v3 / v4, báo khi gặp mobile.
+- `do-tinh.ps1` + `bin/impeccable.exe` 4.8.0: bộ dò tĩnh 62 luật, chạy offline. Nhánh app lọc `overused-font`, `hero-eyebrow-chip`, `kicker-above-heading`, `numbered-section-labels`, `first-viewport-column-overflow`. Bản nguồn không kèm file LICENSE.
+- `chup-do.ps1` + `chup-do/`: chọn bản viết lại từ `inspect.mjs` của design-taste, **không** chọn `capture.mjs` của hallmark. Lý do: không cần npm (CDP qua WebSocket của Node 24), đo sẵn tràn ngang, tương phản, chữ nhỏ, chữ bị che, chế độ app. Còn `capture.mjs` cần puppeteer và không đo gì. Đã thêm `--theme light,dark` và `--kho`, đo vùng bấm 24 / 44, tắt mặc định 56 luật gu (bật lại bằng `--gu`).
+- `kiem-token.cjs`: viết lại từ validate-tokens. Bắt hex / oklch thô, giá trị Tailwind tuỳ tiện, `bg-blue-500`, `transition-all`, `outline-none` trơn.
+- Không mang theo: search.py cùng các CSV của ui-ux-pro-max, sloplint, lint.mjs, audit-uiux-craft.mjs, theme / draw / imagegen.
+- `templates/web-so-sanh.html` thay `erp-web-compare.html`. Template mới đạt AA ở cả hai theme, có công tắc khổ / theme / trạng thái qua `?kho=&state=&theme=&mode=`.
+- `mobile-frame.html` chuyển sang `uiux-app-mobile/templates/`.
+
+### Bậc E cần kiểm lại khi có dữ liệu
+- Bảng phạt điểm 25 / 8 / 3 / 1 (qđ 29a).
+- Line-height tiếng Việt (≥ 1.4, đoạn văn 1.5–1.65): cần chụp kiểm trên trang thật.
+- Giá trị OKLCH có sắc trong `token.md` (`action`, trạng thái, `data-1…8`) mới ước lượng: phải đo tương phản và mô phỏng mù màu trước khi coi là mặc định.
+- Số liệu M3 / Spectrum / Fluent ghi [nhớ] chưa đọc lại được trang gốc.
+- Gói `lms`, `inbox-cskh`, `xa-hoi-chat` chưa có nghiên cứu có đo. Chưa gói nào đạt mức **Ổn định**.
+
+### Việc cho dự án dùng skill
+- **omni-flow (Viomni):** `kiem-token.cjs` báo 1.609 phát hiện, chủ yếu `text-[13px]` / `text-[12.5px]`, nên đưa về thang chữ. Nút tắt dùng `pointer-events-none`, trái qđ 4. Phông khai báo Be Vietnam Pro nhưng chỉ nạp Inter.

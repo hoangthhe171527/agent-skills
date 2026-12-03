@@ -1,0 +1,12 @@
+/* Fixture kiem-token phong-khong-tai (05 §4) + chu-alpha CSS: dòng 7, 10 bị bắt; còn lại KHÔNG. */
+@font-face {
+  font-family: "Inter Variable";
+  src: url(inter.woff2) format("woff2");
+}
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap");
+body { font-family: "Noto Sans Display", "Inter Variable", system-ui, sans-serif; }
+.ok { font-family: "Inter Variable", system-ui, sans-serif; }
+.google { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+.muted { color: rgb(var(--ink-muted) / 0.8); }
+.he-thong { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.token { color: var(--ink-muted); background: color-mix(in oklch, var(--action) 10%, transparent); }

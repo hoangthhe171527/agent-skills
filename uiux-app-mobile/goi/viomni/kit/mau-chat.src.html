@@ -1,0 +1,174 @@
+<title>Hội thoại Viomni</title>
+<!-- Mẫu khối hội thoại (.th-*), vẽ theo code origin/main: thread_page.dart, thread_header.dart, message_bubble.dart,
+     message_composer.dart, message_composer_parts.dart. Tên người, công ty, số liệu là dữ liệu mẫu.
+     Dựng: node build.mjs mau-chat.src.html mau-chat.html (trong thư mục kit/). Chụp: #hoi-dark, #kenh-light … -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>{{KIT}}</style>
+{{ICONS}}
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Viomni · Hộp thư</span>
+    <h1>Hội thoại kiểu iMessage</h1>
+    <p class="lede">Tin khách xám, tin mình xanh đặc, không bóng. Giờ gom về mốc giữa màn.</p>
+  </header>
+
+  <section aria-label="Mẫu">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Chọn màn">
+        <button type="button" data-screen="hoi" aria-pressed="true">Hội thoại</button>
+        <button type="button" data-screen="kenh" aria-pressed="false">Nhóm · kênh chỉ đọc</button>
+      </div>
+      <div class="seg" role="group" aria-label="Chế độ màu">
+        <button type="button" data-th="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-th="dark" aria-pressed="false">Tối</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <span class="tag new"><i></i>1-1 · kênh chỉ đọc</span>
+        <div class="ph-hold"><div class="phone p">
+          <div class="island"></div><div class="home"></div>
+
+          <!-- 1-1, ô soạn trống: ⊕ · ô · mic -->
+          <div class="scr th-scr" data-s="hoi">
+            <div class="th-top">
+              <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+              <div class="th-head">
+                <span class="ib" aria-label="Quay lại"><svg class="i"><use href="#i-chevron-left"/></svg></span>
+                <span class="th-peer"><span class="th-av">NA</span><b>Nguyễn Văn An</b><small>Zalo OA Cửa hàng Mẫu</small></span>
+                <span class="ib" aria-label="Thông tin khách"><svg class="i"><use href="#i-info"/></svg></span>
+              </div>
+            </div>
+            <div class="th-body">
+              <div class="th-day">16:05, Hôm qua</div>
+              <div class="th-row mid"><div class="th-col"><div class="th-b">Chào shop, cây YAMAHA U3H còn không ạ?</div></div></div>
+              <div class="th-row g"><div class="th-col"><div class="th-b">Gửi mình báo giá kèm phí chở về Thủ Đức nhé.</div></div></div>
+              <div class="th-row out"><div class="th-col"><div class="th-b">Còn anh ạ. Em gửi báo giá ngay.</div></div></div>
+              <div class="th-row out g"><div class="th-col"><div class="th-file"><span class="fi"><svg class="i"><use href="#i-file"/></svg></span><span><b>Bao-gia-YAMAHA-U3H-2076942-thang-11.pdf</b><small>PDF · 290 KB</small></span><svg class="i"><use href="#i-download"/></svg></div></div></div>
+              <div class="th-day">09:12, Hôm nay</div>
+              <div class="th-row"><div class="th-col"><div class="th-b">Giá này đã gồm lên dây lần đầu chưa shop?</div></div></div>
+              <div class="th-row out"><div class="th-col"><div class="th-b"><div class="th-q"><b>Nguyễn Văn An</b><span>Giá này đã gồm lên dây lần đầu chưa shop?</span></div>Đã gồm anh ạ. Chở trong ngày, lên dây sau 2 tuần.</div><span class="th-meta">Đã xem 09:14</span></div></div>
+            </div>
+            <div class="th-comp">
+              <div class="th-crow">
+                <span class="tool add" aria-label="Thêm"><i><svg class="i"><use href="#i-plus"/></svg></i></span>
+                <div class="th-field"><span class="ph">Nhắn tin</span><i class="emo" aria-label="Biểu tượng cảm xúc"><svg class="i"><use href="#i-smile"/></svg></i></div>
+                <span class="tool" aria-label="Ghi âm"><svg class="i"><use href="#i-mic"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kênh không gửi được (TikTok): thanh thay ô soạn -->
+          <div class="scr th-scr" data-s="kenh" hidden>
+            <div class="th-top">
+              <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+              <div class="th-head">
+                <span class="ib" aria-label="Quay lại"><svg class="i"><use href="#i-chevron-left"/></svg></span>
+                <span class="th-peer"><span class="th-av">LM</span><b>Lê Minh</b><small>TikTok Cửa hàng Mẫu</small></span>
+                <span class="ib" aria-label="Thông tin khách"><svg class="i"><use href="#i-info"/></svg></span>
+              </div>
+            </div>
+            <div class="th-body">
+              <div class="th-day">20:31, Thứ Ba</div>
+              <div class="th-row mid"><div class="th-col"><div class="th-b">Video cây đàn trắng là mẫu nào vậy shop?</div></div></div>
+              <div class="th-row g"><div class="th-col"><div class="th-b">Có trả góp không?</div></div></div>
+            </div>
+            <div class="th-nosend"><div><svg class="i"><use href="#i-ban"/></svg>Kênh này chưa gửi tin được từ Hộp thư — hãy trả lời trên ứng dụng của kênh.</div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="col">
+        <span class="tag new"><i></i>Đang trả lời · nhóm</span>
+        <div class="ph-hold"><div class="phone p">
+          <div class="island"></div><div class="home"></div>
+
+          <!-- 1-1, đang trả lời một tin: thanh trích + nút ↑ -->
+          <div class="scr th-scr" data-s="hoi">
+            <div class="th-top">
+              <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+              <div class="th-head">
+                <span class="ib" aria-label="Quay lại"><svg class="i"><use href="#i-chevron-left"/></svg></span>
+                <span class="th-peer"><span class="th-av">NA</span><b>Nguyễn Văn An</b><small>Zalo OA Cửa hàng Mẫu</small></span>
+                <span class="ib" aria-label="Thông tin khách"><svg class="i"><use href="#i-info"/></svg></span>
+              </div>
+            </div>
+            <div class="th-body">
+              <div class="th-day">09:12, Hôm nay</div>
+              <div class="th-row mid"><div class="th-col"><div class="th-b">Giá này đã gồm lên dây lần đầu chưa shop?</div></div></div>
+              <div class="th-row g"><div class="th-col"><div class="th-b">Mình muốn xem đàn thứ Bảy này, khoảng 10 giờ sáng được không?</div></div></div>
+              <div class="th-row out mid"><div class="th-col"><div class="th-b">Đã gồm anh ạ.</div></div></div>
+              <div class="th-row out g"><div class="th-col"><div class="th-b">Chở trong ngày, lên dây sau 2 tuần.</div><span class="th-meta">Đã gửi 09:14</span></div></div>
+            </div>
+            <div class="th-comp">
+              <div class="th-reply"><div><b>Nguyễn Văn An</b><span>Mình muốn xem đàn thứ Bảy này, khoảng 10 giờ sáng được không?</span></div><svg class="i"><use href="#i-x"/></svg></div>
+              <div class="th-crow">
+                <span class="tool add" aria-label="Thêm"><i><svg class="i"><use href="#i-plus"/></svg></i></span>
+                <div class="th-field"><span>Được anh, em giữ lịch 10:00 thứ Bảy cho anh nhé</span><i class="emo" aria-label="Biểu tượng cảm xúc"><svg class="i"><use href="#i-smile"/></svg></i></div>
+                <span class="tool send" aria-label="Gửi"><i><svg class="i"><use href="#i-arrow-up"/></svg></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhóm: tên người gửi, avatar 28 ở tin cuối cụm -->
+          <div class="scr th-scr" data-s="kenh" hidden>
+            <div class="th-top">
+              <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+              <div class="th-head">
+                <span class="ib" aria-label="Quay lại"><svg class="i"><use href="#i-chevron-left"/></svg></span>
+                <span class="th-peer"><span class="th-av">KX</span><b>Khách xưởng tháng 11</b><small>Zalo nhóm · 6 người</small></span>
+                <span class="ib" aria-label="Thông tin nhóm"><svg class="i"><use href="#i-info"/></svg></span>
+              </div>
+            </div>
+            <div class="th-body">
+              <div class="th-day">14:20, Hôm nay</div>
+              <div class="th-row mid"><span class="th-gut"></span><div class="th-col"><span class="th-sender">Trần Lan</span><div class="th-b">Cây của chị lên dây xong chưa em?</div></div></div>
+              <div class="th-row g"><span class="th-av s28">TL</span><div class="th-col"><div class="th-b">Chị qua lấy chiều mai.</div></div></div>
+              <div class="th-row out"><div class="th-col"><div class="th-b">Xong rồi chị, em để sẵn ở kho chính.</div></div></div>
+              <div class="th-row"><span class="th-av s28">PH</span><div class="th-col"><span class="th-sender">Phạm Hùng</span><div class="th-b">Cho anh xin ảnh bộ búa sau khi thay.</div></div></div>
+            </div>
+            <div class="th-comp">
+              <div class="th-crow">
+                <span class="tool add" aria-label="Thêm"><i><svg class="i"><use href="#i-plus"/></svg></i></span>
+                <div class="th-field"><span class="ph">Nhắn tin</span><i class="emo" aria-label="Biểu tượng cảm xúc"><svg class="i"><use href="#i-smile"/></svg></i></div>
+                <span class="tool" aria-label="Ghi âm"><svg class="i"><use href="#i-mic"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-so">
+    <h2 id="h-so">Số đo từ code</h2>
+    <div class="kit">
+      <div class="box"><span class="lbl">Bong bóng</span>
+        <div class="types">
+          <div><span>Bo · đuôi</span><code>19 · 5 (giữa cụm 6)</code></div>
+          <div><span>Rộng tối đa</span><code>76%</code></div>
+          <div><span>Đệm</span><code>8 × 13</code></div>
+          <div><span>Khe trong cụm · đổi người</span><code>2 · 8</code></div>
+        </div></div>
+      <div class="box"><span class="lbl">Chữ</span>
+        <div class="types">
+          <div><span style="font:var(--t-chat-message)">Tin nhắn</span><code>15.5 / 1.45</code></div>
+          <div><span style="font:var(--t-chat-meta);color:var(--a-muted)">Đã xem 09:14</span><code>11.5 / 500</code></div>
+          <div><span style="font:var(--t-micro);color:var(--a-day-stamp)">09:12, Hôm nay</span><code>12 / 500 · muted</code></div>
+          <div><span class="th-day now" style="padding:0;text-align:left">09:12, Hôm nay</span><code>code: #8A95A8 · 3,02:1</code></div>
+        </div></div>
+      <div class="box"><span class="lbl">Ô soạn</span>
+        <div class="types">
+          <div><span>Ô nhập</span><code>bo 19 · cao ≥ 38</code></div>
+          <div><span>⊕ · ↑</span><code>34 · 32 trong hộp 44</code></div>
+          <div><span>Ô trống</span><code>mic xám</code></div>
+        </div></div>
+    </div>
+  </section>
+</div>
+
+<script>{{KITJS}}</script>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture chup-do</title>
+<!-- Dựng lại các mẫu gặp khi thử thật omni-flow 27/11 (khổ 768):
+     ĐÚNG phải bắt: cat-mep (nút "Sắp xếp" bị đẩy ra ngoài main cuộn ngang ẩn), vung-bam-sat (2 nút 16px sát nhau),
+                    contrast (chữ bán trong suốt), cuon-hai-lop (thân trang cuộn thêm dưới app shell),
+                    chu-tran-khung (tiền tràn khỏi thẻ), tien-rut-gon (số gọn aria-hidden, số đủ ở sr-only).
+     KHÔNG được báo: link "Bỏ qua điều hướng" 1x1, chữ tắt avatar 9.5px, checkbox 16px đứng riêng (đạt 2.5.8 nhờ khoảng cách),
+                     chữ đo của thư viện biểu đồ nằm ngoài màn, ô trong bảng cuộn ngang. -->
+<style>
+  :root { --bg: #f4f6f9; --fg: #111827; --muted: rgb(17 24 39 / 0.42); }
+  html, body { margin: 0; height: 100%; font: 14px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  .skip { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .shell { display: grid; grid-template-columns: 200px 1fr; height: 100vh; }
+  nav { background: #fff; border-right: 1px solid #e5e7eb; padding: 16px; }
+  nav a { display: block; padding: 8px; color: var(--fg); text-decoration: none; }
+  main { overflow: hidden; display: flex; flex-direction: column; }
+  .cuon { overflow-x: auto; overflow-y: auto; flex: 1; padding: 24px; }
+  .thanh { display: flex; gap: 8px; width: 640px; }
+  .thanh input { flex: 1; height: 36px; }
+  .thanh button { height: 36px; padding: 0 12px; white-space: nowrap; }
+  .avatar { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; font-size: 9.5px; }
+  .mo { color: var(--muted); }
+  .bang { overflow-x: auto; margin-top: 16px; background: #fff; }
+  table { width: 900px; border-collapse: collapse; }
+  td, th { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+  .nho { width: 16px; height: 16px; padding: 0; border: 1px solid #9ca3af; background: #fff; }
+  #do-chu { position: absolute; top: -20000px; left: 0; visibility: visible; }
+  .thua { position: absolute; top: 1400px; left: 0; width: 10px; height: 10px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua điều hướng, tới nội dung chính</a>
+<div class="shell">
+  <nav aria-label="Điều hướng chính"><a href="#">Đơn hàng</a><a href="#">Khách hàng</a></nav>
+  <main id="noi-dung">
+    <div class="cuon">
+      <h1>Đơn hàng</h1>
+      <div class="thanh">
+        <input aria-label="Tìm đơn" placeholder="Tìm mã đơn, khách hàng…">
+        <button>Bộ lọc</button>
+        <button role="combobox" aria-label="Sắp xếp">Ngày chốt mới nhất</button>
+      </div>
+      <p class="mo">Chữ phụ bán trong suốt: tương phản dưới 4.5:1.</p>
+      <p><span class="avatar">AC</span> Anh Cường</p>
+      <div style="display:flex;gap:8px"><div style="width:50px;border:1px solid #d1d5db;background:#fff;padding:8px;white-space:nowrap">16.900.000 ₫</div><span><strong aria-hidden="true">18,5 tr</strong><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">18.500.000 ₫</span></span></div>
+      <p><button class="nho" aria-label="Chọn đơn DH-1"></button></p>
+      <p><button class="nho" aria-label="Lên"></button><button class="nho" aria-label="Xuống"></button></p>
+      <div class="bang"><table><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Ngày chốt</th><th>Thao tác</th></tr>
+        <tr><td>DH-2026-0143</td><td>Cô Lan Vũ</td><td>16.900.000 ₫</td><td>05/09/2026</td><td><button>Mở đơn</button></td></tr></table></div>
+      <div style="height:1800px" aria-hidden="true"></div>
+    </div>
+  </main>
+</div>
+<span id="do-chu">240 tr</span>
+<div class="thua"></div>
+</body>
+</html>

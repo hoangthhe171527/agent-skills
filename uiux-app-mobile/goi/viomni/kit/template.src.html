@@ -1,0 +1,71 @@
+<title>TÊN 2-4 TỪ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>{{KIT}}</style>
+{{ICONS}}
+
+<!-- Khuôn so sánh: trái = bản đang chạy, phải = bản đề xuất. CẢ HAI dùng lớp .phone.p (kit vẽ theo code origin/main);
+     bản đang chạy dựng từ code main bằng chính các khối .p, chỉ khác chỗ đang sai. Lớp .o chỉ còn cho mẫu lịch sử.
+     Mỗi màn một cặp <div class="scr" data-s="ten-man">. Nút chọn màn: <button data-screen="ten-man">.
+     Khối: mau-da-duyet (Ứng dụng, Đơn hàng, Ghi thu, Kho, Chi tiết) · mau-premium (.pr) · mau-chat (.th-*).
+     Thanh tab: icon Phosphor #t-<tên> (nét) / #t-<tên>-f (đặc, mục .on) + nhãn; huy hiệu = <i class="ndot"></i>, không số.
+     Dựng (chạy trong thư mục kit): "C:/Program Files/nodejs/node.exe" build.mjs <src.html> <out.html>. Trước đó: python -I ../scripts/sync-kit-tokens.py --check. -->
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Viomni · App mobile</span>
+    <h1>Một câu nêu hướng thay đổi</h1>
+    <p class="lede">Tối đa hai câu ngắn.</p>
+  </header>
+
+  <section aria-label="So sánh">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Chọn màn">
+        <button type="button" data-screen="man-a" aria-pressed="true">Màn A</button>
+      </div>
+      <div class="seg" role="group" aria-label="Chế độ màu">
+        <button type="button" data-th="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-th="dark" aria-pressed="false">Tối</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <span class="tag old"><i></i>Hiện tại</span>
+        <div class="ph-hold"><div class="phone p">
+          <div class="island"></div><div class="home"></div>
+          <div class="scr" data-s="man-a">
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll"><!-- dựng lại màn đang chạy (code main) bằng các khối .p … --></div>
+          </div>
+        </div></div>
+        <ul class="pts bad" data-pts="o"></ul>
+      </div>
+      <div class="col">
+        <span class="tag new"><i></i>Đề xuất</span>
+        <div class="ph-hold"><div class="phone p">
+          <div class="island"></div><div class="home"></div>
+          <div class="scr" data-s="man-a" id="p-man-a">
+            <div class="sb"><span>9:41</span><svg viewBox="0 0 66 12"><use href="#i-status"/></svg></div>
+            <div class="scroll">
+              <div class="hdr"><span class="ttl2">Tên màn</span><span class="ibtn" aria-label="Thông báo, có mới"><svg class="i"><use href="#i-bell"/></svg><i class="ndot"></i></span></div>
+              <div class="sf"><svg class="i"><use href="#i-search"/></svg><span class="sp">Tìm …</span></div>
+              <div class="seg2"><span class="on">Mục 1<em class="chipn">4</em></span><span>Mục 2</span><span>Tất cả</span></div>
+              <div class="hero"><span class="lb"><span>Nhãn</span><span>phụ</span></span><span class="v tnum">512.000.000đ</span></div>
+              <div class="hdr2">Nhóm</div>
+              <div class="grp">
+                <div class="r"><span class="n">Tên dòng</span><span class="amt tnum">58.000.000đ</span><span class="s">Dòng phụ</span><span class="pill amb">Trạng thái</span></div>
+              </div>
+            </div>
+            <div class="fab" aria-label="Tạo"><svg class="i"><use href="#i-plus"/></svg></div>
+            <div class="tabs"><span><i class="ti"><svg class="tb"><use href="#t-chat"/></svg><i class="ndot"></i></i>Hộp thư</span><span class="on"><i class="ti"><svg class="tb"><use href="#t-receipt-f"/></svg></i>Đơn hàng</span><span><i class="ti"><svg class="tb"><use href="#t-package"/></svg></i>Kho</span><span><i class="ti"><svg class="tb"><use href="#t-check"/></svg></i>Việc</span><span><i class="ti"><svg class="tb"><use href="#t-grid"/></svg></i>Tất cả</span></div>
+          </div>
+        </div></div>
+        <ul class="pts good" data-pts="p"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>window.KIT_POINTS = { 'man-a': { o: ['Lỗi 1', 'Lỗi 2', 'Lỗi 3'], p: ['Sửa 1', 'Sửa 2', 'Sửa 3'] } };</script>
+<script>{{KITJS}}</script>

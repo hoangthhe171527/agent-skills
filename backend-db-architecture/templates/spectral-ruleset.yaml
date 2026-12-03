@@ -1,0 +1,85 @@
+# Spectral OpenAPI Linter Ruleset — `backend-db-architecture`
+# Grounded in: Zalando RESTful API Guidelines, Google AIP, OpenAPI 3.1, RFC 9457, OWASP API Top 10.
+# Usage:
+#   npx @stoplight/spectral-cli lint openapi.yaml --ruleset spectral-ruleset.yaml
+
+extends:
+  - spectral:oas
+
+rules:
+  # 1. API-First Metadata & Versioning
+  info-contact: warn
+  info-description: error
+  oas3-api-servers: error
+
+  # 2. Resource Naming — Zalando #129 (lowercase kebab-case paths, no trailing slash)
+  bd-paths-kebab-case:
+    description: "URL path segments must be lowercase kebab-case (custom methods :verb allowed per Google AIP-136)."
+    severity: error
+    given: "$.paths[*]~"
+    then:
+      function: pattern
+      functionOptions:
+        match: "^(\\/([a-z0-9-]+|\\{[a-zA-Z0-9_]+\\})(:[a-z][a-zA-Z0-9-]*)?)+$"
+
+  bd-no-verbs-in-path:
+    description: "Avoid CRUD verbs (get, create, update, delete, fetch) in URL paths; use HTTP methods."
+    severity: error
+    given: "$.paths[*]~"
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "\\/(get|create|update|delete|remove|fetch|list)[A-Z_-]"
+
+  # 3. Operation hygiene (Zalando & Codegen readiness)
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-tags: error
+  operation-description: warn
+
+  # 4. Security — OWASP API2 / API5 (every operation must declare security or explicit opt-out)
+  bd-security-defined-globally-or-per-op:
+    description: "OpenAPI document must define securitySchemes in components."
+    severity: error
+    given: "$.components"
+    then:
+      field: securitySchemes
+      function: truthy
+
+  # 5. RFC 9457 Problem Details — every 4xx/5xx error response should use application/problem+json
+  bd-error-uses-problem-json:
+    description: "4xx and 5xx responses must return application/problem+json (RFC 9457)."
+    severity: error
+    given: "$.paths[*][*].responses[?(@property.match(/^[45]\\d\\d$/))].content"
+    then:
+      field: "application/problem+json"
+      function: truthy
+
+  # 6. No raw top-level JSON array response — Zalando #110 (wrap lists in object envelope)
+  bd-no-top-level-array-response:
+    description: "Collection responses must wrap items in a JSON object envelope ({ data, pagination }), never a raw root array."
+    severity: error
+    given: "$.paths[*].get.responses[?(@property.match(/^2\\d\\d$/))].content['application/json'].schema"
+    then:
+      field: type
+      function: pattern
+      functionOptions:
+        notMatch: "^array$"
+
+  # 7. Pagination cap — OWASP API4 (limit/page_size query params must declare a maximum)
+  bd-pagination-limit-has-maximum:
+    description: "Pagination parameter (limit / page_size / pageSize) must declare schema.maximum (OWASP API4)."
+    severity: error
+    given: "$.paths[*].get.parameters[?(@.in == 'query' && (@.name == 'limit' || @.name == 'page_size' || @.name == 'pageSize'))].schema"
+    then:
+      field: maximum
+      function: truthy
+
+  # 8. Safe GET — RFC 9110 (GET operations must not define a requestBody)
+  bd-get-no-request-body:
+    description: "HTTP GET must not have a requestBody (RFC 9110)."
+    severity: error
+    given: "$.paths[*].get"
+    then:
+      field: requestBody
+      function: falsy
