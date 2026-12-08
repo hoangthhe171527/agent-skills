@@ -73,7 +73,7 @@ Mỗi mẫu: khi nào · công thức · thành phần · sai hay gặp · ngu�
 | Hộp thoại | Xác nhận mức vừa / cao (§1), hoặc nhập MỘT trường ngắn (mã, tên, số); không để báo tin | Đến khi chọn |
 
 - Một toast một lúc, tối đa 1 nút (≤ 2 từ), nằm trên nút + và thanh tab; một banner một màn.
-- Toast không là lối duy nhất tới một việc. Kết quả đã thấy trước mắt → không báo.
+- Toast không là lối duy nhất tới một việc; **không** bắn toast phía sau sheet / hộp thoại đang mở (hiện tại chỗ trong sheet hoặc hoãn tới khi đóng sheet). Kết quả đã thấy trước mắt → không báo.
 - Báo cho trình đọc màn hình không dời focus: lịch sự cho tin, ngắt lời chỉ cho lỗi chặn.
 - Không bật popup lúc mở màn / theo đồng hồ.
 
@@ -117,7 +117,7 @@ Mỗi mẫu: khi nào · công thức · thành phần · sai hay gặp · ngu�
 2. Một cột; nhóm theo nghĩa ≤ 4–5 trường, đầu nhóm `group-label`; trường liên quan chung một thẻ (Họ + Tên).
 3. Bắt buộc trước, tuỳ chọn thu vào "Thêm chi tiết"; đánh dấu phần thiểu số ("(tuỳ chọn)").
 4. Mặc định thông minh (hôm nay, mình, lần trước); điền thay gõ (quét, GPS, danh bạ); hệ thống tự tính (thành tiền, quy đổi); không bắt nhập lại trong cùng quy trình.
-5. Kiểm khi rời ô; lỗi máy chủ khi gửi → banner đầu form + lỗi từng ô. Không khoá nút; bấm → cuộn tới lỗi đầu, hiện mọi lỗi. Khoá ngay sau khi gửi.
+5. Kiểm khi rời ô (và **xoá lỗi ngay khi người dùng sửa đúng** — thưởng sớm, phạt muộn); gợi ý định dạng đặt trên ô; họ tên ưu tiên một ô chấp nhận đủ Unicode tiếng Việt (không regex chỉ-Latin). Lỗi máy chủ khi gửi → banner đầu form + lỗi từng ô, đọc **một** câu tóm tắt cho trình đọc. Không khoá nút; bấm → cuộn tới lỗi đầu, hiện mọi lỗi. Khoá ngay sau khi gửi.
 6. Nhiều bước (> 1 màn): "Bước n/N" hoặc thanh tiến độ; quay lại được, giữ dữ liệu; tóm tắt mang theo mỗi bước; kết bằng màn Xem lại (§1).
 7. Tự lưu nháp (§2).
 
@@ -151,7 +151,7 @@ Mỗi mẫu: khi nào · công thức · thành phần · sai hay gặp · ngu�
 
 **Công thức:**
 1. Dòng 60–72 (2 dòng): tên + một trạng thái + số canh phải tabular; ‹ không trong dòng; hành động dòng < 3 → vuốt + "…", ≥ 3 → "…".
-2. Danh sách có mục tiêu hiện tổng "124 đơn"; tải thêm bằng dòng khung xương; quay lại giữ vị trí.
+2. Danh sách có mục tiêu hiện tổng "124 đơn"; tải thêm bằng dòng khung xương; quay lại giữ vị trí. Khi sắp xếp / đổi thứ tự động: giữ trạng thái mục, tôn trọng Giảm chuyển động (bỏ hiệu ứng đổi chỗ khi danh sách > ~100–200 mục), và báo trình đọc **một lần** ("Đã sắp xếp theo giá tăng dần, 24 mục").
 3. Vào chế độ chọn: nút "Chọn" trên thanh **hoặc** nhấn giữ một dòng (lối tắt). Ô chọn tròn trái mỗi dòng; thanh trên đổi thành "Huỷ" trái · "Đã chọn 3" giữa · "Chọn tất cả" phải.
 4. *BulkActionBar* đáy (lớp nổi, thay thanh tab) hiện khi chọn ≥ 1: ≤ 3–5 hành động hiện, còn lại "…"; hành động áp cho mọi mục chọn. Trong chế độ chọn, vuốt / hành động từng dòng khoá.
 5. Hành động hàng loạt có tiền / nhiều mục = hệ quả vừa (§1): hộp thoại một lần nêu số mục + tổng tiền (duyệt cấp trung gian: thêm toast Hoàn tác sau đó, §1); mục không hợp lệ bị bỏ qua và nói rõ ("Duyệt 8 · bỏ qua 2 chưa đủ chứng từ").

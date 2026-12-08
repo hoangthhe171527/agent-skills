@@ -63,8 +63,10 @@ Bảng tham chiếu khoảng (mật độ chuẩn, [app]):
 | Lưới cột cho bố cục trang; bên trong thành phần dùng flex / grid tự do | — | [chung] | Chuẩn | M3 codelab + Refactoring UI · C |
 | Bố cục nhiều cột dùng CSS Grid, không tính % bằng flex | — | [chung] | Chuẩn | web.dev macro-layouts · C |
 | Thứ tự HTML một cột phải hợp lý trước khi xếp cột (màn hẹp và trình đọc nhận đúng thứ tự nguồn) | — | [chung] | Sàn | WCAG 1.3.2 · A |
-| Không đảo thứ tự thị giác bằng `order` / `row-reverse` khác thứ tự focus | — | [chung] | Sàn | WCAG 2.4.3 · A |
-| Lưới thẻ tự giãn không cần media query: `repeat(auto-fill, minmax(<min>, 1fr))` | min ≈ 240–320 | [chung] | Chuẩn | web.dev · C |
+| Không đảo thứ tự thị giác bằng `order` / `row-reverse` khác thứ tự focus; `reading-flow` chỉ là tăng cường dần (Limited), không thay thứ tự DOM gốc | — | [chung] | Sàn (DOM) · Hoàn thiện (`reading-flow`) | WCAG 2.4.3 · A; CSS Display 4 · C |
+| Lưới thẻ tự giãn không tràn khung hẹp: `repeat(auto-fit, minmax(min(100%, 16rem), 1fr))` | min ≈ 240–320 | [chung] | Chuẩn | web.dev · C |
+| Căn giữa an toàn (`align-items: safe center`) và `min-inline-size: 0` trên con flex không phải control để mục dài không bị cắt mép | — | [chung] | Chuẩn | CSS Align / Flexbox · C |
+| Kiến trúc CSS dùng `@layer` (và `:has()`, `@scope` khi hợp — chi tiết `phu-luc-nen-tang-web-hien-dai.md`), tránh reset `*` nặng | — | [chung] | Hoàn thiện | CSS Cascade 5 / Selectors 4 · C |
 | Khe giữa hai pane cố định | 24 | [app] | Chuẩn | M3 PaneScaffold · C |
 | Dùng thuộc tính logic (`margin-inline`, `padding-block`, `inline-size`, `inset-inline-start`) thay left / right | — | [chung] | Chuẩn | web.dev logical properties · C |
 
@@ -88,6 +90,7 @@ Shell = sidebar trái (→ 01) + header mảnh + vùng nội dung cuộn độc 
 | Lề trái vùng nội dung = lề phải; tiêu đề trang, thanh công cụ, bảng chung một mép trái | — | [app] | Chuẩn | Carbon 2x grid · C |
 | Panel cạnh danh sách (master–detail) ở ≥ 840; < 840 panel thành trang / lớp phủ toàn màn | 840 | [app] | Chuẩn | M3 window class · C |
 | Phần tử dính (header, thanh chọn nhiều, chân form) không che trọn phần tử đang focus → 09 §6 | — | [chung] | Sàn | WCAG 2.4.11 · A |
+| **Ngân sách khung dính (chống nhiễu)**: thanh fixed / sticky một hàng, tổng cao < 12% viewport, không chồng nhiều thanh dính; banner pháp lý (cookie) không chặn luồng và < 15% viewport | < 12% · < 15% | [chung] | Chuẩn | modern-web-guidance · C |
 
 ## 5. Container và nhịp section [mkt]
 
@@ -116,7 +119,7 @@ Cỡ chữ, line-height đọc dài → 05 §1–3.
 |---|---|---|---|---|
 | Số cột theo số mục: 4 mục → 4 hoặc 2×2, không 3 + 1 mồ côi | 0 ô mồ côi | [chung] | Chuẩn | qđ 16 · D |
 | Thẻ cùng hàng chung mép đáy (`align-items: stretch`); CTA của thẻ ghim đáy, cùng một hàng | — | [chung] | Chuẩn | qđ 16 |
-| Tiêu đề, giá, danh sách trong các thẻ cạnh nhau bắt đầu cùng toạ độ Y | — | [chung] | Hoàn thiện | E |
+| Tiêu đề, giá, danh sách trong các thẻ cạnh nhau bắt đầu cùng toạ độ Y — dùng `grid-template-rows: subgrid` (Baseline Widely Available) thay vì đặt chiều cao cứng | — | [chung] | Hoàn thiện | CSS Grid 2 · C |
 | Một gutter cho cả hai chiều (`gap` một giá trị) | — | [chung] | Chuẩn | qđ 16 |
 | Khối dashboard ghép thành hình chữ nhật kín: không lỗ trống cuối hàng, không khối cao lệch nhau trong một hàng | — | [app] | Chuẩn | qđ 16 · số đo 23 màn |
 
@@ -127,7 +130,7 @@ Cỡ chữ, line-height đọc dài → 05 §1–3.
 | Đặt điểm gãy nơi nội dung vỡ (dòng > 75ch, cột quá hẹp), không theo tên thiết bị | — | [chung] | Chuẩn | web.dev media queries · C |
 | Mốc tham chiếu dùng chung | 600 · 840 · 1200 · 1600 | [chung] | Chuẩn | M3 window class · C; qđ 17 |
 | Media query viết bằng `em` để theo cỡ chữ người dùng | 37.5 · 52.5 · 75 · 100em | [chung] | Hoàn thiện | web.dev · C |
-| Bố cục trang dùng media query; thành phần (thẻ, bộ lọc, khối KPI, media object) dùng container query `container-type: inline-size` | — | [chung] | Chuẩn | web.dev micro-layouts · C; qđ 17 |
+| Bố cục trang dùng media query; thành phần (thẻ, bộ lọc, khối KPI, media object) dùng container query `container-type: inline-size` (tăng cường dần bằng `style()` / `scroll-state()` khi hỗ trợ) | — | [chung] | Chuẩn | web.dev micro-layouts · C; qđ 17 |
 | Mỗi phần tử đổi bố cục ở ≤ 3 mốc | ≤ 3 | [chung] | Hoàn thiện | E |
 | Viết mobile-first: style gốc cho khổ hẹp, thêm `min-width` | — | [chung] | Chuẩn | Tailwind + web.dev · D |
 | Reflow: rộng 320 CSS px chỉ cuộn một chiều, không mất nội dung / chức năng. Miễn: bảng dữ liệu, bản đồ, biểu đồ, thanh công cụ cố định — khung quanh (tiêu đề, tìm, lọc, phân trang) vẫn reflow | 320 | [chung] | Sàn | WCAG 1.4.10 · A; qđ 9 |
@@ -176,11 +179,13 @@ Giá trị + CSS: `token.md` §Mật độ.
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Chiều cao màn dùng `dvh` / `svh` (`min-height: 100dvh`), không `100vh` (bị thanh địa chỉ che) | — | [chung] | Chuẩn | web.dev viewport units · C; qđ 17 |
+| Chiều cao màn dùng `dvh` / `svh` (`min-height: 100dvh`), không `100vh`; chiều ngang dùng `100%` / `100dvw`, không `100vw` (tránh tràn vì thanh cuộn) | — | [chung] | Chuẩn | web.dev viewport units · C; qđ 17 |
 | `html, body { overflow-x: clip }` chặn tràn ngang mà không phá `position: sticky` (không dùng `overflow-x: hidden`) | — | [chung] | Chuẩn | qđ 17 · CSS Overflow 3 |
 | Chẩn đoán tràn ngang tận gốc (phần tử rộng > viewport) — `clip` chỉ là lưới an toàn, không che lỗi | — | [chung] | Chuẩn | WCAG 1.4.10 · A |
-| `<meta name="viewport" content="width=device-width, initial-scale=1">`; không `maximum-scale=1`, không `user-scalable=no` | — | [chung] | Sàn | WCAG 1.4.4 · A |
-| Thanh dính đáy / nút nổi cộng vùng an toàn: `padding-bottom: calc(<đệm> + env(safe-area-inset-bottom))`; dùng `viewport-fit=cover` khi vẽ tràn mép | — | [chung] | Chuẩn | WebKit safe-area · C |
+| `<meta name="viewport" content="width=device-width, initial-scale=1">`; không `maximum-scale=1`, không `user-scalable=no`. Tôn trọng cỡ chữ hệ điều hành: thêm `<meta name="text-scale" content="scale">` và **không** gán cứng `font-size` lên `html` / `:root` | — | [chung] | Sàn (zoom) · Chuẩn (text-scale) | WCAG 1.4.4 · A; modern-web-guidance · C |
+| Ngăn rò cuộn (`overscroll-behavior: contain`) trên vùng cuộn lồng nhau (sidebar, danh sách, modal, drawer); vùng kéo ngang trên mặt cuộn dùng `overscroll-behavior: chain` | — | [chung] | Chuẩn | CSS Overscroll · C |
+| Bản đồ, canvas, ảnh phóng, bảng 2D rộng: hỗ trợ kéo tự do 2 chiều (`scroll-axis-lock: none` + `overscroll-behavior: none`), **không** đặt `touch-action: none` vô điều kiện (phải giữ `pinch-zoom` cho WCAG 1.4.4) | — | [chung] | Chuẩn | WCAG 1.4.4 · A; modern-web-guidance · C |
+| Thanh dính đáy / nút nổi cộng vùng an toàn: `padding-bottom: calc(<đệm> + env(safe-area-inset-bottom, 0px))` và `scroll-padding-bottom` tương ứng; dùng `viewport-fit=cover` khi vẽ tràn mép | — | [chung] | Chuẩn | WebKit safe-area · C |
 | Nội dung cuối trang không bị thanh dính đáy che: đệm đáy vùng cuộn = cao thanh + vùng an toàn + `space-16` | — | [chung] | Sàn | WCAG 2.4.11 · A |
 | Lề cửa sổ < 600 | `space-16` | [chung] | Chuẩn | M3 · C |
 

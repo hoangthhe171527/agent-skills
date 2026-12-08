@@ -112,6 +112,15 @@ Bảng "hướng màu theo ngành" (10 ngành, màu gốc + tương phản đo +
 - Mỗi màu của bộ ngành xếp loại bằng số đo: nền nút chữ trắng (≥ 4.5) · chữ (≥ 4.5) · chỉ icon / chấm (≥ 3). Không đạt → sửa cùng sắc đậm hơn (cam #EA580C → #C2410C, lam trời #0284C7 → #0369A1, hồng #EC4899 → #BE185D, lục #16A34A → #15803D, cam #D97706 → #B45309).
 - Lục / cam sáng làm nhấn (≈ 3.2–3.3:1) chỉ là dấu / icon; nhãn chữ dùng cặp `*-tint` / `*-ink`.
 
+## 8. Bề mặt cố định tối
+
+Các màn / khối luôn tối ngay cả khi app đang ở chế độ Sáng: xem ảnh toàn màn (`MediaGallery`), trình phát video (`VideoPlayer`), máy ảnh / quét mã (`ScanView`), khối mã nguồn, màn cuộc gọi đang diễn ra.
+
+| Luật | Cụ thể | Căn cứ |
+|---|---|---|
+| Dùng bộ token Tối khoanh vùng, không hex rời | Bọc vùng con bằng theme Tối (`Theme(data: darkTheme)` / `.preferredColorScheme(.dark)` / `MaterialTheme(colorScheme = darkColors)`) thay vì tự ghi `#000` / `#fff` rải rác | HIG Dark Mode + M3 · C |
+| Tương phản trên lớp tối / media | Chữ và điều khiển trên nền tối / lớp phủ `scrim` giữ đủ ≥ 4.5:1 (chữ) và ≥ 3:1 (nút, chấm, chỉ báo); kiểm cả chế độ Tương phản cao (`Tối-hc`) | WCAG 1.4.3 / 1.4.11 · A |
+
 ## Soát nhanh
 
 - Màn chỉ đọc vai; màu hệ thống iOS không làm chữ nhỏ.

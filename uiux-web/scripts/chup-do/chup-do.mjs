@@ -35,7 +35,8 @@ const GU = new Set([
 
 // Phát hiện được giữ mức FAIL (Sàn / ảnh hỏng); mọi FAIL khác hạ WARN.
 const SAN = new Set(['contrast', 'overflow', 'cat-mep', 'vung-bam-sat', 'broken-image', 'covered-text', 'clipped-text',
-  'anh-khong-hop-le', 'chu-tran-khung', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error']);
+  'anh-khong-hop-le', 'chu-tran-khung', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error',
+  'thieu-lang', 'viewport-khoa-zoom']);
 
 const args = process.argv.slice(2);
 const flag = (n, def) => { const i = args.indexOf('--' + n); if (i === -1) return def; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -219,6 +220,10 @@ try {
         if (doM.tranKhung && doM.tranKhung.length) add('FAIL', 'chu-tran-khung', `Tiền / mã / ngày tràn khỏi khung của nó: ${doM.tranKhung.join('; ')}.`, 'min-width: 0 + cho khung xuống 1 cột ở khổ hẹp, hoặc cỡ số theo container (→ 05, qđ 26: không thu nhỏ số để vừa).');
         if (doM.voDong && doM.voDong.length) add('WARN', 'ma-xuong-dong', `Mã / tiền / ngày bị bẻ nhiều dòng: ${doM.voDong.join('; ')}.`, 'white-space: nowrap cho mã, tiền, ngày; cho cột định danh đủ rộng (→ thanh-phan-2 §18).');
         if (doM.catMep) add('FAIL', 'cat-mep', `${doM.catMep} phần tử bấm bị đẩy ra ngoài khung nhìn (bị cắt / phải cuộn ngang ẩn mới thấy): ${doM.catMepMau.join('; ')}${doM.khungCuon && doM.khungCuon.length ? ' · khung cuộn ngang: ' + doM.khungCuon.join(', ') : ''}.`,'Cho hàng công cụ xuống dòng / thu vào menu "⋯" ở khổ hẹp (WCAG 1.4.10, → 03).');
+        if (!doM.lang) add('FAIL', 'thieu-lang', 'Thiếu thuộc tính lang trên thẻ <html> (WCAG 3.1.1, Sàn).', 'Đặt <html lang="vi"> (hoặc đúng mã ngôn ngữ trang, → 09 §1).');
+        if (doM.viewportLock) add('FAIL', 'viewport-khoa-zoom', `Thẻ viewport khoá phóng to ("${doM.viewportLock}", trượt WCAG 1.4.4).`, 'Bỏ user-scalable=no và maximum-scale < 2 (→ 03 §10, 09 §1).');
+        if (theme === 'dark' && (doM.lopToi || doM.colorScheme === 'light') && (doM.colorScheme === 'normal' || doM.colorScheme === 'light')) add('WARN', 'color-scheme-lech', `Theme tối đang bật nhưng computed color-scheme của :root là "${doM.colorScheme}" — thanh cuộn và control gốc sẽ vẫn vẽ sáng.`, 'Khai báo color-scheme: dark trên :root[data-theme="dark"] / .dark (→ 06 §8).');
+        if (doM.lcpLazy && doM.lcpLazy.length) add('WARN', 'lcp-lazy', `Ảnh lớn trong màn đầu đang đặt loading="lazy": ${doM.lcpLazy.join('; ')}.`, 'Gỡ loading="lazy" và dùng fetchpriority="high" cho ảnh LCP màn đầu (→ 10 §2).');
       }
       const coveredText = [...new Map(frameChecks.filter(Boolean).flatMap((f, i) => f.covered.map((c) => [c.text, { ...c, screen: i + 1 }]))).values()];
       if (coveredText.length) add('FAIL', 'covered-text', 'Chữ lớn bị phần tử khác che khi cuộn: ' + coveredText.slice(0, 4).map((c) => `"${c.text}" (màn ${c.screen}, che ${Math.round(c.share * 100)}%)`).join('; '), 'Không để gì đè lên tiêu đề; đổi z-index hoặc bố cục.');

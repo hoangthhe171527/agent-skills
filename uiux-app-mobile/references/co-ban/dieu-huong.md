@@ -106,7 +106,7 @@ Danh sách > ~10 mục. Vị trí theo tần suất: tìm là việc chính củ
 Cao 38–48, bo `radius-pill` (hoặc `radius-control`), kính lúp 17–18 `muted`, gợi ý "Tìm + danh từ" ("Tìm khách, mã đơn"). Khung ô không màu nhấn (kể cả khi focus — dùng vòng `focus`). Nút lọc một thành phần chung trong ô: chưa lọc = icon `muted`; đang lọc = viên `ink` đặc + số điều kiện. Viên điều kiện dưới ô cao 30, `fill` / `ink`, ✕ từng điều kiện.
 
 ### Trạng thái
-Đang gõ: ✕ xoá chữ hiện phải; kết quả lọc sau 250–350ms ngừng gõ. Quay lại màn: giữ chữ đã gõ và bộ lọc.
+Đang gõ: ✕ xoá chữ hiện phải; kết quả lọc sau 250–350ms ngừng gõ. Quay lại màn: giữ chữ đã gõ và bộ lọc. Khi dùng kiểu kéo-để-lộ (pull-to-reveal) ô tìm ở đầu danh sách: tách ngưỡng khỏi kéo-làm-mới mạng và luôn giữ nút kính lúp một chạm thay thế (#20).
 
 ### Trợ năng
 Vai trò "ô tìm kiếm"; nút lọc đọc số điều kiện đang áp ("Lọc, 2 điều kiện").

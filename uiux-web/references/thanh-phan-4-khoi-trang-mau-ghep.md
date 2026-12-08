@@ -51,8 +51,8 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 **Dùng khi** mã, link, khoá API, số tài khoản cần dán nơi khác.
 - **Giải phẫu**: icon chép (16) cạnh giá trị, hoặc nút chữ "Chép".
 - **Số đo**: icon button `control-xs` (vùng bấm ≥ 24); đứng sát giá trị `space-4`.
-- **Trạng thái**: bấm → icon thành ✓ + nhãn "Đã chép" ~2 s rồi về; lỗi quyền clipboard → chọn sẵn chữ + "Nhấn Ctrl+C". Không toast.
-- **Phím & ARIA**: `aria-label="Chép mã đơn #1023"`; "Đã chép" qua `role="status"`.
+- **Trạng thái**: bấm → icon thành ✓ + nhãn "Đã chép" ~2 s rồi về (**không** `disabled` nút trong lúc hiện "Đã chép" vì làm rơi focus và chặn bấm lại); lỗi quyền clipboard → chọn sẵn chữ + "Nhấn Ctrl+C". Nút chép lặp theo dòng / khối mã: luôn hiện sẵn trên `@media (hover: none)`, chỉ ẩn-hiện theo `:hover` **và** `:focus-within` trên chuột. Không toast.
+- **Phím & ARIA**: `aria-label="Chép mã đơn #1023"`; vùng `role="status"` đặt **bên ngoài** `<button>` (con bên trong `<button>` bị trình đọc coi là presentational), xen `\u00A0` khi chép lặp để VoiceOver đọc lại (→ `09 §7`).
 - **Lỗi hay gặp**: chép chuỗi khác chuỗi hiển thị (có dấu cách, định dạng); chỉ hiện khi hover.
 
 ### 50. FieldGroup — nhóm trường

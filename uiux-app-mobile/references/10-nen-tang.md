@@ -64,6 +64,11 @@ Dùng khi bọc thành phần cho Android hoặc vẽ artifact Android (khung 41
 | Giảm chuyển động | `MediaQuery.disableAnimationsOf` | `@Environment(\.accessibilityReduceMotion)` | `Settings.Global.ANIMATOR_DURATION_SCALE` | `AccessibilityInfo.isReduceMotionEnabled` |
 | Cỡ chữ hệ thống | `MediaQuery.textScalerOf` | Dynamic Type | `fontScale` | `PixelRatio.getFontScale` |
 | Rung | `HapticFeedback.*` | `.sensoryFeedback` | `LocalHapticFeedback` | `expo-haptics` |
+| Passkey / đăng nhập nhanh | `passkeys` / `credential_manager` | `ASAuthorizationController` | `CredentialManager` | `react-native-passkey` / Expo |
+| Tự điền & SMS OTP | `AutofillGroup` + `AutofillHints.oneTimeCode` | `.textContentType(.oneTimeCode)` | `ContentType.SmsOtpCode` + SMS Retriever / User Consent | `textContentType="oneTimeCode"` + `autoComplete="sms-otp"` + `importantForAutofill` |
+| An toàn bộ gõ IME (Telex/VNI) | `value.composing.isValid` | `markedTextRange != nil` | `TextFieldValue.composition != null` | kiểm cờ IME, không gửi khi đang ghép dấu |
+| Giảm trong suốt / Khác biệt màu | `MediaQuery.highContrastOf` / kênh OS | `accessibilityReduceTransparency` / `accessibilityDifferentiateWithoutColor` | `UiModeManager.getContrast()` | `AccessibilityInfo.isReduceTransparencyEnabled` |
+| Kéo tự do 2D (ảnh / bản đồ) | `InteractiveViewer(constrained: false)` | `UIScrollView` / `MagnifyGesture` + `DragGesture` | `Modifier.transformable` | RNGH `Gesture.Simultaneous(Pan, Pinch)` |
 
 Mỗi app nên bọc các widget gốc này **một lần** trong thư viện thành phần của mình (vd `Omni*` ở Viomni) để token, trạng thái, trợ năng và hiệu năng nằm một chỗ.
 
@@ -111,4 +116,6 @@ Theo bề rộng **cửa sổ** app (M3 window class), không theo loại máy h
 
 Chiều cao compact < 480 (điện thoại xoay ngang): thu thanh trên, sheet cuộn được. Bề rộng đọc ≤ ~560.
 
-**Xoay ngang**: cửa sổ ≥ 600 không được khoá xoay (Android 16 bỏ qua khoá hướng, khoá tỉ lệ; API 37 hết cách tắt). Điện thoại < 600 được khoá dọc, trừ màn cần (ảnh, bảng, video). Xoay / gập / đổi cỡ: giữ trạng thái, đủ chức năng, không viền đen. iPhone Duo / màn gập: không bề rộng cố định, lưới cột chẵn, né vùng gập.
+**Xoay ngang & màn gập**: cửa sổ ≥ 600 không được khoá xoay (Android 16 bỏ qua khoá hướng, khoá tỉ lệ; API 37 hết cách tắt). Điện thoại < 600 được khoá dọc, trừ màn cần (ảnh, bảng, video). Xoay / gập / đổi cỡ: giữ trạng thái, đủ chức năng, không viền đen. Màn gập (Foldable): đọc bản lề qua `FoldingFeature` (Android Jetpack WindowManager) / `MediaQuery.displayFeaturesOf` (Flutter), không bề rộng cố định, lưới cột chẵn, tách 2 vùng né bản lề ở tư thế Book (mở ngang) và Tabletop (nửa gập — nội dung trên, điều khiển dưới).
+
+**Bàn phím ngoài & con trỏ** (iPadOS, tablet Android, Chromebook): mọi sheet / hộp thoại / menu đóng được bằng `Esc` và trả focus; hỗ trợ `Tab` / mũi tên đúng thứ tự đọc, `Enter` / `Cmd+Enter` gửi (kiểm IME đang ghép dấu), và trạng thái hover rõ khi có chuột / trackpad.

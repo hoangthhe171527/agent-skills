@@ -158,7 +158,7 @@ theme = bộ giá trị của tầng semantic: light · dark · hc (light-hc · 
 | Theme / mật độ chỉ đè tầng semantic; không đè primitive, không đè component | — | [chung] | Chuẩn | D |
 | Mỗi semantic có giá trị Sáng + Tối và tỉ lệ tương phản đã đạt ghi trong mô tả | — | [chung] | Chuẩn | Carbon · C |
 | Dùng token có sẵn trước khi tạo token mới; token mới thêm vào `token.md` / `DESIGN.md`, không đặt trong màn | — | [chung] | Chuẩn | E |
-| Không `lighten()` / `darken()` / `color-mix` khi chạy để tạo sắc mới; sắc định sẵn trong primitive | — | [chung] | Chuẩn | Refactoring UI · E |
+| Không `lighten()` / `darken()` / `color-mix` hay `contrast-color()` khi chạy để sinh token hệ thống; sắc định sẵn trong primitive (`contrast-color()` chỉ hợp cho nền bất kỳ do người dùng chọn). Khi cần pha màu với trắng / đen / trung tính / alpha trong hiệu ứng CSS: mặc định **`color-mix(in oklab, …)`**, **cấm** `in oklch` (lỗi Chromium làm dải trung tính bị ánh hồng → `phu-luc-nen-tang-web-hien-dai.md`) | — | [chung] | Chuẩn | Refactoring UI · E; CSS Color 5 / modern-web-guidance · C |
 | Nguồn sự thật token: một file (CSS custom properties hoặc JSON DTCG 2025.10) sinh ra mọi nơi; định dạng + cây thư mục → `phu-luc-token-dtcg.md` | 1 | [chung] | Hoàn thiện | DTCG 2025.10 · C |
 | Tên semantic trong file token trùng tên lõi; Tối / hc là ngữ cảnh của theme, không phải tên token mới (`action-dark` ✗) | — | [chung] | Chuẩn | DTCG Resolver · E |
 
@@ -216,9 +216,9 @@ Suy ra, không đảo màu (qđ 14).
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Khai báo `color-scheme` để control gốc, thanh cuộn, nền mặc định theo theme | — | [chung] | Chuẩn | web.dev · C; qđ 14 |
-| Cách gắn trước khi vẽ (luật ở dòng "Theme mặc định `system`" trên): script inline đặt trong `<head>` trước CSS. App theme bằng **lớp** `.dark` (Tailwind / shadcn): lớp không tự theo media → khi lựa chọn là `system`, script tính `matchMedia('(prefers-color-scheme: dark)')` để gắn lớp và nghe sự kiện `change` | — | [chung] | Chuẩn | qđ 14 |
-| `[data-theme]` thắng `prefers-color-scheme`; khối media chỉ đổi custom property | — | [chung] | Chuẩn | web.dev theming · C |
+| Khai báo `color-scheme` để control gốc, thanh cuộn, nền mặc định theo theme; CSS màu có thể viết gọn bằng `light-dark(<sáng>, <tối>)` (Baseline Newly Available 2024 — giữ khối riêng cho bóng / `hc` và đồng bộ `do-tuong-phan.mjs`). Vùng cố định tối / sáng cục bộ (media, code, trình phát) đặt `color-scheme: dark \| light` trên vùng con và khai lại thuộc tính màu kế thừa | — | [chung] | Chuẩn (`color-scheme`) · Hoàn thiện (`light-dark`) | web.dev / CSS Color 5 · C; qđ 14 |
+| Cách gắn trước khi vẽ (luật ở dòng "Theme mặc định `system`" trên): script inline đặt trong `<head>` trước CSS; đồng bộ giữa các tab qua sự kiện `storage`; **không** xoá lựa chọn người dùng đã ghim chỉ vì OS tự đổi sang trùng theme đó (OS hay đổi theo giờ sáng/tối). Sản phẩm không dành cho dev có thể đặt công tắc theme trong Cài đặt thay vì chiếm chỗ header cố định. App theme bằng **lớp** `.dark` (Tailwind / shadcn): lớp không tự theo media → khi lựa chọn là `system`, script tính `matchMedia('(prefers-color-scheme: dark)')` để gắn lớp và nghe sự kiện `change` | — | [chung] | Chuẩn | qđ 14; modern-web-guidance · C |
+| `[data-theme]` thắng `prefers-color-scheme` và thắng gợi ý `<meta name="color-scheme">` (nhớ gán lại `color-scheme: light \| dark` trên `:root[data-theme=…]`); khối media chỉ đổi custom property | — | [chung] | Chuẩn | web.dev theming · C |
 | Đổi theme không chạy transition màu toàn trang (tắt transition lúc đổi) | — | [chung] | Hoàn thiện | E |
 
 ## 8b. Tăng tương phản
@@ -230,7 +230,7 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 | Mỗi màu semantic có 4 giá trị: Sáng · Tối · Sáng-hc · Tối-hc | 4 | [chung] | Chuẩn | HIG Increase Contrast + M3 · C |
 | `prefers-contrast: more` → theme `hc`: chữ theo cột hc §4, `line` đậm như `line-strong`, viền đặc thay bóng, không kính / mờ | `ink` 11 · `ink-muted` 7 · `line-strong` 4.5 | [chung] | Chuẩn | MDN prefers-contrast · C |
 | `forced-colors: active`: không tắt bằng `forced-color-adjust: none` cho nội dung; chỉnh nhỏ bằng từ khoá hệ thống (`CanvasText`, `ButtonText`, `LinkText`, `Highlight`) | — | [chung] | Sàn | MDN forced-colors · C; WCAG 1.4.11 · A |
-| Thành phần nhận diện bằng bóng / nền có `border: 1px solid transparent`; icon `currentColor` (→ 17); focus bằng `outline` (→ 09) | — | [chung] | Chuẩn | MDN forced-colors · C |
+| Thành phần nhận diện bằng bóng / nền có `border: 1px solid transparent`; icon `currentColor` (→ 17); focus bằng `outline` (→ 09); không dựa vào `box-shadow` / `background-image` / `border-image` đơn độc cho viền, focus hay vạch tab đang chọn | — | [chung] | Chuẩn | MDN forced-colors · C; modern-web-guidance · C |
 
 ## 9. Bo góc · độ cao · z-index
 
@@ -260,7 +260,7 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 | Chỉ 3 bậc bóng; bề mặt và bóng đi theo cặp (`surface-2` + `elev-2`) | 3 | [chung] | Chuẩn | Atlassian elevation + M3 · D |
 | Bóng một nguồn sáng trên (y dương, x = 0), hai lớp (gần đậm–nhỏ + xa nhạt–rộng) | — | [chung] | Hoàn thiện | Refactoring UI · E |
 | Thẻ nghỉ trên [app] không bóng nặng: phân lớp bằng nền + kẻ | — | [app] | Chuẩn | Atlassian · C |
-| Bóng báo cuộn khuất (mép trên / dưới vùng cuộn) được phép, không đếm vào 3 bậc | — | [app] | Hoàn thiện | Atlassian overflow · C |
+| Bóng / mờ báo cuộn khuất (mép vùng cuộn — dùng `container-type: scroll-state` hoặc `animation-timeline: scroll()` → 15 §1) được phép, không đếm vào 3 bậc | — | [app] | Hoàn thiện | Atlassian overflow + CSS Conditional 5 · C |
 
 **Z-index** — một thang, không số tuỳ tiện (`9999`, `z-[60]`).
 
@@ -277,8 +277,8 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Mọi z-index lấy từ thang token; thành phần dùng `isolation: isolate` để giữ z cục bộ | — | [chung] | Chuẩn | quy ước design system + MUI · D |
-| Lớp nổi render qua portal ở gốc `body` để không bị `overflow` / stacking context của cha cắt; lật hướng khi cách mép viewport < 16 | 16 | [chung] | Chuẩn | Radix + MUI + Ant · D |
-| Có `<dialog>.showModal()` / Popover API thì dùng (top layer, khỏi lo z); modal ở top layer thì toast cũng ở top layer (`popover="manual"`) để không bị che | — | [chung] | Hoàn thiện | HTML spec · E |
+| Ưu tiên lớp phủ top-layer gốc: `<dialog>.showModal()` (modal) và Popover API `popover="auto\|manual"` (Baseline — không lo `z-index` hay cha `overflow`); modal ở top layer thì toast cũng đặt `popover="manual"` (nhưng **không** bắn toast sau modal đang mở → `thanh-phan-3 §30`). Tăng cường dần bằng CSS Anchor Positioning (`anchor-name`, `position-anchor`, `position-try-fallbacks`, `@position-try`) và Invoker Commands (`commandfor`/`command`) — chi tiết fallback ở `phu-luc-nen-tang-web-hien-dai.md` | — | [chung] | Chuẩn (`dialog`/`popover`) · Hoàn thiện (Anchor/Invoker) | HTML spec + CSS Anchor · C |
+| Khi dùng portal ở gốc `body` (fallback / widget phức tạp): lật hướng khi cách mép viewport < 16 và giữ đúng thang 6 token z trên | 16 | [chung] | Chuẩn | Radix + MUI + Ant · D |
 | Sheet / modal mở: thanh dính, nút nổi của màn dưới nằm dưới `scrim`, không nổi trên modal | — | [chung] | Sàn | WCAG 2.4.11 · A |
 
 ## Soát nhanh

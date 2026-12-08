@@ -9,4 +9,4 @@ body { font-family: "Noto Sans Display", "Inter Variable", system-ui, sans-serif
 .google { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
 .muted { color: rgb(var(--ink-muted) / 0.8); }
 .he-thong { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-.token { color: var(--ink-muted); background: color-mix(in oklch, var(--action) 10%, transparent); }
+.token { color: var(--ink-muted); background: color-mix(in oklab, var(--action) 10%, transparent); }

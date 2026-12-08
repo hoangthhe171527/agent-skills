@@ -19,12 +19,15 @@ Dấu hiệu rẻ nhất cho thấy trang được *dựng* chứ không *lắp*
 |---|---|---|---|---|
 | `::selection` theo thương hiệu: nền `selected` (hoặc tint của `action`), chữ vẫn đạt 4.5:1 | 4.5:1 | [chung] | Hoàn thiện | E; WCAG 1.4.3 |
 | `caret-color: var(--action)` trong ô nhập | — | [chung] | Hoàn thiện | E |
-| Thanh cuộn: chỉ đổi màu (`scrollbar-color` theo `line-strong` / nền), không đổi độ rộng hay hành vi; `scrollbar-gutter: stable` cho vùng hay đổi chiều cao để bố cục không xô | — | [chung] | Hoàn thiện | E |
+| Thanh cuộn: chỉ đổi màu (`scrollbar-color` theo `line-strong` / nền), **không** animate `scrollbar-color` (lỗi nháy WebKit 311752), con trượt đạt ≥ 3:1 với **cả rãnh lẫn nền khung** (macOS overlay scrollbar có rãnh trong suốt); không đặt `scrollbar-width: thin \| none` khi thiếu lối cuộn thay thế; bọc fallback `::-webkit-scrollbar` trong `@supports not (scrollbar-color: auto)`; `scrollbar-gutter: stable` cho vùng hay đổi chiều cao để bố cục không xô | ≥ 3:1 | [chung] | Hoàn thiện | CSS Scrollbars / modern-web-guidance · C |
 | Vòng focus mang màu thương hiệu qua token `focus`, vẫn ≥ 2px và 3:1 (→ 09 §6) | 2px · 3:1 | [chung] | Chuẩn | WCAG 1.4.11 |
 | Link gạch chân có `text-underline-offset` và `text-decoration-thickness` đặt riêng, không dùng mặc định trình duyệt | offset ~0.15–0.2em (quy ước · E) | [mkt] [nd] | Hoàn thiện | E |
 | Số so cột, số đổi giá trị (đồng hồ đếm, tổng tiền, bảng): `font-variant-numeric: tabular-nums`; kiểm phông thật có hỗ trợ | — | [chung] | Chuẩn | qđ 9 |
-| `accent-color` cho checkbox / radio / range gốc; `color-scheme: light dark` để control gốc đổi theo theme | — | [chung] | Hoàn thiện | qđ 14 |
-| Tiêu đề dùng `text-wrap: balance`, đoạn văn dùng `text-wrap: pretty` (trình duyệt không hỗ trợ thì thôi) | — | [mkt] [nd] | Hoàn thiện | E |
+| `accent-color` cho checkbox / radio / range gốc (kiểm tương phản dấu ✓ trên Safari — Safari giữ ✓ trắng ở Sáng / đen ở Tối và tự đổi nền accent); `color-scheme: light dark` để control gốc đổi theo theme | — | [chung] | Hoàn thiện | qđ 14; modern-web-guidance · C |
+| `user-select: none` **chỉ** dùng cho chrome / tay nắm kéo — **cấm** đặt lên văn bản nội dung (chặn sao chép, dịch, công cụ hỗ trợ) | 0 lên nội dung | [chung] | Chuẩn | modern-web-guidance · C |
+| Gợi ý còn cuộn tiếp (scrollability affordance): **mờ mép (fade)** bằng mask + scroll-driven (`no-clip subtract` để không cắt vòng focus) cho hàng ngang (tab, chip, carousel) hoặc nền có hình; **bóng mép (shadow)** bằng `container-type: scroll-state` (`scrollable`) cho danh sách / bảng / form dọc gắn thanh cố định; chỉ hiện đúng phía còn cuộn, ẩn thanh cuộn thì gợi ý phải đạt ≥ 3:1 | ≥ 3:1 khi ẩn thanh cuộn | [chung] | Hoàn thiện | WCAG 1.4.11 · A; modern-web-guidance · C |
+| Tiêu đề dính theo trạng thái: dùng `@container <tên> scroll-state(stuck: top)` (chỉnh phần tử con, không chỉnh chính container); đặt `overflow-anchor: none` ở cha trực tiếp nếu chiều cao đổi khi dính | — | [chung] | Hoàn thiện | CSS Conditional 5 · C |
+| Tiêu đề dùng `text-wrap: balance`, đoạn văn dùng `text-wrap: pretty` (cấm đặt trên `*`, tránh `balance` trên hộp có viền / nền → 05 §2) | — | [mkt] [nd] | Hoàn thiện | CSS Text 4 · C |
 
 ## 2. Chiều sâu nhẹ
 

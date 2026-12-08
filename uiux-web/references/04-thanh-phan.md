@@ -10,8 +10,8 @@ Luật chung cho mọi thành phần web + bảng tóm chọn thành phần. Th�
 | Màn chỉ ghép thành phần của thư viện; thiếu → thêm vào thư viện (có thẻ trong `thanh-phan.md`), không vẽ tại chỗ trong màn | — | [chung] | Chuẩn | Atomic Design + Carbon · E |
 | Dùng phần tử HTML gốc trước (`button`, `a href`, `input`, `select`, `dialog`, `details`, `table`); chỉ dựng widget ARIA khi gốc không làm được, và khi dựng thì làm **đủ** mẫu phím APG | — | [chung] | Sàn | APG · WCAG 4.1.2 · A |
 | Link để **đi tới** URL; nút để **làm** việc. Không `div`/`span` có `onclick` | — | [chung] | Sàn | WCAG 4.1.2, 2.1.1 · A |
-| Widget tổ hợp (tabs, menu, listbox, radio group, toolbar, grid) = một điểm dừng Tab, bên trong đi bằng mũi tên | 1 điểm dừng | [chung] | Sàn | APG · A |
-| Dialog, combobox, menu, date picker, tabs: dùng thư viện headless có trợ năng đã kiểm, không tự viết focus trap / bàn phím | — | [app] | Chuẩn | Carbon/Atlassian/USWDS · E |
+| Widget tổ hợp (tabs, menu, listbox, radio group, toolbar, grid) = một điểm dừng Tab, bên trong đi bằng mũi tên (`focusgroup` là tăng cường dần khi hỗ trợ, giữ APG JS / headless làm chuẩn) | 1 điểm dừng | [chung] | Sàn | APG · A |
+| Lớp phủ đơn giản dùng HTML gốc (`<dialog>.showModal()`, `popover`, `commandfor` — bảng chọn 3 hướng ở `phu-luc-nen-tang-web-hien-dai.md`); combobox, date picker, menu / tabs phức tạp dùng thư viện headless có trợ năng đã kiểm, không tự viết focus trap / bàn phím | — | [app] | Chuẩn | HTML spec + Carbon/Atlassian/USWDS · C |
 | Mọi màu, cỡ chữ, khoảng, bo, bóng, thời lượng, z-index lấy từ token (`token.md`); không số tay | 0 giá trị thô | [chung] | Chuẩn | Carbon, Atlassian, Fluent · D |
 | Khác nhau chỉ ở hình (cỡ, tông, mật độ) → **biến thể**; khác hành vi / ARIA role → **thành phần mới** | — | [chung] | Chuẩn | Atomic + Carbon · E |
 | Thành phần mới phải khai đủ: 8 trạng thái (§3), 3 mật độ, sáng / tối, chữ dài / ngắn / rỗng, vùng bấm (§6) | — | [chung] | Chuẩn | Carbon, Atlassian · D |
@@ -87,7 +87,7 @@ Tám trạng thái mọi control tương tác phải vẽ khi áp dụng. Chỉ 
 | Không mở modal theo hẹn giờ / khi vào trang; không modal cho bản tin, lỗi form, quảng cáo | 0 | [chung] | Chuẩn | NN/g modal · B |
 | Tiêu đề lớp phủ là cụm động từ khớp nút chính ("Tạo khách hàng" → "Tạo") | — | [chung] | Chuẩn | Carbon, Atlassian, Fluent · D |
 | Bề rộng modal S / M / L | ≈ 400 / 600 / 800 | [app] | Chuẩn | Atlassian [nhớ] · qđ 20 |
-| Lớp phủ có dữ liệu đang nhập không đóng khi bấm nền; đóng bằng Esc / ✕ khi có thay đổi → hỏi (→ 16) | — | [chung] | Sàn | Carbon · C (mất dữ liệu) |
+| Lớp phủ có dữ liệu đang nhập không đóng khi bấm nền; đóng bằng Esc / ✕ khi có thay đổi → hỏi (→ 16), cảnh báo tại chỗ **không** làm xô lệch vị trí nút dưới con trỏ | — | [chung] | Sàn | Carbon · C (mất dữ liệu); modern-web-guidance · C |
 
 ## 5. Thang lớp phủ (z)
 

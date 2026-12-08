@@ -13,7 +13,7 @@ Số nào nguồn không ghi thì ghi **quy ước · E**: dùng làm mặc đ�
 | CLS (tổng xô lệch bố cục) tốt | ≤ 0,1 | [chung] | Chuẩn | web.dev CWV · C |
 | Chấm theo phân vị 75 của người dùng thật (CrUX / RUM); số đo phòng thí nghiệm (Lighthouse) chỉ để tìm nguyên nhân | p75 | [chung] | Chuẩn | web.dev · C |
 | Đo trước rồi mới tối ưu; sửa nút thắt lớn nhất trước | — | [chung] | Chuẩn | web.dev · C; D |
-| Tác vụ JS dài chia nhỏ (nhường luồng chính) để giữ INP | > 50 ms = tác vụ dài | [chung] | Chuẩn | web.dev long tasks · C |
+| Tác vụ JS dài chia nhỏ bằng `scheduler.yield()` (fallback `setTimeout(0)`) và tách mức ưu tiên bằng `scheduler.postTask()` để giữ INP; chẩn đoán INP thực tế bằng `web-vitals/attribution` + Long Animation Frames (LoAF) tách rõ `inputDelay` / `processingDuration` / `presentationDelay` và `styleDuration` vs `layoutDuration` | > 50 ms = tác vụ dài | [chung] | Chuẩn | web.dev long tasks / LoAF · C |
 | Mọi nội dung nạp sau (ảnh, quảng cáo, banner, số đếm huy hiệu) có chỗ giữ sẵn (`aspect-ratio`, ô cố định) để không xô bố cục | CLS ≤ 0,1 | [chung] | Chuẩn | web.dev · C |
 | Ngưỡng cảm nhận thời gian chờ (0,1 / 1 / 10 s) và chỉ báo chờ: → 08 (qđ 23) | — | [chung] | — | qđ 23 |
 
@@ -22,7 +22,7 @@ Số nào nguồn không ghi thì ghi **quy ước · E**: dùng làm mặc đ�
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Mọi `<img>` có `width` + `height` (hoặc `aspect-ratio`); CSS `max-inline-size: 100%; block-size: auto` | 100% | [chung] | Chuẩn | web.dev responsive images · C |
-| Ảnh LCP **không** `loading="lazy"`, có `fetchpriority="high"`; video ở màn đầu có `poster` | — | [chung] | Chuẩn | web.dev · C |
+| Ảnh LCP **không** `loading="lazy"`, đặt `fetchpriority="high"` (tối đa 1–2 ảnh LCP); `fetchpriority="low"` **chỉ** cho ảnh ở màn đầu nhưng ban đầu đang ẩn (slide carousel khuất, mega menu), **không** gắn lên ảnh dưới màn đầu đã có `loading="lazy"` và bỏ `fetchpriority="auto"` thừa; video ở màn đầu có `poster` | ≤ 1–2 ảnh `high` | [chung] | Chuẩn | web.dev / modern-web-guidance · C |
 | Ảnh dưới màn đầu: `loading="lazy"` + `decoding="async"` | — | [chung] | Chuẩn | web.dev · C |
 | Ảnh co theo khổ dùng `srcset` theo bề rộng (`w`) + `sizes` đúng bố cục; không tải ảnh 2000 px cho ô 400 px | — | [chung] | Chuẩn | web.dev · C |
 | Định dạng AVIF / WebP, có JPEG / PNG dự phòng qua `<picture>` khi cần | chất lượng 80–85 (quy ước · E) | [chung] | Chuẩn | D |
@@ -40,7 +40,7 @@ Chọn phông (subset `vietnamese` là Sàn): → 05 (qđ 2). Ở đây chỉ n�
 | `font-display: swap` (thân) hoặc `optional` (phông trang trí) | — | [chung] | Chuẩn | web.dev typography · C |
 | Preload chỉ 1–2 file woff2 dùng ở màn đầu, kèm `crossorigin`; preconnect tới máy chủ phông | ≤ 2 (quy ước · E) | [chung] | Chuẩn | web.dev · C |
 | Chỉ tải các độ đậm thật sự dùng; ưu tiên phông variable khi cần ≥ 3 độ đậm | — | [chung] | Chuẩn | D |
-| Phông dự phòng có `size-adjust` / `ascent-override` khớp số đo để lúc đổi phông không xô dòng (CLS) | — | [chung] | Hoàn thiện | web.dev · C |
+| Phông dự phòng có `size-adjust` / `ascent-override` và `font-size-adjust: from-font` (Baseline Newly Available) để lúc đổi phông không xô dòng (CLS) | — | [chung] | Hoàn thiện | web.dev / CSS Fonts 5 · C |
 | Chữ logo dùng tham số `text=` hoặc SVG thay cho cả bộ phông | — | [mkt] | Hoàn thiện | Google Fonts docs · C |
 
 ## 4. JS / bundle
@@ -48,11 +48,12 @@ Chọn phông (subset `vietnamese` là Sàn): → 05 (qđ 2). Ở đây chỉ n�
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Chia code theo route; component nặng (biểu đồ, editor, bản đồ, trình xem PDF) tải lười bằng `lazy()` / dynamic import | — | [chung] | Chuẩn | D |
-| Tải trước theo ý định: nạp bundle của trang / lớp phủ khi hover hoặc focus vào nút mở | — | [app] | Hoàn thiện | E |
+| Tải trước theo ý định: nạp bundle của trang / lớp phủ khi hover hoặc focus vào nút mở; trang MPA dùng `<script type="speculationrules">` (`prefetch` / `prerender`, `eagerness: "moderate"` — **không** dùng cho SPA, **luôn loại trừ** URL đổi trạng thái như `/logout`, `/logout/*`, `/add-to-cart`) | — | [chung] | Hoàn thiện | Speculation Rules / web.dev · C |
 | Mọi `import` có mặt trong `package.json`; bỏ dependency không dùng | — | [chung] | Chuẩn | D |
 | Không có lỗi script khi tải trang | 0 | [chung] | Chuẩn | D |
 | Dọn event listener, subscription, timer; huỷ request khi component bị gỡ | — | [chung] | Chuẩn | D |
-| Ô tìm gõ-là-lọc có debounce; handler cuộn có throttle (hoặc dùng IntersectionObserver) | 300 ms / 100 ms (quy ước · E) | [chung] | Chuẩn | E |
+| Ô tìm gõ-là-lọc có debounce; việc nặng sau khi ngừng cuộn dùng sự kiện `scrollend` gốc (Baseline Newly Available) thay vì timer debounce trên `scroll` | 300 ms · `scrollend` | [chung] | Chuẩn | CSSOM View / web.dev · C |
+| **Cấm gán HTML chưa làm sạch** vào `innerHTML` / `dangerouslySetInnerHTML`: làm sạch phía client bằng Sanitizer API (`el.setHTML()` / `Document.parseHTML()`, fallback tải điều kiện `DOMPurify` + Trusted Types CSP → `phu-luc-nen-tang-web-hien-dai.md` §5) | 0 XSS | [chung] | Sàn (làm sạch) · Hoàn thiện (`setHTML`) | OWASP · A; Sanitizer API · C |
 | Chống gửi hai lần, cập nhật lạc quan có hoàn nguyên: → 08 | — | [chung] | — | hạng Sàn (trùng dữ liệu) |
 | [mkt] / [nd]: nội dung chính có trong HTML trả về (SSR / SSG), không chỉ dựng ở client | — | [mkt] [nd] | Chuẩn | D |
 | Tailwind: không ghép tên class động (`bg-${c}-500`); dùng bảng ánh xạ tĩnh (→ phụ lục shadcn-tailwind) | — | [chung] | Chuẩn | E |
@@ -64,7 +65,7 @@ Chọn phông (subset `vietnamese` là Sàn): → 05 (qđ 2). Ở đây chỉ n�
 | Không tải và dựng hàng nghìn dòng một lúc: bảng [app] mặc định phân trang; cuộn liên tục thì ảo hoá | thử với ≥ 1.000 mục | [app] | Chuẩn | D |
 | Ảo hoá khi một danh sách hiển thị vài trăm dòng trở lên, hoặc khi đo thấy giật; không ảo hoá "phòng trước" khi chưa đo | ngưỡng gợi ý > 50–200 dòng (quy ước · E) | [app] | Chuẩn | E |
 | Bảng ảo hoá giữ trợ năng (`aria-rowcount` / `aria-rowindex`, → 09 §8); báo cho người dùng biết Ctrl+F của trình duyệt không thấy dòng chưa dựng, nên có ô tìm riêng | — | [app] | Chuẩn | APG grid · C |
-| Khối dài ngoài màn dùng `content-visibility: auto` + `contain-intrinsic-size` | — | [chung] | Hoàn thiện | web.dev · C |
+| Khối dài **dưới màn đầu** dùng `content-visibility: auto` + bắt buộc `contain-intrinsic-size: auto <ước lượng>` (**cấm** đặt lên khối trong màn đầu — làm chậm LCP); vùng phức tạp tự khép trên màn (cột Kanban, lưới thẻ lớn) cô lập reflow bằng `content-visibility: auto` hoặc `contain: layout style paint`; luôn kiểm Tab / Ctrl+F vẫn tới được nội dung bên trong; khối gập cần tìm bằng Ctrl+F dùng `hidden="until-found"` + `beforematch` | — | [chung] | Hoàn thiện | web.dev / CSS Containment · C |
 | Gỡ phần tử khỏi DOM khi cuộn đi không được làm mất chữ đang nhập hay focus | — | [app] | Sàn | WCAG 2.4.3 · A |
 | Biểu đồ nhiều điểm: SVG < 1.000 điểm, Canvas từ 1.000, gộp từ 10.000 (qđ 10 → 04) | — | [chung] | — | qđ 10 |
 
@@ -105,6 +106,7 @@ Luật chuyển động (chỉ `transform` / `opacity`, cấm `transition: all`,
 | Favicon (SVG + ICO dự phòng), `apple-touch-icon`, `theme-color` đặt có chủ ý; manifest hợp lệ nếu dùng | apple-touch-icon 180×180 (quy ước · E) | [chung] | Hoàn thiện | D |
 | Kiểm thẻ chia sẻ (OG) trên URL thật đã deploy, không trên localhost | — | [mkt] [nd] | Chuẩn | E |
 | Một `h1` khớp ý của `<title>`; link nội bộ là `<a href>` thật (→ 09) | — | [mkt] [nd] | Chuẩn | D |
+| (Tùy chọn · Early Preview) Khả năng gọi công cụ cho tác nhân AI (WebMCP): gắn `toolname` / `tooldescription` trên `<form>` ngữ nghĩa hoặc `navigator.modelContext` → `phu-luc-nen-tang-web-hien-dai.md` §5 | — | [chung] | Hoàn thiện | W3C WebMCP CG · E |
 
 ## 9. Trang sau đăng nhập [app]
 

@@ -265,7 +265,7 @@ Trạng thái chuẩn: Thử
 ### Trợ năng
 - "Chuyển tới…" có trong menu và trong hành động trợ năng của từng mục.
 - Dòng khoá đọc lý do: "Danh sách, chọn bảng trước".
-- Sau khi chuyển: focus về mục kế ở chỗ cũ; báo "Đã chuyển tới Đang làm".
+- Sau khi chuyển: chuyển sang danh sách khác → focus về mục kế ở chỗ cũ và báo "Đã chuyển tới Đang làm"; đổi thứ tự trong cùng danh sách (↑/↓) → **giữ focus trên mục vừa dời** và báo vị trí mới ("Đã chuyển lên vị trí 2 trên 8"); khi bật Giảm chuyển động → đổi chỗ tức thì, không trượt các mục lân cận.
 - Kéo thả (khi có): nhấn giữ + rung nhẹ, kích khi nhấc tay (QĐ 20).
 
 ### Nền tảng
@@ -316,7 +316,7 @@ Theo dõi giao đồ: 2 nấc (thấp + cao) là đủ. Phủ tối bản đồ 
 - Chưa có quyền vị trí / chưa chính xác: viên nổi "Vị trí chính xác: Tắt ›" hoặc thẻ trong sheet; không chặn việc.
 - Đang tìm (tài xế, người giao): mốc nhịp nhẹ + "Đang tìm…"; tắt nhịp khi Giảm chuyển động.
 - Bản đồ không tải được: nền `fill`, sheet vẫn dùng được, ô địa chỉ vẫn gõ được (chưa kiểm — đề xuất).
-- MapSheet là lớp nền, không đóng được; chồng lên chỉ một sheet modal mỗi lúc (chọn phương thức trả tiền) (chưa kiểm — đề xuất).
+- MapSheet là lớp nền, không đóng được; kéo bản đồ tự do 2 chiều (không khoá trục 1D, phóng theo tâm chụm, chặn rò cuộn để không kéo nhầm Back hệ thống); chồng lên chỉ một sheet modal mỗi lúc (chọn phương thức trả tiền) (chưa kiểm — đề xuất).
 
 ### Trợ năng
 - Mọi thông tin trên bản đồ (ETA, tuyến, điểm đón) cũng có bằng chữ trong sheet.

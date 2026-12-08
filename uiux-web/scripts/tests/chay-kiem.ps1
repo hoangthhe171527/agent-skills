@@ -23,11 +23,23 @@ $kt = & $node (Join-Path $scripts 'kiem-token.cjs') (Join-Path $fx 'kiem-token\s
 $thay = @($kt.phatHien | ForEach-Object { "$($_.luat) $($_.file):$($_.dong)" }) | Sort-Object
 $can = @('mau-tho Bad.tsx:5', 'tw-mau-tuy-y Bad.tsx:6', 'tw-co-tuy-y Bad.tsx:7', 'tw-co-tuy-y Bad.tsx:8', 'tw-z-tuy-y Bad.tsx:9',
   'tw-mau-bang Bad.tsx:10', 'transition-all Bad.tsx:11', 'outline-none Bad.tsx:12', 'mau-tho styles.css:19',
-  'chu-alpha Alpha.tsx:4', 'chu-alpha Alpha.tsx:5', 'chu-alpha phong.css:10', 'phong-khong-tai phong.css:7') | Sort-Object
+  'chu-alpha Alpha.tsx:4', 'chu-alpha Alpha.tsx:5', 'chu-alpha phong.css:10', 'phong-khong-tai phong.css:7',
+  'forced-color-none Modern.css:2', 'oklch-neutral-mix Modern.css:3', 'break-all Modern.css:4', 'reduced-motion-001ms Modern.css:6',
+  'viewport-khoa-zoom Modern.html:4') | Sort-Object
 foreach ($c in $can) { Test-Ca "bắt: $c" ($thay -contains $c) }
 $thua = @($thay | Where-Object { $can -notcontains $_ })
-Test-Ca 'không báo nhầm (Ok.tsx, BrandMark.tsx, khai báo token, outline có :focus-visible, @media print, text-sm/6, disabled:opacity, phông có @font-face / Google Fonts / hệ thống)' ($thua.Count -eq 0) ($thua -join '; ')
+Test-Ca 'không báo nhầm (Ok.tsx, BrandMark.tsx, khai báo token, outline có :focus-visible, @media print, text-sm/6, disabled:opacity, phông tải, oklab mix, forced-color-ok, code break-all)' ($thua.Count -eq 0) ($thua -join '; ')
 Test-Ca 'nhận ra dự án có token (≥ 10 biến CSS)' ([bool]$kt.coToken)
+
+# ---------- do-tuong-phan ----------
+Write-Output 'do-tuong-phan'
+$dtp = Join-Path $scripts 'do-tuong-phan.mjs'
+$rTok = & $node $dtp (Join-Path (Split-Path $scripts -Parent) 'references\token.md') --json | Out-String | ConvertFrom-Json
+$failTok = @($rTok.rows | Where-Object { $_.ok -eq $false -or $_.thieu }).Count
+Test-Ca 'token.md: 0 cặp trượt ở cả 4 theme' ($failTok -eq 0) "trượt=$failTok"
+$rLd = & $node $dtp (Join-Path $fx 'do-tuong-phan\light-dark.css') --theme light,dark --json | Out-String | ConvertFrom-Json
+$failLd = @($rLd.rows | Where-Object { $_.ok -eq $false -or $_.thieu }).Count
+Test-Ca 'CSS light-dark(): giải đúng Sáng + Tối, 0 cặp trượt' ($failLd -eq 0 -and $rLd.rows.Count -ge 150) "rows=$($rLd.rows.Count) trượt=$failLd"
 
 # ---------- do-tinh ----------
 Write-Output 'do-tinh'
@@ -56,7 +68,7 @@ if ($Chrome) {
   Test-Ca 'checkbox 16px đứng riêng: nhỏ nhưng không "sát" (đạt 2.5.8)' ($vp.bamSatNhau -eq 2)
   Test-Ca 'không edge-text cho chữ đo ngoài màn (span đo chữ kiểu Recharts, top -20000)' ((@($j.findings | Where-Object { $_.id -eq 'edge-text' }) | ForEach-Object { $_.message }) -notmatch '240 tr')
   Test-Ca 'contrast là FAIL (Sàn)' (@($j.findings | Where-Object { $_.id -eq 'contrast' -and $_.level -eq 'FAIL' }).Count -ge 1)
-  Test-Ca 'luật taste FAIL được hạ WARN (exit chỉ vì Sàn)' (@($j.findings | Where-Object { $_.level -eq 'FAIL' -and $_.id -notin @('cat-mep', 'vung-bam-sat', 'contrast', 'overflow', 'covered-text', 'clipped-text', 'broken-image', 'anh-khong-hop-le', 'chu-tran-khung', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error') }).Count -eq 0)
+  Test-Ca 'luật taste FAIL được hạ WARN (exit chỉ vì Sàn)' (@($j.findings | Where-Object { $_.level -eq 'FAIL' -and $_.id -notin @('cat-mep', 'vung-bam-sat', 'contrast', 'overflow', 'covered-text', 'clipped-text', 'broken-image', 'anh-khong-hop-le', 'chu-tran-khung', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error', 'thieu-lang', 'viewport-khoa-zoom') }).Count -eq 0)
   Remove-Item -Recurse -Force $out -ErrorAction SilentlyContinue
 }
 

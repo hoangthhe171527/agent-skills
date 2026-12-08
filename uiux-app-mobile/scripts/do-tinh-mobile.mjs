@@ -12,8 +12,8 @@ import path from 'node:path';
 
 const EXTENSIONS = new Set(['.dart', '.swift', '.kt', '.tsx', '.jsx']);
 const DEFAULT_IGNORE_DIRS = new Set([
-  'node_modules', '.git', '.dart_tool', 'build', 'dist', '.next', 'ios/Pods',
-  'Pods', 'android/.gradle', '.gradle', 'coverage', 'test', 'tests', '__tests__',
+  'node_modules', '.git', '.dart_tool', 'build', 'dist', '.next',
+  'Pods', '.gradle', 'coverage', 'test', 'tests', '__tests__',
   'integration_test', 'goldens', 'l10n', 'generated'
 ]);
 
@@ -31,18 +31,26 @@ const RULES = [
   {
     id: 'fitted-number',
     severity: 'SAN',
-    langs: ['.dart', '.swift'],
-    regex: /\b(FittedBox\s*\(|adjustsFontSizeToFit\s*=\s*true|minimumScaleFactor\s*\()/,
+    langs: ['.dart', '.swift', '.tsx', '.jsx'],
+    regex: /\b(FittedBox\s*\(|adjustsFontSizeToFit(?:\s*=\s*(?:true|\{\s*true\s*\})|(?=\s|\/|>))|minimumScaleFactor\s*\(|minimumFontScale\s*=)/,
     message: 'Thu nhỏ chữ tự động (FittedBox/adjustsFontSizeToFit) — dễ vi phạm luật số đủ, không thu',
     fix: 'Nếu bọc số/tiền: bỏ thu nhỏ, xếp 2 dòng (nhãn trên, số dưới) khi hẹp'
   },
   {
     id: 'fixed-text-size',
     severity: 'SAN',
-    langs: ['.dart', '.tsx', '.jsx'],
-    regex: /\b(textScaleFactor\s*:\s*1(\.0)?\b|TextScaler\.noScaling|allowFontScaling\s*=\s*\{\s*false\s*\})/,
+    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
+    regex: /\b(textScaleFactor\s*:\s*1(\.0)?\b|TextScaler\.noScaling|allowFontScaling\s*=\s*\{\s*false\s*\}|maxFontSizeMultiplier\s*=\s*\{\s*1(?:\.0)?\s*\}|fontScale\s*=\s*1(?:\.0)?f\b)|\.dynamicTypeSize\s*\(\s*\.(?:xSmall|small|medium|large)\s*\)/,
     message: 'Khoá phóng chữ hệ thống — vi phạm trợ năng chữ 1.3x / 200%',
     fix: 'Bỏ khoá scale chữ; dùng layout co giãn theo cỡ chữ người dùng'
+  },
+  {
+    id: 'blocked-paste',
+    severity: 'SAN',
+    langs: ['.dart', '.tsx', '.jsx'],
+    regex: /\b(enableInteractiveSelection\s*:\s*false|contextMenuHidden\s*=\s*\{\s*true\s*\})/,
+    message: 'Chặn chọn / dán văn bản trên ô nhập — vi phạm WCAG 3.3.8 (đăng nhập / OTP không được chặn dán)',
+    fix: 'Cho phép dán và tự điền từ trình quản lý mật khẩu / SMS OTP (chương 08, co-ban/form-trang-thai.md)'
   },
   {
     id: 'keyboard-cover',
@@ -148,6 +156,38 @@ const RULES = [
     regex: /\bColor\s*\(\s*0x[0-9A-Fa-f]{8}\s*\)|['"`]#[0-9A-Fa-f]{6,8}['"`]/,
     message: 'Mã màu hex cứng nằm ngoài file theme/token',
     fix: 'Chuyển sang token màu ngữ nghĩa của hệ thống (chương 17)'
+  },
+  {
+    id: 'fromseed-tonalspot',
+    severity: 'CHUAN',
+    langs: ['.dart'],
+    regex: /ColorScheme\.fromSeed\s*\((?!(?:[^()]|\([^()]*\))*DynamicSchemeVariant\.(?:fidelity|content))/,
+    message: 'ColorScheme.fromSeed mặc định (TonalSpot) làm nhạt sắc thương hiệu',
+    fix: 'Thêm dynamicSchemeVariant: DynamicSchemeVariant.fidelity (hoặc khai ColorScheme từ token.md, chương 17 §2)'
+  },
+  {
+    id: 'deprecated-willpop',
+    severity: 'CHUAN',
+    langs: ['.dart'],
+    regex: /\bWillPopScope\s*\(/,
+    message: 'WillPopScope đã lỗi thời và phá cử chỉ xem trước quay lại (predictive back) trên Android',
+    fix: 'Đổi sang PopScope(canPop: !dirty, ...) và chỉ chặn khi có thay đổi chưa lưu (chương 10, 16-mau.md §2)'
+  },
+  {
+    id: 'orientation-lock',
+    severity: 'CHUAN',
+    langs: ['.dart', '.kt', '.tsx', '.jsx'],
+    regex: /\b(SystemChrome\.setPreferredOrientations\s*\(|ScreenOrientation\.lockAsync\s*\(|SCREEN_ORIENTATION_PORTRAIT\b)/,
+    message: 'Khoá xoay màn hình cứng — vi phạm WCAG 1.3.4 và bị bỏ qua trên Android 16 (cửa sổ ≥ 600)',
+    fix: 'Chỉ khoá trên điện thoại < 600 khi thật sự thiết yếu; cửa sổ ≥ 600 bắt buộc hỗ trợ mọi hướng (chương 10)'
+  },
+  {
+    id: 'premature-autovalidate',
+    severity: 'CANH_BAO',
+    langs: ['.dart'],
+    regex: /\bAutovalidateMode\.always\b/,
+    message: 'AutovalidateMode.always báo lỗi trên ô bắt buộc ngay khi người dùng chưa chạm',
+    fix: 'Đổi sang kiểm khi rời ô / AutovalidateMode.onUserInteraction (co-ban/form-trang-thai.md, 16-mau.md §5)'
   }
 ];
 
@@ -202,6 +242,7 @@ function scanFile(filePath, rootDir) {
   const relPath = path.relative(rootDir, filePath).replace(/\\/g, '/') || path.basename(filePath);
   const isThemeFile = THEME_PATH_RE.test(relPath);
   const content = fs.readFileSync(filePath, 'utf8');
+  const lines = content.split(/\r?\n/);
   const findings = [];
 
   for (const rule of RULES) {
@@ -215,7 +256,7 @@ function scanFile(filePath, rootDir) {
 
     while ((match = re.exec(content)) !== null) {
       const line = lineNumberAt(content, match.index);
-      const lineText = content.split(/\r?\n/)[line - 1]?.trim() || '';
+      const lineText = lines[line - 1]?.trim() || '';
       if (lineText.startsWith('//') || lineText.startsWith('*') || lineText.startsWith('/*')) {
         continue;
       }

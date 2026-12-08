@@ -1,207 +1,114 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light" data-view="upgraded">
+<html lang="vi" data-theme="light" data-hc="0" data-view="upgraded" data-squint="0" data-rm="0">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mobile UI/UX Preview — 390×844</title>
-  <style>
-    /* 1. Map exact Brand Logo OKLCH / Hex Tokens here */
-    :root {
-      --bg-stage: #E8ECF2;
-      --canvas: #F4F6F9;
-      --card: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --border: rgba(15, 23, 42, 0.08);
-      --primary: #0D9488;
-      --primary-soft: rgba(13, 148, 136, 0.10);
-      --primary-ink: #FFFFFF;
-      --positive: #059669;
-      --negative: #DC2626;
-      --warning: #D97706;
-      --phone-w: 390px;
-      --font-scale: 1;
-    }
-    [data-theme="dark"] {
-      --bg-stage: #060B14;
-      --canvas: #0B1422;
-      --card: #132033;
-      --ink: #F1F5F9;
-      --muted: #94A3B8;
-      --border: rgba(255, 255, 255, 0.08);
-      --primary: #14B8A6;
-      --primary-soft: rgba(20, 184, 166, 0.14);
-      --primary-ink: #042F2E;
-      --positive: #34D399;
-      --negative: #F87171;
-      --warning: #FBBF24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg-stage);
-      color: var(--ink);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 68px 16px 32px;
-      transition: background 180ms ease;
-    }
-    .tnum { font-variant-numeric: tabular-nums; }
-
-    /* Studio Control Bar */
-    .studio-bar {
-      position: fixed; top: 12px; z-index: 100;
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px);
-      padding: 6px 10px; border-radius: 999px; color: #F8FAFC; font-size: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-    }
-    .studio-bar button {
-      border: 0; background: transparent; color: #CBD5E1;
-      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .studio-bar button[aria-pressed="true"] { background: #FFFFFF; color: #0F172A; }
-    .studio-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.18); margin: 0 2px; }
-
-    /* Stage & Side-by-Side Support */
-    .stage { display: flex; gap: 28px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
-    [data-view="original"] .pane-upgraded { display: none; }
-    [data-view="upgraded"] .pane-original { display: none; }
-
-    /* 390x844 Phone Bezel */
-    .phone {
-      width: var(--phone-w); height: 844px;
-      background: var(--canvas); color: var(--ink);
-      border-radius: 46px; border: 10px solid #1E293B;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-      position: relative; overflow: hidden;
-      display: flex; flex-direction: column;
-      font-size: calc(15px * var(--font-scale));
-    }
-    .status-bar {
-      height: 44px; padding: 12px 24px 0; flex-shrink: 0;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; font-weight: 600; position: relative;
-    }
-    .island {
-      width: 108px; height: 28px; border-radius: 999px; background: #090D16;
-      position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
-    }
-    /* Thumb-Zone 3-Tier Screen Body */
-    .screen-scroll { flex: 1; overflow-y: auto; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .thumb-bar {
-      padding: 10px 16px 24px; background: var(--card);
-      border-top: 1px solid var(--border); flex-shrink: 0;
-    }
-    .btn-primary {
-      width: 100%; min-height: 48px; border: 0; border-radius: 14px;
-      background: var(--primary); color: var(--primary-ink);
-      font-size: 15px; font-weight: 600; cursor: pointer;
-      transition: transform 120ms ease;
-    }
-    .btn-primary:active { transform: scale(0.98); }
-    .home-pill { width: 134px; height: 5px; border-radius: 999px; background: var(--ink); opacity: 0.22; margin: 12px auto -12px; }
-
-    /* Interactive Bottom Sheet */
-    .sheet-backdrop {
-      position: absolute; inset: 0; background: rgba(9, 13, 22, 0.45);
-      opacity: 0; pointer-events: none; transition: opacity 220ms ease;
-      display: flex; align-items: flex-end; z-index: 20;
-    }
-    .phone[data-sheet="open"] .sheet-backdrop { opacity: 1; pointer-events: auto; }
-    .sheet {
-      width: 100%; background: var(--card); border-radius: 24px 24px 0 0;
-      padding: 10px 18px 28px; transform: translateY(100%);
-      transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    .phone[data-sheet="open"] .sheet { transform: translateY(0); }
-    .drag-pill { width: 36px; height: 4px; border-radius: 999px; background: var(--muted); opacity: 0.35; margin: 0 auto 14px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<meta name="text-scale" content="scale" />
+<title>Mobile UI/UX Preview — 390×844</title>
+<style>
+/* Token lõi theo references/token.md (GÓI: thay accent / font tại đây). */
+:root{color-scheme:light;--bg-stage:#E5E5EA;--canvas:#F2F2F7;--card:#FFFFFF;--sheet:#F2F2F7;--fill:#EBEBF0;--fill-strong:#D1D1D6;--ink:#111113;--muted:#636366;--sep:rgba(60,60,67,.14);--field-edge:#76767A;--accent:#0066D6;--accent-fill:#0066D6;--on-accent:#FFFFFF;--focus:#0066D6;--scrim:rgba(0,0,0,.42);--success-ink:#146C2E;--danger-ink:#C5221F;--shadow-card:0 1px 2px rgba(0,0,0,.04);--phone-w:390px;--font-scale:1;--dur-fast:120ms;--dur-sheet:300ms}
+[data-theme="dark"]{color-scheme:dark;--bg-stage:#111113;--canvas:#000000;--card:#1C1C1E;--sheet:#1C1C1E;--fill:#2C2C2E;--fill-strong:#3A3A3C;--ink:#F2F2F7;--muted:#AEAEB2;--sep:rgba(255,255,255,.14);--field-edge:#8E8E93;--accent:#4DA3FF;--accent-fill:#0A66D6;--on-accent:#FFFFFF;--focus:#4DA3FF;--scrim:rgba(0,0,0,.62);--success-ink:#4CD964;--danger-ink:#FF6961;--shadow-card:none}
+[data-hc="1"]{--ink:#000;--muted:#3A3A3C;--sep:#5A5A5E;--field-edge:#3A3A3C;--accent:#00449E;--accent-fill:#00449E;--focus:#00449E;--shadow-card:none}
+[data-theme="dark"][data-hc="1"]{--ink:#FFF;--muted:#E5E5EA;--sep:#8E8E93;--field-edge:#AEAEB2;--accent:#7CC0FF;--accent-fill:#0050B5;--focus:#7CC0FF;--shadow-card:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Be Vietnam Pro",system-ui,sans-serif;background:var(--bg-stage);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:64px 16px 32px}
+.tnum{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.studio-bar{position:fixed;top:10px;z-index:100;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(17,17,19,.92);padding:6px 10px;border-radius:999px;color:#F2F2F7;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:calc(100vw - 16px)}
+.studio-bar button{border:0;background:transparent;color:#D1D1D6;min-height:28px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.studio-bar button[aria-pressed="true"]{background:#FFF;color:#111113}
+.studio-sep{width:1px;height:16px;background:rgba(255,255,255,.22);margin:0 2px}
+.stage{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+[data-view="original"] .pane-upgraded,[data-view="upgraded"] .pane-original{display:none}
+[data-squint="8"] .stage{filter:blur(8px)}
+[data-squint="20"] .stage{filter:blur(20px)}
+.phone{width:var(--phone-w);height:844px;background:var(--canvas);color:var(--ink);border-radius:46px;border:10px solid #1C1C1E;box-shadow:0 24px 60px rgba(0,0,0,.22);position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:calc(15px * var(--font-scale));line-height:1.4}
+.status-bar{height:47px;padding:12px 24px 0;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;position:relative}
+.island{width:108px;height:28px;border-radius:999px;background:#000;position:absolute;left:50%;top:8px;transform:translateX(-50%)}
+.screen-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.phone[data-sheet="open"] .screen-scroll{overflow:hidden}
+.card{background:var(--card);border:1px solid var(--sep);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-card)}
+.thumb-bar{padding:10px 16px 24px;background:var(--card);border-top:1px solid var(--sep);flex-shrink:0}
+.btn-primary{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent-fill);color:var(--on-accent);font-size:1em;font-weight:600;cursor:pointer;transition:transform var(--dur-fast) cubic-bezier(.2,.8,.2,1)}
+.btn-primary:active{transform:scale(.97)}
+.home-pill{width:134px;height:5px;border-radius:999px;background:var(--ink);opacity:.24;margin:12px auto -12px}
+.sheet-backdrop{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity 200ms cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-end;z-index:20}
+.phone[data-sheet="open"] .sheet-backdrop{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet);border-radius:32px 32px 0 0;border-top:1px solid var(--sep);padding:10px 16px 28px;transform:translateY(100%);transition:transform var(--dur-sheet) cubic-bezier(.2,.9,.25,1)}
+.phone[data-sheet="open"] .sheet{transform:translateY(0)}
+.drag-pill{width:36px;height:5px;border-radius:999px;background:var(--fill-strong);margin:0 auto 14px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btn-close{width:32px;height:32px;min-width:44px;min-height:44px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+[data-rm="1"] .sheet,[data-rm="1"] .sheet-backdrop,[data-rm="1"] .btn-primary{transition:none}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-backdrop,.btn-primary{transition:none}}
+@media (forced-colors:active){.card,.sheet,.btn-primary,.btn-close{border:1px solid CanvasText}}
+</style>
 </head>
 <body>
-  <nav class="studio-bar" aria-label="Preview Controls">
+  <nav class="studio-bar" aria-label="Điều khiển khung xem trước">
     <button type="button" onclick="setView('original')" id="btn-orig" aria-pressed="false">1. Bản gốc</button>
-    <button type="button" onclick="setView('upgraded')" id="btn-up" aria-pressed="true">2. Bản chuẩn UI/UX</button>
+    <button type="button" onclick="setView('upgraded')" id="btn-up" aria-pressed="true">2. Bản chuẩn</button>
     <button type="button" onclick="setView('compare')" id="btn-cmp" aria-pressed="false">So sánh đôi</button>
     <span class="studio-sep"></span>
-    <button type="button" onclick="toggleNarrow()" id="btn-narrow" aria-pressed="false">360px Hẹp</button>
-    <button type="button" onclick="toggleScale()" id="btn-scale" aria-pressed="false">Chữ 1.15×</button>
-    <button type="button" onclick="toggleTheme()" id="btn-theme" aria-pressed="false">Dark Mode</button>
+    <button type="button" onclick="cycleWidth()" id="btn-w" aria-pressed="false">390px</button>
+    <button type="button" onclick="cycleScale()" id="btn-scale" aria-pressed="false">Chữ 1×</button>
+    <button type="button" onclick="toggleTheme()" id="btn-theme" aria-pressed="false">Tối</button>
+    <button type="button" onclick="toggleHc()" id="btn-hc" aria-pressed="false">HC</button>
+    <span class="studio-sep"></span>
+    <button type="button" onclick="cycleSquint()" id="btn-sq" aria-pressed="false">Nheo mắt</button>
+    <button type="button" onclick="toggleRm()" id="btn-rm" aria-pressed="false">Giảm CĐ</button>
   </nav>
 
   <main class="stage">
-    <!-- SLOT 1: ORIGINAL BASELINE (Remove button/pane if greenfield feature has no screen yet) -->
+    <!-- SLOT 1: BẢN ĐANG CHẠY (xoá khi màn mới) -->
     <section class="phone pane-original" aria-label="Bản gốc hiện tại">
       <div class="status-bar"><span class="tnum">9:41</span><div class="island"></div><span>5G 100%</span></div>
       <div class="screen-scroll">
-        <!-- Replace with faithful Original Screen HTML -->
-        <div class="card"><strong>Bản gốc hiện tại</strong><p style="color:var(--muted);margin-top:4px">Tái hiện trung thực màn hình gốc / spec ban đầu để đối chiếu.</p></div>
+        <div class="card"><strong>Bản gốc hiện tại</strong><p style="color:var(--muted);margin-top:4px">Tái hiện trung thực màn đang chạy từ code thật để đối chiếu.</p></div>
       </div>
     </section>
 
-    <!-- SLOT 2: UPGRADED UI/UX PROPOSAL -->
+    <!-- SLOT 2: BẢN ĐỀ XUẤT -->
     <section class="phone pane-upgraded" id="upgraded-phone" data-sheet="closed" aria-label="Bản đề xuất UI/UX">
       <div class="status-bar"><span class="tnum">9:41</span><div class="island"></div><span>5G 100%</span></div>
       <div class="screen-scroll">
-        <!-- Top 1/3: Collapsing Title + Zero-Ellipsis KPI Card -->
-        <!-- Middle 1/3: Scannable Inset Grouped Cards -->
         <div class="card">
-          <div style="font-size:12px;color:var(--muted)">Tổng thu tháng này</div>
-          <div class="tnum" style="font-size:26px;font-weight:700;margin-top:4px;white-space:nowrap">128.450.000 đ</div>
+          <div style="font-size:.86em;color:var(--muted)">Tổng thu tháng này</div>
+          <div class="tnum" style="font-size:2em;font-weight:700;margin-top:4px;letter-spacing:-.03em">128.450.000<span style="font-size:.56em;color:var(--muted);margin-left:2px">đ</span></div>
         </div>
       </div>
-      <!-- Bottom 1/3: One-Handed Primary Thumb Zone -->
       <div class="thumb-bar">
-        <button type="button" class="btn-primary" onclick="toggleSheet(true)">+ Thao tác chính (1 chạm)</button>
+        <button type="button" class="btn-primary" id="sheet-trigger" onclick="toggleSheet(true)">+ Thao tác chính</button>
         <div class="home-pill"></div>
       </div>
-
-      <!-- Interactive Bottom Sheet -->
       <div class="sheet-backdrop" onclick="if(event.target===this)toggleSheet(false)">
-        <div class="sheet">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" id="sheet-panel">
           <div class="drag-pill"></div>
-          <h3 style="font-size:17px;margin-bottom:12px">Bottom Sheet Thao tác nhanh</h3>
-          <button type="button" class="btn-primary" onclick="toggleSheet(false)">Xác nhận</button>
+          <div class="sheet-head">
+            <button type="button" class="btn-close" aria-label="Đóng" onclick="toggleSheet(false)">✕</button>
+            <h3 id="sheet-title" style="font-size:1.13em;font-weight:600">Thao tác nhanh</h3>
+            <span style="width:44px"></span>
+          </div>
+          <button type="button" class="btn-primary" onclick="toggleSheet(false)">Lưu thay đổi</button>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-    function setView(v) {
-      document.documentElement.dataset.view = v;
-      document.getElementById('btn-orig').setAttribute('aria-pressed', v === 'original');
-      document.getElementById('btn-up').setAttribute('aria-pressed', v === 'upgraded');
-      document.getElementById('btn-cmp').setAttribute('aria-pressed', v === 'compare');
-    }
-    function toggleTheme() {
-      const root = document.documentElement;
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      document.getElementById('btn-theme').setAttribute('aria-pressed', next === 'dark');
-    }
-    function toggleNarrow() {
-      const btn = document.getElementById('btn-narrow');
-      const on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', on);
-      document.documentElement.style.setProperty('--phone-w', on ? '360px' : '390px');
-    }
-    function toggleScale() {
-      const btn = document.getElementById('btn-scale');
-      const on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', on);
-      document.documentElement.style.setProperty('--font-scale', on ? '1.15' : '1');
-    }
-    function toggleSheet(open) {
-      document.getElementById('upgraded-phone').dataset.sheet = open ? 'open' : 'closed';
-    }
+    const root=document.documentElement,g=(id)=>document.getElementById(id),W=[390,360,320],S=[1,1.3,2],Q=[0,8,20];
+    let wi=0,si=0,qi=0;
+    function setView(v){root.dataset.view=v;g('btn-orig').setAttribute('aria-pressed',String(v==='original'));g('btn-up').setAttribute('aria-pressed',String(v==='upgraded'));g('btn-cmp').setAttribute('aria-pressed',String(v==='compare'));}
+    function cycleWidth(){wi=(wi+1)%W.length;const w=W[wi],b=g('btn-w');root.style.setProperty('--phone-w',w+'px');b.textContent=w+'px';b.setAttribute('aria-pressed',String(w!==390));}
+    function cycleScale(){si=(si+1)%S.length;const s=S[si],b=g('btn-scale');root.style.setProperty('--font-scale',String(s));b.textContent='Chữ '+s+'×';b.setAttribute('aria-pressed',String(s!==1));}
+    function toggleTheme(){const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;g('btn-theme').setAttribute('aria-pressed',String(n==='dark'));}
+    function toggleHc(){const on=root.dataset.hc!=='1';root.dataset.hc=on?'1':'0';g('btn-hc').setAttribute('aria-pressed',String(on));}
+    function cycleSquint(){qi=(qi+1)%Q.length;const q=Q[qi],b=g('btn-sq');root.dataset.squint=String(q);b.textContent=q?'Nheo '+q+'px':'Nheo mắt';b.setAttribute('aria-pressed',String(q!==0));}
+    function toggleRm(){const on=root.dataset.rm!=='1';root.dataset.rm=on?'1':'0';g('btn-rm').setAttribute('aria-pressed',String(on));}
+    function toggleSheet(open){g('upgraded-phone').dataset.sheet=open?'open':'closed';g(open?'sheet-panel':'sheet-trigger').focus();}
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&g('upgraded-phone').dataset.sheet==='open')toggleSheet(false);});
   </script>
 </body>
 </html>

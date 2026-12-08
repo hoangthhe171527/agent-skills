@@ -22,6 +22,8 @@ Mọi thứ dưới đây làm **một lần trong thành phần** (nhóm, khố
 | Thuộc tính màn chi tiết | Icon 20 `muted` đầu mỗi dòng (người, lịch, sao, cờ) | kẻ thụt 48 |
 | Tiến độ việc con | Vòng 22 nét 3 cạnh "2/4", thay thanh mảnh | — |
 | Ô bình luận | Ghim tệp trái · @ + gửi phải, nền đặc | — |
+| Gợi ý còn cuộn tiếp | Mờ mép cho dải ngang (tab, chip, kệ ảnh); bóng mảnh cho danh sách dọc giáp thanh cố định — chỉ hiện phía còn nội dung | 16–24 mờ mép; ẩn ở hai đầu |
+| Mờ dần đoạn trích / paywall | Gradient mờ về `canvas` / `card` phủ 1–2 dòng cuối; CTA nằm ngoài vùng mờ; không dùng `BackdropFilter` sống khi cuộn | 1.5–2 dòng; ẩn chữ khoá khỏi trình đọc |
 
 Chuyển động đi kèm (đếm số, lấp thanh, Hero cho dòng có ô hình): chương 06.
 

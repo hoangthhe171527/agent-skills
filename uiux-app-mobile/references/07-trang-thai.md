@@ -14,7 +14,7 @@ Màn đẹp ở trạng thái "có dữ liệu" mới chỉ là một phần nă
 
 Thêm khi có: **làm mới** (kéo xuống, giữ dữ liệu cũ), **không quyền** (nói cần quyền gì), **tải thêm** (dòng khung xương cuối danh sách, không nút "Tải thêm"), **hết dữ liệu** (bảng tin dạo xem: không vẽ gì, không "Đã hết"; danh sách có mục tiêu — đơn, tìm, so sánh: hiện tổng "124 đơn" ở đầu hoặc "Đã xem 40/124").
 
-Việc dở dang: mở lại app hiện lối "Tiếp tục …" (bài đang học, phiếu nháp, giỏ chưa trả); mở lại khôi phục màn + vị trí cuộn. Không bật hộp thoại / popup lúc mở màn hay theo đồng hồ.
+Việc dở dang: mở lại app hiện lối "Tiếp tục …" (bài đang học, phiếu nháp, giỏ chưa trả); mở lại khôi phục màn + vị trí cuộn. Không bật hộp thoại / popup lúc mở màn hay theo đồng hồ; lời mời đánh giá store (`SKStoreReviewController` / Play In-App Review) chỉ gọi **sau mốc hoàn thành tích cực**, không cắt ngang lúc khởi động hay giữa tác vụ; banner cập nhật không khẩn luôn hoãn tới lúc rảnh.
 
 ## Phản hồi thao tác
 

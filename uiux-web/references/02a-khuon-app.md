@@ -152,7 +152,8 @@ Khi nào: mọi luồng xác thực (cả [app] lẫn [mkt]).
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Không bắt giải đố / nhớ chữ / chép tay mã; cho dán và cho trình quản lý mật khẩu; CAPTCHA thách thức phải có lối khác | — | [chung] | Sàn | WCAG 3.3.8 · A |
-| `autocomplete` đúng: `username`/`email`, `current-password`, `new-password`, `one-time-code`; OTP chia ô thì dán vào ô đầu tràn đủ | — | [chung] | Sàn | WCAG 1.3.5, 3.3.8 · A |
+| `autocomplete` đúng: `username webauthn` (Passkey Conditional UI) / `email`, `current-password`, `new-password`, `one-time-code`; tắt `spellcheck="false"` trên email/username (và `autocorrect="off" autocapitalize="none"` trên username không phải email). OTP ưu tiên **một ô** `<input type="text" inputmode="numeric" autocomplete="one-time-code">` (hỗ trợ WebOTP `@domain #code` + `form.requestSubmit()`; nếu chia ô trực quan thì dán vào ô đầu tràn đủ) | — | [chung] | Sàn (`autocomplete` / dán) · Chuẩn (1 ô OTP / Conditional UI) | WCAG 1.3.5, 3.3.8 · A; WebAuthn / WebOTP · C |
+| Đăng nhập nhanh trong ngữ cảnh (`Quick Sign-In` / `uiMode: 'immediate'`, kiểm `capabilities.immediateGet`): chỉ dùng ở thao tác ngữ cảnh (thanh toán, lưu mục) có fallback chuẩn, **không** dùng trên trang đăng nhập chuyên dụng hay xác thực lại bước cao | — | [chung] | Hoàn thiện | modern-web-guidance · C |
 | Lỗi đăng nhập chung, không lộ tài khoản có tồn tại ("Email hoặc mật khẩu chưa đúng"); khoá tạm thì nói thời gian mở | — | [chung] | Sàn | OWASP · an toàn |
 | Quên mật khẩu: một ô email → "Nếu email đã đăng ký, thư đã được gửi" + Gửi lại sau đếm ngược | gửi lại ≥ 30–60 s | [chung] | Chuẩn | E |
 | Đặt mật khẩu mới: luật hiện trước, kiểm thời gian thực; không bắt nhập lại khi có nút hiện mật khẩu | — | [chung] | Chuẩn | NN/g · B; WCAG 3.3.7 |

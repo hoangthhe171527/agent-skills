@@ -34,7 +34,7 @@ Trạng thái chuẩn: Thử
 - Lỗi ảnh: ô `fill` + icon ảnh `muted`, vẫn giữ chỗ trong chỉ báo.
 - Có video: ▶ 52 giữa ảnh (khớp VideoPlayer), không tự phát tiếng.
 - Đổi biến thể (màu): băng nhảy về ảnh của biến thể đó (chưa kiểm — đề xuất).
-- Toàn màn: chụm phóng 1×–4×; chạm đúp 1× ↔ 2,5× (số chưa kiểm — đề xuất). Đang phóng thì vuốt ngang dời ảnh, chạm mép mới sang ảnh kế. Vuốt xuống ở 1× = đóng. Chạm một lần ẩn / hiện thanh.
+- Toàn màn: chụm phóng 1×–4× tại **tâm hai ngón tay** (focal point); chạm đúp 1× ↔ 2,5× (số chưa kiểm — đề xuất). Đang phóng hỗ trợ **kéo tự do 2 chiều** (kéo chéo không khoá trục 1D, giữ quán tính cả 2 trục), chỉ nhường sang ảnh kế khi chạm mép ảnh. Vuốt xuống ở 1× = đóng. Chạm một lần ẩn / hiện thanh.
 
 ### Trợ năng
 - Mỗi ảnh có nhãn: "Ảnh 2 trên 8, áo khoác đen, mặt sau". Ảnh trang trí ẩn khỏi trình đọc.

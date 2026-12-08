@@ -1,0 +1,11 @@
+/* Fixture kiem-token 2.2.0: 4 dòng vi phạm + 3 dòng sạch không được báo nhầm. */
+.bad-fc { forced-color-adjust: none; }
+.bad-oklch { background: color-mix(in oklch, var(--primary) 20%, white); }
+.bad-break { word-break: break-all; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; }
+}
+/* Sạch — không được báo nhầm */
+.ok-oklab { background: color-mix(in oklab, var(--primary) 20%, white); }
+.ok-skeleton { forced-color-adjust: none; /* forced-color-ok */ }
+.ok-wrap { overflow-wrap: anywhere; }

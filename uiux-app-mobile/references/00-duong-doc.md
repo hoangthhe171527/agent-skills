@@ -19,7 +19,7 @@ Chọn một đường, đọc đúng file + mục theo thứ tự, dừng ở �
 | 5 | `nganh/<gói>.md` | §1 · §2 · §3 (chỉ màn đang rà) · §7 · §8 | 6.0 |
 | 6 | `04-thanh-phan.md` | Luật chung · Chọn đúng thành phần | 4.5 |
 | 7 | `thanh-phan-37.md` → `co-ban/*.md` | mục lục, rồi thẻ có trên màn (thường 5–7) | 14.3 |
-| 8 | `03-bo-cuc.md` | cả file | 6.9 |
+| 8 | `03-bo-cuc.md` | cả file | 8.1 |
 | 9 | `05-noi-dung.md` | Thang chữ · Số, tiền · Trống, lỗi, xác nhận | 5.5 |
 | 10 | `07-trang-thai.md` | Năm trạng thái | 1.4 |
 | 11 | `08-tro-nang.md` | Bắt buộc · Luật WCAG 2.2 · Lối thay cho cử chỉ | 4.2 |
@@ -29,7 +29,7 @@ Chọn một đường, đọc đúng file + mục theo thứ tự, dừng ở �
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 105 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`, `18`, `16-mau.md` (trừ mẫu dính tới lỗi), `mo-rong/` (trừ thẻ có trên màn), `nghien-cuu/` (trừ tra ký hiệu).
+Tổng ≈ 106 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`, `18`, `16-mau.md` (trừ mẫu dính tới lỗi), `mo-rong/` (trừ thẻ có trên màn), `nghien-cuu/` (trừ tra ký hiệu).
 
 ## b. Màn mới
 
@@ -41,7 +41,7 @@ Tổng ≈ 105 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`
 | 4 | `01-dieu-huong.md` | Đẩy màn, sheet… · Quay lại và thoát · Đầu trang · Ô tìm đặt ở đâu | 5.8 |
 | 5 | `02-khuon-man.md` | khuôn đã chọn · Kiểm khuôn nhanh | 3.0 |
 | 6 | `16-mau.md` | mẫu dính tới màn (thường 2–3 mục) | 5.0 |
-| 7 | `03-bo-cuc.md` | cả file | 6.9 |
+| 7 | `03-bo-cuc.md` | cả file | 8.1 |
 | 8 | `04-thanh-phan.md` | Luật chung · Chọn đúng thành phần · Giới hạn lựa chọn | 5.3 |
 | 9 | `thanh-phan-37.md` → `co-ban/*.md` | mục lục, rồi thẻ dùng trên màn | 14.3 |
 | 10 | `thanh-phan-mo-rong.md` → `mo-rong/*.md` | chỉ thẻ dùng trên màn (nếu có) | 5.0 |
@@ -50,11 +50,11 @@ Tổng ≈ 105 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`
 | 13 | `08-tro-nang.md` | Bắt buộc | 1.8 |
 | 14 | `15-lop-premium.md` | Công thức từng phần · Đề xuất theo loại màn | 4.1 |
 | 15 | `token.md` | Chữ · Khoảng cách · Bo góc · Kích thước (§ Màu chỉ khi đổi màu: +10.2) | 6.4 |
-| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact | 9.0 |
+| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact | 10.3 |
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 120 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghiệm thu), `13` (trừ khi lập gói), `14`, `17`, `18`, `nghien-cuu/`.
+Tổng ≈ 123 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghiệm thu), `13` (trừ khi lập gói), `14`, `17`, `18`, `nghien-cuu/`.
 
 ## c. Form / sheet
 
@@ -65,7 +65,7 @@ Tổng ≈ 120 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghi�
 | 3 | `16-mau.md` | §1 Xác nhận · §2 Nháp · §3 Toast · §5 Form dài · §8 Nhập tiền / §9 Ngày giờ (khi có) | 11.5 |
 | 4 | `03-bo-cuc.md` | Khung chuẩn · Vùng ngón cái · Lớp · Kiểm dòng cuối · Bàn phím | 5.2 |
 | 5 | `04-thanh-phan.md` | Luật chung · Chọn đúng thành phần | 4.5 |
-| 6 | `co-ban/form-trang-thai.md` | cả file (FormField, Chip, Stepper, OtpField…) | 11.3 |
+| 6 | `co-ban/form-trang-thai.md` | cả file (FormField, Chip, Stepper, OtpField…) | 11.6 |
 | 7 | `co-ban/hanh-dong.md` | Button · Sheet · ConfirmDialog · Toast | 9.9 |
 | 8 | `co-ban/dieu-huong.md` | BottomDock | 1.5 |
 | 9 | `mo-rong/nhap-lieu.md` | thẻ dùng: AmountEntry, DateTimePicker, OptionCard, ReasonSheet | 10.0 |
@@ -78,7 +78,7 @@ Tổng ≈ 120 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghi�
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 111 KB. Không cần đọc: khuôn khác ở `02`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, `co-ban/du-lieu.md`, `co-ban/luong.md`, nhóm khác ở `mo-rong/`.
+Tổng ≈ 112 KB. Không cần đọc: khuôn khác ở `02`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, `co-ban/du-lieu.md`, `co-ban/luong.md`, nhóm khác ở `mo-rong/`.
 
 ## d. Màn chat / hộp thư
 
@@ -125,7 +125,7 @@ Tổng ≈ 113 KB. Rà soát màn chat: thêm `11-cham-diem.md` cả file (+9.4)
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 122 KB. Sổ quỹ / thu chi trong app ERP → thêm `nganh/fintech.md` §3 màn đó. Không cần đọc: `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md` (trừ ScanView khi quét mã: +5.5).
+Tổng ≈ 123 KB. Sổ quỹ / thu chi trong app ERP → thêm `nganh/fintech.md` §3 màn đó. Không cần đọc: `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md` (trừ ScanView khi quét mã: +5.5).
 
 ## f. Màn tiền / thanh toán
 
@@ -164,14 +164,14 @@ Giữ thứ tự khối, dữ liệu, thao tác của màn; đổi phong cách v
 | 7 | `thanh-phan-37.md` → `co-ban/*.md` | mục lục, rồi thẻ có trên màn | 14.3 |
 | 8 | `thanh-phan-mo-rong.md` → `mo-rong/*.md` | chỉ thẻ có trên màn (nếu có) | 5.0 |
 | 9 | `16-mau.md` | mẫu dính tới màn (thường 2–3 mục) | 5.0 |
-| 10 | `03-bo-cuc.md` | cả file | 6.9 |
+| 10 | `03-bo-cuc.md` | cả file | 8.1 |
 | 11 | `05-noi-dung.md` | Thang chữ · Số, tiền · Ngày giờ · Trống, lỗi, xác nhận | 6.0 |
 | 12 | `07-trang-thai.md` | Năm trạng thái · Phản hồi thao tác | 3.0 |
 | 13 | `08-tro-nang.md` | Bắt buộc · Lối thay cho cử chỉ | 2.4 |
 | 14 | `15-lop-premium.md` | Công thức từng phần · Đề xuất theo loại màn | 4.4 |
 | 15 | `token.md` | Chữ · Khoảng cách · Bo góc · Kích thước | 6.4 |
-| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact (gốc + đề xuất) | 9.0 |
+| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact (gốc + đề xuất) | 10.3 |
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 126 KB. Màn chat / tiền / form: thay mục 5–9 bằng thẻ của đường d / f / c. Rà nhiều màn: thêm `12-quy-trinh.md` §6 (+1.5). Không cần đọc: `01` (trừ khi đổi điều hướng), `06`, `09`, `10`, `13`, `14`, `17`, `18`, `nghien-cuu/` (trừ tra ký hiệu).
+Tổng ≈ 129 KB. Màn chat / tiền / form: thay mục 5–9 bằng thẻ của đường d / f / c. Rà nhiều màn: thêm `12-quy-trinh.md` §6 (+1.5). Không cần đọc: `01` (trừ khi đổi điều hướng), `06`, `09`, `10`, `13`, `14`, `17`, `18`, `nghien-cuu/` (trừ tra ký hiệu).

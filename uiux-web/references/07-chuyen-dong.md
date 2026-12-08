@@ -23,11 +23,11 @@ Chuyển động chỉ để báo trạng thái, nối nguyên nhân với kết
 | Cấm animate `width`, `height`, `top`, `left`, `right`, `bottom`, `margin`, `padding`, `inset`, `gap`, `flex-basis` | 0 | [chung] | Chuẩn | D · qđ 24 |
 | Cấm `transition: all`; liệt kê đúng thuộc tính | 0 | [chung] | Chuẩn | D · qđ 24 |
 | Thuộc tính paint (`color`, `background-color`, `border-color`, `box-shadow`, `filter`) chỉ cho phần tử nhỏ, cục bộ (nút, chip, ô) | — | [chung] | Chuẩn | D |
-| Mở / gập chiều cao: `grid-template-rows: 0fr → 1fr`, hoặc `interpolate-size: allow-keywords` khi hỗ trợ; không animate `height: auto` bằng JS đo mỗi frame | — | [chung] | Chuẩn | E |
+| Mở / gập chiều cao: `grid-template-rows: 0fr → 1fr`, hoặc `interpolate-size: allow-keywords` / `calc-size()` (và `<details>::details-content` cho accordion, có giá trị fallback; không nội suy trực tiếp giữa hai từ khoá khác nhau); không animate `height: auto` bằng JS đo mỗi frame | — | [chung] | Chuẩn | CSS Values 5 · C |
 | Đổi vị trí phần tử: FLIP (đo một lần → animate `transform`); không xen đọc / ghi layout trong cùng frame | — | [chung] | Chuẩn | D |
 | Không animate biến CSS dùng cho transform / opacity / vị trí, không animate biến được kế thừa xuống cây lớn | — | [chung] | Chuẩn | E |
 | Vạch chỉ báo tab dời bằng `translateX` + `scaleX`, không đổi `width` / `left` | — | [chung] | Chuẩn | E |
-| Focus ring xuất hiện tức thì, không animate | 0 ms | [chung] | Chuẩn | E |
+| Focus ring xuất hiện tức thì, không animate; phần tử có `clip-path` hoặc `mask-image` vẽ vòng focus trên cha không bị cắt | 0 ms | [chung] | Chuẩn | WCAG 2.4.7 · A; modern-web-guidance · C |
 
 ## 3. Thời lượng
 
@@ -61,18 +61,18 @@ Chuyển động chỉ để báo trạng thái, nối nguyên nhân với kết
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Không dùng `ease` mặc định; mọi easing qua token | — | [chung] | Chuẩn | D |
-| Không bounce / elastic / overshoot trên trạng thái UI [app] | 0 | [app] | Chuẩn | D |
+| Không bounce / elastic / overshoot trên trạng thái UI [app]; ở [mkt] / vi tương tác vật lý được dùng hàm `linear(…)` (Baseline Widely Available, viết sau dòng `cubic-bezier` dự phòng, **không** dùng `linear()` có overshoot lên `opacity` để tránh nháy) | 0 ([app]) | [chung] | Chuẩn ([app]) · Hoàn thiện (`linear()`) | CSS Easing 2 · C |
 
 ## 5. Vào / thoát · so le · liên tiếp · vòng lặp
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Lớp phủ mở từ phía nút kích (menu, popover mọc từ mép nút; panel trượt từ cạnh nó đứng); modal: nền fade + hộp `scale(0.96 → 1)` + fade | 0.96 | [chung] | Hoàn thiện | D |
+| Lớp phủ mở từ phía nút kích (menu, popover mọc từ mép nút; panel trượt từ cạnh nó đứng); modal: nền fade + hộp `scale(0.96 → 1)` + fade. Với `<dialog>` / `[popover]` gốc: dùng `@starting-style` + `overlay` + `transition-behavior: allow-discrete` (**viết ở dòng riêng sau** shorthand `transition:`, tránh trình duyệt cũ bỏ cả rule; Firefox bug 1882408 → `phu-luc-nen-tang-web-hien-dai.md`) | 0.96 | [chung] | Hoàn thiện | CSS Transitions 2 · C |
 | Thoát nhanh hơn vào (≈ 60–70%) | 60–70% | [chung] | Chuẩn | qđ 24 |
 | Quãng dịch chuyển nhỏ: hover ≤ 2px, nhấn `scale(0.98)` / `translateY(1px)`, reveal 8–16px | ≤ 16px | [chung] | Hoàn thiện | D |
 | Mờ dần không dừng lơ lửng ở opacity thấp: hoặc ẩn hẳn, hoặc ≥ 0.2 | — | [chung] | Hoàn thiện | E |
 | So le chỉ cho một danh sách đang xuất hiện: 30–50 ms / mục (danh sách > 10 mục 20–40 ms), tổng trễ ≤ 500 ms; mục ngoài màn đầu không trễ | 30–50 ms · ≤ 500 ms | [chung] | Chuẩn | qđ 24 |
-| Đổi trạng thái liên tiếp (mở – đóng – mở nhanh): huỷ / đảo animation đang chạy từ vị trí hiện tại, đặt trạng thái cuối trực tiếp; logic không phụ thuộc `transitionend` / `animationend` | — | [chung] | Sàn | qđ 24 (sai trạng thái) |
+| Đổi trạng thái liên tiếp (mở – đóng – mở nhanh): huỷ / đảo animation đang chạy từ vị trí hiện tại, đặt trạng thái cuối trực tiếp; logic không phụ thuộc mù quáng vào `transitionend` / `animationend` (khi cần đồng bộ với WAAPI, kiểm `el.getAnimations().length === 0` hoặc `event.animation`) | — | [chung] | Sàn | qđ 24 (sai trạng thái); Web Animations · C |
 | Animation không chặn thao tác: bấm được ngay trong lúc lớp phủ đang mở / đóng | — | [chung] | Chuẩn | D |
 | Vòng lặp chỉ cho chỉ báo đang chạy (spinner, skeleton); dừng khi ra khỏi màn (IntersectionObserver) và khi tab ẩn (`visibilitychange`) | — | [chung] | Chuẩn | qđ 24 |
 | Chuyển động tự chạy > 5 s, hoặc tự cập nhật liên tục, có nút Tạm dừng thấy được | 5 s | [chung] | Sàn | WCAG 2.2.2 · A |
@@ -83,10 +83,10 @@ Chuyển động chỉ để báo trạng thái, nối nguyên nhân với kết
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Không nghe sự kiện `scroll` / đọc `scrollY` để dẫn animation; dùng `animation-timeline: view()` / `scroll()` (bọc `@supports`) hoặc IntersectionObserver | 0 listener | [chung] | Chuẩn | D |
+| Không nghe sự kiện `scroll` / đọc `scrollY` để dẫn animation; dùng `animation-timeline: view()` / `scroll()` + `animation-range` (**bọc cả rule và `@keyframes` trong `@supports (animation-timeline: scroll())`** để trình duyệt chưa hỗ trợ không đứng yên ở khung `to`) hoặc IntersectionObserver | 0 listener | [chung] | Chuẩn | Scroll-driven Animations · C |
 | Reveal khi cuộn chạy một lần, chỉ [mkt] / [nd]; [app] không reveal khi cuộn | 1 lần | [chung] | Chuẩn | D |
 | `scroll-behavior: smooth` chỉ trong `@media (prefers-reduced-motion: no-preference)` | — | [chung] | Chuẩn | D |
-| Header co lại khi cuộn: đổi bằng transform / class qua IntersectionObserver trên mốc canh, không đổi `height` theo từng px cuộn | — | [chung] | Chuẩn | E |
+| Header co lại / đổi mặt khi cuộn dính: tăng cường bằng `@container <tên> scroll-state(stuck: top)` (chỉnh phần tử con, không đổi chiều cao chính container; nếu đổi chiều cao đặt `overflow-anchor: none` ở cha trực tiếp) hoặc IntersectionObserver trên mốc canh, không đổi `height` theo từng px cuộn | — | [chung] | Chuẩn | CSS Conditional 5 / modern-web-guidance · C |
 | Parallax nếu có: ≤ 8% quãng cuộn, chỉ [mkt], tắt khi giảm chuyển động | ≤ 8% | [mkt] | Hoàn thiện | E |
 
 ## 7. Hiệu năng
@@ -103,7 +103,7 @@ Chuyển động chỉ để báo trạng thái, nối nguyên nhân với kết
 
 ## 8. Giảm chuyển động
 
-Mỗi chuyển động không gian có **bản thay thế có chủ đích** khi `prefers-reduced-motion: reduce`; trạng thái vẫn đổi, vẫn đọc được. Reset toàn cục (`transition-duration: .01ms`) chỉ là lưới an toàn, không thay cho bảng dưới.
+Mỗi chuyển động không gian có **bản thay thế có chủ đích** khi `prefers-reduced-motion: reduce`; trạng thái vẫn đổi, vẫn đọc được. **Tránh** reset toàn cục `* { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important }` (làm nhiều hiệu ứng giật gắt hơn và phá logic chờ `animationend` / `transitionend`): hãy bọc chuyển động không gian trong `@media (prefers-reduced-motion: no-preference)` hoặc ghi đè có chủ đích trong `reduce`, giữ nguyên đổi màu không dịch chuyển.
 
 | Chuyển động | Bản thay thế |
 |---|---|
@@ -128,7 +128,8 @@ Mỗi chuyển động không gian có **bản thay thế có chủ đích** khi
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Dùng cho chuyển trang / route và biến hình nút → dialog / thẻ → chi tiết; không cho UI tương tác dày cần huỷ giữa chừng (kéo thả, gõ, lọc liên tục) | — | [chung] | Chuẩn | E |
+| Dùng cho chuyển trang / route (MPA dùng `@view-transition { navigation: auto }`) và biến hình nút → dialog / thẻ → chi tiết; ưu tiên `el.startViewTransition()` có phạm vi phần tử khi hỗ trợ (giữ phần còn lại của trang tương tác được); không dùng cho UI tương tác dày hoặc danh sách lớn (> vài trăm mục) | — | [chung] | Chuẩn | CSS View Transitions 2 · C |
+| Chuyển có hướng (tiến / lùi): truyền `types: ['forward' \| 'backward']` và style theo `:active-view-transition-type(...)`; nhóm phần tử cùng kiểu bằng `view-transition-class` hoặc `view-transition-name: match-element` | — | [chung] | Hoàn thiện | CSS View Transitions 2 · C |
 | Kiểm hỗ trợ (`document.startViewTransition` / `@view-transition`); không có thì đổi DOM thẳng, không lỗi | — | [chung] | Chuẩn | D |
 | [app] 150–250 ms, [mkt] 300–500 ms; `view-transition-name` duy nhất mỗi lúc, chỉ đặt cho vài phần tử chính | — | [chung] | Chuẩn | qđ 24 |
 | Sau chuyển: focus đưa tới `h1` của view mới, `<title>` cập nhật (→ 09) | — | [chung] | Sàn | WCAG 2.4.3 · A |

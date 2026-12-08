@@ -123,7 +123,7 @@ Sheet đáy cho một việc ngắn trên đối tượng: ghi, chọn, lọc, s
 Đệm 8 trên / 16 ngang / vùng an toàn + 12 dưới. Sát mép dưới, nền `sheet` đặc (không kính, không nổi cách mép), bo trên `radius-sheet` 28–32, `shadow-sheet`, lớp phủ `scrim` không nhoè. Nấc: vừa (~50%) / lớn (soạn thảo chỉ lớn); cao theo nội dung tối đa 90%; Android mở lần đầu ≤ 50%. Nền sheet do thành phần lo — màn không tự đặt màu nền.
 
 ### Trạng thái
-Kéo xuống / chạm lớp phủ / ✕ / Back Android = cùng một việc: đóng sheet này. Có thay đổi: ưu tiên tự lưu nháp rồi đóng không hỏi; không tự lưu được → action sheet Xoá nháp (đỏ, trên) · Lưu nháp · Tiếp tục sửa (dưới). Chạm ngoài sheet có dữ liệu không được xoá dữ liệu. Bàn phím mở: nút chính đi theo bàn phím. **Một sheet mỗi lúc** — cần sheet khác thì đóng sheet này trước.
+Kéo xuống / chạm lớp phủ / ✕ / Back Android = cùng một việc: đóng sheet này. Chặn cuộn nền phía sau khi sheet mở; khi thân sheet cuộn chạm `scrollOffset == 0`, chuyển mượt sang cử chỉ kéo đóng sheet. Có thay đổi: ưu tiên tự lưu nháp rồi đóng không hỏi; không tự lưu được → action sheet Xoá nháp (đỏ, trên) · Lưu nháp · Tiếp tục sửa (dưới). Chạm ngoài sheet có dữ liệu không được xoá dữ liệu. Bàn phím mở: nút chính đi theo bàn phím. **Một sheet mỗi lúc** — cần sheet khác thì đóng sheet này trước.
 
 ### Trợ năng
 Focus vào sheet khi mở, về nút gốc khi đóng; ✕ có nhãn "Đóng"; sheet có tiêu đề cửa sổ riêng; tay nắm đọc được và bấm được với VoiceOver / TalkBack.

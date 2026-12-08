@@ -70,7 +70,15 @@ Khi chưa cuộn, nút nổi và khay đáy không được che số hay nhãn c
 - Ô đang nhập không bao giờ bị bàn phím che; cuộn ô lên trên bàn phím + 16.
 - Nút chính của form (nút đáy, BottomDock, nút của sheet) đi theo mép trên bàn phím — cả form ngắn lẫn form dài.
 - Chạm ra ngoài / kéo danh sách: ẩn bàn phím.
-- Loại bàn phím đúng nội dung: số (tiền, số lượng — có dấu ngăn nghìn tự chèn), điện thoại, email, URL, mã OTP (`oneTimeCode` / autofill SMS).
+- Loại bàn phím đúng nội dung: số (tiền, số lượng — có dấu ngăn nghìn tự chèn), điện thoại, email, URL, mã OTP (`oneTimeCode` / autofill SMS); gợi ý định dạng đặt **trên ô** để thanh gợi ý / bàn phím không che.
+- **An toàn bộ gõ IME (Telex / VNI & bàn phím ngoài)**: không gửi Enter / Done hoặc báo lỗi ngay khi vùng đang ghép dấu còn mở (`composing.isValid` / `markedTextRange` / `composition` → chương 10).
+
+## Cuộn và mép
+
+- **Khung dính gọn**: thanh cố định trên / đáy < 12% chiều cao màn mỗi thanh, không chồng nhiều thanh dính; thông báo pháp lý không chặn luồng và < 15% cao.
+- **Gợi ý còn cuộn tiếp**: chỉ hiện phía còn nội dung và ẩn ở hai đầu — mờ mép cho dải ngang (tab, chip, băng chuyền), bóng mảnh cho danh sách dọc giáp thanh cố định.
+- **Định vị trước khi vẽ (`scroll-target-on-load`)**: chat (tin mới nhất / chưa đọc), lịch (hôm nay), tab đang chọn mở đúng chỗ ngay khung đầu không nhảy; chừa tỉ lệ ảnh chống xô lệch.
+- **Đầu mục dính & chặn rò cuộn**: chưa dính phẳng / trong suốt → dính sang nền đặc + một kẻ `sep` (không kẻ đôi dưới TopBar); sheet / hộp thoại chặn cuộn nền phía sau và bàn giao kéo đóng ở `scrollOffset == 0`.
 
 ## Màn rộng
 

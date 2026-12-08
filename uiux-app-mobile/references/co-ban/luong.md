@@ -66,7 +66,7 @@ Màn nâng cấp minh bạch: lợi ích, gói, dòng thời gian dùng thử, g
 ✕ tròn rõ (≥ 3:1) góc trên + "Khôi phục mua" (góc trên hoặc chân trang) → lợi ích 3–4 dòng icon + cụm từ → 2 thẻ gói (gói chọn viền 2 `accent`, nhãn "Tiết kiệm 40%" chỉ khi đúng) → dòng thời gian 3 mốc: Hôm nay (mở khoá) · trước 2 ngày (nhắc) · ngày trừ tiền → nút chính nêu hành động + giá → dòng giá ngay dưới nút → Điều khoản · Quyền riêng tư.
 
 ### Trạng thái
-Đang mua: khoá nút, vòng trong nút. Mua xong: cửa một chiều — thay màn bằng màn chào mừng gói.
+Đang mua: khoá nút, vòng trong nút. Mua xong: cửa một chiều — thay màn bằng màn chào mừng gói. Khi dùng teaser mờ dần nội dung bị khoá: phủ gradient về `canvas` / `card` (không `BackdropFilter` sống khi cuộn), CTA đặt ngoài vùng mờ và ẩn chữ khoá khỏi trình đọc.
 
 ### Trợ năng
 Giá đọc đầy đủ kỳ hạn; ✕ có nhãn "Đóng".

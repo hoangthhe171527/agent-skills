@@ -45,26 +45,26 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 
 ### 5. FormField — ô form (nhãn, gợi ý, lỗi)
 **Dùng khi** bọc mọi ô nhập, nhóm chọn. Nhà của bố cục form (qđ 22).
-- **Giải phẫu**: nhãn (+ `*` hoặc "(không bắt buộc)") → [gợi ý định dạng] → ô → dòng gợi ý / lỗi (lỗi thay gợi ý tại cùng chỗ).
-- **Số đo**: nhãn `text-sm` 500, cách ô `space-4`–`space-8`; dòng gợi ý / lỗi `text-sm` (hoặc `text-xs`), cách ô `space-4`. Khoảng giữa field: `form-gap` trên trang (32 ở mật độ chuẩn), `form-gap-inset` trong modal / panel (16; thoáng 24); trước một nhóm `space-32`–`space-40`; ô cuối → nút `space-48`. Form một cột, max-width `form-max` (~640–720) trên trang rộng; chỉ ghép 2–3 ô ngắn liên quan trên một hàng. Độ rộng ô theo dữ liệu (→ Text input).
-- **Trạng thái**: thường · focus · lỗi · chỉ đọc · khoá. Kiểm khi rời ô sau khi đã nhập; không báo lỗi khi đang gõ hay khi Tab qua ô trống; ô hay sai (luật mật khẩu) được kiểm khi gõ, chỉ báo tích cực.
-- **Phím & ARIA**: **[Sàn]** `<label for>` nhìn thấy, luôn hiện (placeholder không thay nhãn — WCAG 3.3.2). Gợi ý + lỗi nối bằng `aria-describedby`; lỗi: `aria-invalid="true"`. Bắt buộc: `required` + dấu nhìn thấy có chú giải đầu form; chọn một quy ước (`*` hoặc "(không bắt buộc)") cho cả sản phẩm. Nhóm radio / checkbox: `fieldset` + `legend`. **[Sàn]** `autocomplete` đúng mục đích (1.3.5); không chặn dán; không bắt nhập lại (3.3.7).
+- **Giải phẫu**: nhãn (+ `*` hoặc "(không bắt buộc)") → **gợi ý định dạng đặt trên ô** (không bị menu tự điền / bàn phím ảo che) → ô → dòng lỗi (khi có lỗi).
+- **Số đo**: nhãn `text-sm` 500, cách ô `space-4`–`space-8`; dòng gợi ý / lỗi `text-sm` (hoặc `text-xs`), cách ô `space-4`. Khoảng giữa field: `form-gap` trên trang (32 ở mật độ chuẩn), `form-gap-inset` trong modal / panel (16; thoáng 24); trước một nhóm `space-32`–`space-40`; ô cuối → nút `space-48`. Form một cột, max-width `form-max` (~640–720) trên trang rộng; chỉ ghép 2–3 ô ngắn liên quan trên một hàng. Độ rộng ô theo dữ liệu (→ Text input). Họ tên ưu tiên một ô `autocomplete="name"`, không regex chỉ-Latin làm lỗi dấu tiếng Việt.
+- **Trạng thái**: thường · focus · lỗi · chỉ đọc · khoá. Kiểm khi rời ô sau khi đã nhập (CSS dùng `:user-invalid` thay `:invalid`, trừ `range`; khi đã hiện lỗi thì xoá lỗi sớm ngay khi người dùng sửa đúng); không báo lỗi khi đang gõ lần đầu hay khi Tab qua ô trống; ô hay sai (luật mật khẩu) được kiểm khi gõ, chỉ báo tích cực.
+- **Phím & ARIA**: **[Sàn]** `<label for>` nhìn thấy, luôn hiện (placeholder không thay nhãn — WCAG 3.3.2). Đồng bộ CSS + ARIA theo `09 §9`: đặt sẵn `aria-invalid="false"`, chỉ gắn ID lỗi vào `aria-describedby` khi đang lỗi, một vùng `role="status"` tập trung. Bắt buộc: `required` + dấu nhìn thấy có chú giải đầu form; chọn một quy ước (`*` hoặc "(không bắt buộc)") cho cả sản phẩm. Nhóm radio / checkbox: `fieldset` + `legend`. **[Sàn]** `autocomplete` + `enterkeyhint` (`next` / `done` / `search`) đúng mục đích (1.3.5); không chặn dán; không bắt nhập lại (3.3.7).
 - **Lỗi hay gặp**: floating label mất tương phản; lỗi chỉ là viền đỏ; lỗi bằng tooltip; xoá dữ liệu người dùng khi lỗi; lỗi chung "Không hợp lệ" (→ 05); hai cột form dài.
 
 ### 6. Text input
 **Dùng khi** chữ ngắn một dòng. **Không dùng khi** chữ dài (→ Textarea), số tiền / đơn vị (→ Number).
 - **Giải phẫu**: [tiền tố icon / chữ] giá trị [hậu tố: đơn vị, nút xoá, icon lỗi, spinner].
-- **Số đo**: cao `control-md` (form), `control-sm` (thanh lọc, bảng); padding ngang `space-12`; chữ `text-sm` [app] desktop, ≥ 16px khi `pointer: coarse` (tránh trình duyệt di động tự phóng); chừa slot phải 24 cho nút xoá / icon / spinner để không nhảy. Độ rộng theo dữ liệu, ví dụ: mã 8–12ch, SĐT ~15ch, email ~30ch, địa chỉ cả cột. **[Sàn]** viền `line-strong` ≥ 3:1.
+- **Số đo**: cao `control-md` (form), `control-sm` (thanh lọc, bảng); padding ngang `space-12`; chữ `text-sm` [app] desktop, ≥ 16px khi `pointer: coarse` (tránh trình duyệt di động tự phóng); chừa slot phải 24 cho nút xoá / icon / spinner để không nhảy. Độ rộng theo dữ liệu, ví dụ: mã 8–12ch, SĐT ~15ch, email ~30ch, địa chỉ cả cột (ô inline gọn có thể tăng cường `field-sizing: content` kèm `min-inline-size` và `max-inline-size`). **[Sàn]** viền `line-strong` ≥ 3:1.
 - **Trạng thái**: viền giữ nguyên độ dày giữa các trạng thái; focus = vòng `focus` (outline), không đổi border; chỉ đọc khác khoá (→ 04 §3).
-- **Phím & ARIA**: `type` / `inputmode` / `autocomplete` / `name` đúng (email, tel, url, `one-time-code`, `current-password`). Placeholder (nếu có) chỉ là ví dụ, ≥ 4.5:1. Nút xoá có `aria-label="Xoá nội dung"`.
+- **Phím & ARIA**: `type` / `inputmode` / `autocomplete` / `enterkeyhint` / `name` đúng (email, tel, url, `username webauthn`, `one-time-code`, `current-password`); đặt `spellcheck="false"` cho email/username/mã (`autocorrect="off" autocapitalize="none"` cho username). OTP ưu tiên một `<input type="text" inputmode="numeric" autocomplete="one-time-code">` (không `type="number"`, không xé 6 ô). Placeholder (nếu có) chỉ là ví dụ, ≥ 4.5:1. Nút xoá có `aria-label="Xoá nội dung"`.
 - **Lỗi hay gặp**: mọi ô full-width; placeholder làm nhãn; chặn dán mật khẩu / OTP; ô OTP 6 ô chặn dán.
 
 ### 7. Textarea
 **Dùng khi** chữ nhiều dòng (ghi chú, mô tả, nội dung). **Không dùng khi** dữ liệu một dòng.
 - **Giải phẫu**: vùng nhập + [bộ đếm ký tự] + dòng gợi ý / lỗi.
-- **Số đo**: tối thiểu 3 dòng (`min-height` ~6rem); `resize: vertical`; tự cao theo nội dung đến tối đa (~10–12 dòng) rồi cuộn; padding `space-8` `space-12`.
+- **Số đo**: tối thiểu 3 dòng (`min-block-size: 3lh`, tối đa `10lh` rồi cuộn); ưu tiên tăng cường dần bằng `field-sizing: content` (kèm `width` cố định, `rows` fallback, chú ý `align-self: start` trong flex/grid); không đặt `resize: none` nếu chưa có tự giãn chiều cao hoặc lối đổi cỡ thay thế; padding `space-8` `space-12`.
 - **Trạng thái**: như Text input. Có giới hạn: hiện "120/500" (luôn, hoặc từ ~80%); vượt thì vẫn cho gõ, báo lỗi đỏ + số vượt — không cắt ngang chữ.
-- **Phím & ARIA**: Enter xuống dòng; gửi bằng Ctrl/⌘+Enter chỉ khi ghi rõ cạnh nút. Bộ đếm nối `aria-describedby`, thông báo qua `role="status"` có debounce (không đọc mỗi phím).
+- **Phím & ARIA**: Enter xuống dòng; gửi bằng Ctrl/⌘+Enter (hoặc Enter trong ô chat) chỉ khi ghi rõ cạnh nút và **[Sàn]** kiểm bộ gõ IME (`e.isComposing || e.keyCode === 229` → `16 §10`). Bộ đếm nối `aria-describedby`, thông báo qua `role="status"` có debounce (không đọc mỗi phím).
 - **Lỗi hay gặp**: `maxlength` cắt chữ dán vào không báo; cao cố định 2 dòng; khoá resize.
 
 ### 8. Select
@@ -72,7 +72,7 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 - **Giải phẫu**: ô hiện giá trị + chevron; khay danh sách.
 - **Số đo**: cao như Text input; chevron 16 ở slot phải; khay `z-dropdown`.
 - **Trạng thái**: chưa chọn hiện "Chọn …" (không là giá trị hợp lệ khi bắt buộc); như Text input.
-- **Phím & ARIA**: ưu tiên `<select>` gốc (chevron vẽ trên wrapper). Tự dựng → mẫu APG Listbox / Select-only combobox: ↑↓, Home / End, gõ chữ, Enter chọn, Esc đóng. **[Sàn]** đổi giá trị không tự gửi form / chuyển trang (WCAG 3.2.2).
+- **Phím & ARIA**: ưu tiên `<select>` gốc (chevron vẽ trên wrapper; tăng cường dần giao diện khay bằng `appearance: base-select` + `::picker(select)` khi cần — giữ chữ thuần trong `<option>` đủ nghĩa cho fallback, không dùng khi muốn giữ bánh xe chọn gốc của OS di động). Tự dựng → mẫu APG Listbox / Select-only combobox: ↑↓, Home / End, gõ chữ, Enter chọn, Esc đóng. **[Sàn]** đổi giá trị không tự gửi form / chuyển trang (WCAG 3.2.2).
 - **Lỗi hay gặp**: select 2 lựa chọn; danh sách 200 tỉnh / sản phẩm không tìm được; select tự vẽ bằng `div` không phím.
 
 ### 9. Combobox / autocomplete
@@ -104,7 +104,7 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 - **Giải phẫu**: nhãn tên tính năng (trái) + công tắc (phải) [+ mô tả phụ]; hoặc công tắc + nhãn.
 - **Số đo**: rãnh ví dụ 28×16 – 36×20; **[Sàn]** vùng bấm ≥ 24 (cả hàng nhãn bấm được); rãnh + núm ≥ 3:1.
 - **Trạng thái**: bật / tắt phân biệt **không chỉ bằng màu** (vị trí núm, có thể ✓ trong núm); đang gửi: núm chuyển ngay (lạc quan), lỗi thì trả về + báo (→ 08 §10).
-- **Phím & ARIA**: `role="switch"` + `aria-checked`, hoặc checkbox gốc; Space đổi. **Nhãn không đổi theo trạng thái** (APG).
+- **Phím & ARIA**: `role="switch"` + `aria-checked`, hoặc `<input type="checkbox" switch>` (tăng cường dần khi hỗ trợ, giữ fallback ARIA tới khi đạt Baseline); Space đổi. **Nhãn không đổi theo trạng thái** (APG).
 - **Lỗi hay gặp**: switch rồi vẫn bắt bấm Lưu; nhãn đổi "Bật" ↔ "Tắt"; dùng màu thương hiệu duy nhất để báo bật.
 
 ### 13. Date / date-range picker
@@ -136,7 +136,7 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 - **Giải phẫu**: icon kính lúp (trái) + ô + nút ✕ (khi có chữ) [+ gợi ý phím "/" hoặc Ctrl K].
 - **Số đo**: cao như ô cùng hàng; rộng đủ truy vấn điển hình (≥ ~27 ký tự); ở thanh lọc `control-sm`.
 - **Trạng thái**: rỗng · có chữ · đang tìm (spinner ở slot phải) · kết quả "18 kết quả" · 0 kết quả (→ 08 §4).
-- **Phím & ARIA**: bọc `<search>` (hoặc `role="search"`); `type="search"`; nhãn có thể `.sr-only` ("Tìm khách hàng") khi ngữ cảnh rõ. Esc xoá chữ. Tìm khi gõ chỉ khi phản hồi < 1 s, debounce ~250 ms; số kết quả qua `role="status"`. Phím một ký tự ("/") chỉ khi focus không ở ô nhập và tắt được (WCAG 2.1.4).
+- **Phím & ARIA**: bọc `<search>` (hoặc `role="search"`); `type="search"` + `enterkeyhint="search"`; nhãn có thể `.sr-only` ("Tìm khách hàng") khi ngữ cảnh rõ. Esc xoá chữ; **[Sàn]** xử lý `Enter` kiểm IME (`16 §10`). Tìm khi gõ chỉ khi phản hồi < 1 s, debounce ~250 ms; số kết quả qua `role="status"`. Phím một ký tự ("/") chỉ khi focus không ở ô nhập và tắt được (WCAG 2.1.4).
 - **Lỗi hay gặp**: chỉ có icon phải bấm mới thấy ô (trang tìm nhiều); không ghi phạm vi tìm; nhảy về đầu trang mỗi phím gõ.
 
 ### 17. ErrorSummary — tóm tắt lỗi

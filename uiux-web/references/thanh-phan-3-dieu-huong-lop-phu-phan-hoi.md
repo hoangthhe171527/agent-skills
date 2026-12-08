@@ -10,17 +10,17 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 ### 21. Tabs
 **Dùng khi** các mặt của cùng một đối tượng (Khách hàng: Tổng quan · Đơn · Hoạt động), người dùng không cần so sánh giữa tab. **Không dùng khi** lọc (→ chip / phân đoạn), các bước (→ Stepper), cần so sánh nội dung, số mục không biết trước (→ Accordion).
 - **Giải phẫu**: dải tab một hàng (nhãn [số đếm `ink-muted`]) + vạch chỉ báo + panel.
-- **Số đo**: cao `control-md` (36 / 40) hoặc `control-sm` (32); nhãn 1–2 chữ, `text-sm`; vạch đang chọn 2px `action`; khe giữa tab `space-16`–`space-24`; ≤ ~7 tab hiện; tràn → cuộn ngang có nút mũi tên, không xuống dòng.
-- **Trạng thái**: đang chọn ≥ 2 tín hiệu (vạch + chữ `ink` 600); chưa chọn vẫn đọc rõ (`ink-muted` ≥ 4.5:1). Vạch di chuyển bằng transform (→ 07).
-- **Phím & ARIA** (APG Tabs): `tablist` (có nhãn) > `tab` (`aria-selected`, `aria-controls`) ; `tabpanel` (`aria-labelledby`). Tab vào tab đang chọn; ←/→ đổi (vòng); Home / End; Tab tiếp vào panel. Kích hoạt tự động khi panel có sẵn; thủ công (Enter / Space) khi panel phải tải. **Tab đổi route = link + `aria-current="page"`**, không dùng `tablist`. Tab trong [app] nên đổi URL (deep link).
+- **Số đo**: cao `control-md` (36 / 40) hoặc `control-sm` (32); nhãn 1–2 chữ, `text-sm`; vạch đang chọn 2px `action`; khe giữa tab `space-16`–`space-24`; ≤ ~7 tab hiện; tràn → một hàng duy nhất cuộn ngang kèm mờ mép + `scrollIntoView({ container: 'nearest' })` (hoặc menu tràn dùng `IntersectionObserver` giữ tab đang chọn trong thanh mà không đảo DOM / CSS `order`), không xuống hai dòng.
+- **Trạng thái**: đang chọn ≥ 2 tín hiệu (vạch + chữ `ink` 600); chưa chọn vẫn đọc rõ (`ink-muted` ≥ 4.5:1). Vạch di chuyển bằng transform (→ 07). Panel ẩn tĩnh có thể dùng `hidden="until-found"` + `beforematch` để Ctrl+F tự mở đúng tab (đặt đệm/viền trên khung con bên trong, không đặt `display: none`).
+- **Phím & ARIA** (APG Tabs): `tablist` (có nhãn; tăng cường `focusgroup="tablist nomemory"` + `focusgroupstart` khi hỗ trợ) > `tab` (`aria-selected`, `aria-controls`); `tabpanel` (`aria-labelledby`). Tab vào tab đang chọn; ←/→ đổi (vòng); Home / End; Tab tiếp vào panel. Kích hoạt tự động khi panel có sẵn; thủ công (Enter / Space) khi panel phải tải. **Tab đổi route = link + `aria-current="page"`**, không dùng `tablist`. Tab trong [app] nên đổi URL (deep link).
 - **Lỗi hay gặp**: hai hàng tab; tab viết HOA; tab chọn chỉ khác màu; trộn tab route và tab trong trang cùng kiểu.
 
 ### 22. Accordion / disclosure
 **Dùng khi** vài phần mà người dùng chỉ cần một số (FAQ, nhóm cài đặt nâng cao, chi tiết phụ). **Không dùng khi** người dùng cần đọc hết; thông tin then chốt.
 - **Giải phẫu**: tiêu đề cả hàng bấm được + caret / dấu + (một vị trí, nhất quán) → nội dung. "Mở tất cả" khi ≥ ~4 mục.
 - **Số đo**: hàng tiêu đề ≥ `control-md`; padding nội dung `space-16`; kẻ ngăn `line`.
-- **Trạng thái**: đóng / mở (caret xoay); cho mở nhiều mục cùng lúc; khi in tự mở hết.
-- **Phím & ARIA** (APG Accordion / Disclosure): `button` nằm **duy nhất** trong heading đúng cấp (`h3 > button`), `aria-expanded`, `aria-controls`; panel `role="region"` + `aria-labelledby` (bỏ khi ≥ ~6 panel). Enter / Space. Disclosure đơn: `<details><summary>` dùng được.
+- **Trạng thái**: đóng / mở (caret xoay); ưu tiên cho mở nhiều mục cùng lúc (chỉ dùng `<details name="...">` đóng mục kia khi thật sự cần, tránh làm nhảy tầm nhìn người phóng to); mở mượt bằng `::details-content` + `interpolate-size: allow-keywords` + `contain: layout` + `transition-behavior: allow-discrete`; dùng `hidden="until-found"` + `beforematch` để Ctrl+F tìm được nội dung đang gập; khi in tự mở hết.
+- **Phím & ARIA** (APG Accordion / Disclosure): khi mỗi mục cần điều hướng theo heading → `h3 > button` + `aria-expanded` + `aria-controls` (**cấm** đặt `<h2>`/`<h3>` bên trong `<summary>` vì JAWS/TalkBack bỏ vai trò heading trong `<summary>`); panel `role="region"` + `aria-labelledby` (bỏ khi ≥ ~6 panel). Enter / Space. Disclosure đơn không cần heading: `<details><summary>` dùng được.
 - **Lỗi hay gặp**: chỉ icon bấm được; mở một mục tự đóng mục khác; animate `height` (→ 07).
 
 ### 23. Breadcrumb
@@ -45,9 +45,9 @@ Luật điều hướng (số tầng, rail, drawer, `inert`) → 01. Thẻ này 
 ### 25. Modal dialog
 **Dùng khi** việc ngắn chặn luồng, ≤ 5 trường, do người dùng khởi động (qđ 20). **Không dùng khi** > 5 trường / cần nhìn bảng (→ Side panel), nhiều bước (→ trang), thông báo / lỗi form, mở tự động.
 - **Giải phẫu**: header dính (tiêu đề cụm động từ + ✕) · body cuộn · footer dính (Huỷ phụ + nút chính ngoài cùng phải).
-- **Số đo**: rộng S / M / L ≈ 400 / 600 / 800; `max-height: min(85dvh, …)`; padding `space-24`; khe trường `form-gap-inset`; ✕ vùng bấm 44; `radius-l`, `elev-3`, nền `scrim`, `z-modal`. Dưới 600: rộng 100% − 32 hoặc toàn màn. `scrollbar-gutter: stable` để trang không giật khi khoá cuộn.
-- **Trạng thái**: mở / đóng; đang gửi (nút chính tải, các trường khoá); lỗi máy chủ = inline alert trong body, không đóng modal.
-- **Phím & ARIA** (APG Dialog Modal): **[Sàn]** `<dialog>` + `showModal()` (hoặc `role="dialog"` + `aria-modal="true"`), `aria-labelledby` → tiêu đề; Tab / Shift+Tab vòng trong; Esc đóng; nền `inert`; đóng → trả focus về nút mở. Focus khi mở: ô nhập đầu; nội dung dài → tiêu đề (`tabindex="-1"`). Back = đóng. Bấm nền chỉ đóng khi chưa có thay đổi.
+- **Số đo**: rộng S / M / L ≈ 400 / 600 / 800; `max-height: min(85dvh, …)`; padding `space-24`; khe trường `form-gap-inset`; ✕ vùng bấm 44; `radius-l`, `elev-3`, nền `scrim`, `z-modal`. Dưới 600: rộng 100% − 32 hoặc toàn màn. Chặn cuộn nền bằng `dialog:modal { overscroll-behavior: contain }` + `dialog::backdrop { overflow: hidden; overscroll-behavior: contain }` (không cần `body { overflow: hidden }` gây giật layout); vẫn đặt `scrollbar-gutter: stable` nếu có khoá cuộn trang. Chỉ đặt `display: flex / grid` trên `dialog[open]`, không gán vô điều kiện lên `dialog`.
+- **Trạng thái**: mở / đóng (vào/ra top layer bằng `@starting-style` + `overlay` + `transition-behavior: allow-discrete` → `07 §5`); đang gửi (nút chính tải, các trường khoá); lỗi máy chủ = inline alert trong body, không đóng modal.
+- **Phím & ARIA** (APG Dialog Modal): **[Sàn]** ưu tiên `<dialog>` + `showModal()` (hoặc `command="show-modal"` — không thêm `role="dialog"` / `aria-modal` thừa, không tự viết focus trap; đặt lại `dialog.returnValue = ''` khi đóng), `aria-labelledby` → tiêu đề; Tab / Shift+Tab vòng trong; Esc đóng (`closedby="any \| closerequest \| none"` khi hỗ trợ, vẫn giữ chặn mất dữ liệu trong sự kiện `cancel`); nền `inert`; đóng → trả focus về nút mở. Focus khi mở: ô nhập đầu; nội dung dài → tiêu đề (`tabindex="-1"`). Back = đóng. Bấm nền chỉ đóng khi chưa có thay đổi.
 - **Lỗi hay gặp**: focus còn ở trang sau; ✕ là `div`; tiêu đề "Thông báo" / "Xác nhận"; modal mở modal; bảng lớn trong modal; cuộn ngang.
 
 ### 26. Alert dialog
@@ -61,17 +61,17 @@ Luật điều hướng (số tầng, rail, drawer, `inert`) → 01. Thẻ này 
 ### 27. SidePanel — panel bên / drawer
 **Dùng khi** xem / sửa bản ghi > 5 trường, cần thấy danh sách khi làm (nonmodal); bộ lọc dài; chi tiết nhanh. **Không dùng khi** việc chặn ngắn (→ Modal); điều hướng chính trên desktop.
 - **Giải phẫu**: panel phải, cao trọn khung: header dính (tiêu đề + [Trước / Sau bản ghi] + ✕) · body cuộn · footer dính nút. Bên trái chỉ cho drawer điều hướng ở màn hẹp.
-- **Số đo**: rộng theo bậc S / M / L ≈ 400 / 600 / 800; dưới 840 → toàn màn; padding `space-24`; khe trường `form-gap-inset`; `elev-3`; nonmodal: không scrim; modal: `scrim` + `z-modal`.
+- **Số đo**: rộng theo bậc S / M / L ≈ 400 / 600 / 800; dưới 840 → toàn màn; padding `space-24`; khe trường `form-gap-inset`; `elev-3`; `overscroll-behavior: contain`; nonmodal: không scrim; modal: `scrim` + `z-modal`.
 - **Trạng thái**: đẩy nội dung (inline) hoặc đè (overlay); đang tải bản ghi = khung xương trong panel; có thay đổi chưa lưu → đóng thì hỏi (→ 16).
-- **Phím & ARIA**: modal → như Modal dialog. Nonmodal: `role="dialog"` không `aria-modal` (hoặc `<aside>` có tên), không nhốt focus; mở → focus tiêu đề panel; Esc đóng khi focus trong panel, trả focus về hàng đã mở. Panel bản ghi có URL riêng (deep link, Back đóng).
+- **Phím & ARIA**: modal → như Modal dialog. Nonmodal: `<dialog popover="manual">` hoặc `role="dialog"` không `aria-modal` (hoặc `<aside>` có tên), không nhốt focus; mở → focus tiêu đề panel; Esc đóng khi focus trong panel, trả focus về hàng đã mở. Drawer kiêm sidebar desktop dùng phần tử `<nav>` / `<aside>` + `popover="manual"` đổi `role="dialog"` / `inert` động khi thành drawer hẹp (không dùng `<dialog>` vì sidebar không phải dialog). Panel bản ghi có URL riêng (deep link, Back đóng).
 - **Lỗi hay gặp**: hai drawer chồng; panel che cột đang cần đọc; mất dữ liệu khi bấm hàng khác.
 
 ### 28. Popover
 **Dùng khi** nội dung tương tác ngắn gắn với một nút (bộ lọc một trường, chọn ngày, chọn màu, thẻ hồ sơ có nút). **Không dùng khi** > ~3 trường (→ Modal / Panel); chỉ chữ (→ Tooltip).
 - **Giải phẫu**: khay neo vào nút kích, [mũi tên tuỳ chọn], nội dung, [nút Áp dụng].
-- **Số đo**: padding `space-12`–`space-16`; rộng ~240–400; `radius-m`, `elev-2`, `z-popover`; lật khi cách mép < 16.
+- **Số đo**: padding `space-12`–`space-16`; rộng ~240–400; `radius-m`, `elev-2`, `z-popover`; `overscroll-behavior: contain`; lật khi cách mép < 16 (`position-try-fallbacks` khi dùng Anchor Positioning).
 - **Trạng thái**: đóng / mở; mở bằng click (xem nhanh bằng hover được phép khi có độ trễ và vẫn mở được bằng click / bàn phím).
-- **Phím & ARIA**: Popover API `popover="auto"` (đóng khi bấm ngoài, Esc, top layer) + anchor positioning; nút kích `aria-expanded` + `aria-controls`. Không nhốt focus (nonmodal dialog); mở bằng bàn phím → focus phần tử đầu trong khay; Esc đóng và trả focus về nút.
+- **Phím & ARIA**: Popover API `popover="auto"` (đóng khi bấm ngoài, Esc, top layer) + Anchor Positioning (**bọc `inset: auto; margin: 0` trong `@supports (position-area: top)`** khi không dùng polyfill để tránh popover rơi về góc `(0,0)`); nút kích `aria-expanded` + `aria-controls` (chỉ trên nút mở/đóng, không đặt `aria-expanded` trên nút hành động thường). Không nhốt focus (nonmodal); mở bằng bàn phím → focus phần tử đầu trong khay; Esc đóng và trả focus về nút.
 - **Lỗi hay gặp**: popover bị cắt bởi `overflow: hidden`; mở bằng hover-only; form dài trong popover.
 
 ### 29. Tooltip
@@ -79,7 +79,7 @@ Luật điều hướng (số tầng, rail, drawer, `inert`) → 01. Thẻ này 
 - **Giải phẫu**: hộp chữ ngắn (một dòng, ≤ ~80 ký tự), nền đảo (`ink` / chữ `bg`), [phím tắt].
 - **Số đo**: chữ `text-xs`–`text-sm`; padding `space-4` `space-8`; `radius-s`; cách phần tử `space-4`–`space-8`; `z-tooltip`.
 - **Trạng thái**: hiện sau ~500 ms khi hover, ngay khi focus; ẩn khi rời / blur / Esc.
-- **Phím & ARIA**: **[Sàn]** đạt WCAG 1.4.13: tắt được bằng Esc, rê chuột vào tooltip được, không tự biến mất khi đang trỏ; hiện cả khi focus bàn phím. `role="tooltip"` + `aria-describedby` từ phần tử (với icon button: nhãn nằm ở `aria-label`, tooltip chỉ hiện chữ đó). Không dùng thuộc tính `title`. Phần tử `disabled` gốc không nhận hover / focus → dùng `aria-disabled`. Cảm ứng: không có hover → nút (i) mở popover.
+- **Phím & ARIA**: **[Sàn]** đạt WCAG 1.4.13: tắt được bằng Esc, rê chuột vào tooltip được, không tự biến mất khi đang trỏ; hiện cả khi focus bàn phím. `role="tooltip"` + `aria-describedby` từ phần tử (với icon button: nhãn nằm ở `aria-label`, tooltip chỉ hiện chữ đó — **không** lặp lại đúng tên truy cập vào `aria-describedby` gây đọc đôi). Không dùng thuộc tính `title`. Phần tử `disabled` gốc không nhận hover / focus → dùng `aria-disabled`. Tăng cường dần bằng `popover="hint"` + `interestfor` + Anchor Positioning; thông tin quan trọng người dùng cảm ứng / trình đọc phải tiếp cận → **toggletip** (nút `i`/`?` có `popovertarget` + `popovertargetaction="show"`) hoặc đặt chữ thẳng lên trang.
 - **Lỗi hay gặp**: tooltip lặp đúng nhãn đã hiện; che nội dung nó mô tả; chứa link.
 
 ### 64. TypeToConfirmDialog — hộp gõ để xác nhận
@@ -100,8 +100,8 @@ Luật điều hướng (số tầng, rail, drawer, `inert`) → 01. Thẻ này 
 **Dùng khi** báo kết quả một thao tác (đã lưu, đã gửi), kết quả không thấy tại chỗ, có Hoàn tác (qđ 3). **Không dùng khi** lỗi form (→ cạnh ô), điều còn hiệu lực (→ Banner), cần quyết định (→ dialog).
 - **Giải phẫu**: icon trạng thái + 1–2 dòng (≤ ~60 ký tự) + tối đa 1 hành động 1–2 chữ ("Hoàn tác", "Xem") + ✕ (khi không tự ẩn).
 - **Số đo**: rộng ~320–400; padding `space-12`–`space-16`; xếp ≤ 3, cách `space-8`; `elev-2`, `z-toast`; vị trí: gói chọn, **một** vị trí cho cả sản phẩm, không che nút chính ở chân trang / panel.
-- **Trạng thái**: không nút → tự ẩn 5–8 s, dừng đếm khi hover / focus; có nút hoặc báo lỗi → **không tự ẩn**. Toast mới đẩy toast cũ nhất khi vượt 3.
-- **Phím & ARIA**: **[Sàn]** vùng `role="status"` (lỗi khẩn: `role="alert"`) có sẵn trong DOM trước khi chèn chữ; không dời focus. Nêu loại bằng chữ ("Đã lưu", "Lỗi:"). **[Sàn]** Hoàn tác trong toast phải có lối khác làm cùng việc (thùng rác, Ctrl/⌘+Z, lịch sử).
+- **Trạng thái**: không nút → tự ẩn 5–8 s, dừng đếm khi hover / focus; có nút hoặc báo lỗi → **không tự ẩn**. Toast mới đẩy toast cũ nhất khi vượt 3. **Không** hiện toast bên trong hoặc phía sau một modal dialog đang mở (bị `inert` hoặc bỏ sót — hiện inline trong modal hoặc xếp hàng chờ đóng modal).
+- **Phím & ARIA**: **[Sàn]** vùng `role="region"` có tên dùng `popover="manual"` (top layer), bên trong có vùng `role="status"` (lỗi khẩn: `role="alert"`) có sẵn trong DOM trước khi chèn chữ (tăng cường `ariaNotify()` khi hỗ trợ; xen `\u00A0` tránh VoiceOver nuốt tin lặp); không tự dời focus khi xuất hiện; khi người dùng đóng thủ công một toast thì chuyển focus sang toast kế hoặc trả về vị trí trước. Nêu loại bằng chữ ("Đã lưu", "Lỗi:"). **[Sàn]** không bao giờ đặt hành động **duy nhất** trong toast — Hoàn tác / nút trong toast phải luôn có lối cố định khác (thùng rác, Ctrl/⌘+Z, lịch sử).
 - **Lỗi hay gặp**: toast cho lỗi form; toast Hoàn tác tắt sau 3 s; ba vị trí toast khác nhau; toast "thành công" khi không có request.
 
 ### 31. Inline alert / banner
@@ -167,7 +167,7 @@ Loại trống và nội dung từng loại → 08 §4. Thẻ này là hình.
 - **Giải phẫu**: bố cục cuối cùng; mỗi giá trị thay bằng thanh phẳng đúng kích thước thật; nhãn, tiêu đề, tiêu đề cột thật hiện ngay.
 - **Số đo**: thanh nền `surface-2` / `surface-3`, `radius-s`; cao = cỡ dòng chữ thật (`text-sm` → ~14 trong dòng 20); số hàng khung xương ≈ số hàng sẽ hiện trong màn đầu.
 - **Trạng thái**: hiện sau ~400 ms; thay bằng dữ liệu không nhảy bố cục (CLS < 0.1). Shimmer tuỳ gói, chu kỳ 1.2–1.6 s, tắt khi giảm chuyển động / tab ẩn.
-- **Phím & ARIA**: vùng `aria-busy="true"`; chữ sr "Đang tải danh sách đơn" một lần, xong đặt lại `aria-busy="false"`; thanh `aria-hidden`.
+- **Phím & ARIA**: vùng `aria-busy="true"` + `inert` (không cho Tab vào khối giả); vùng `role="status"` có sẵn báo "Đang tải danh sách đơn" một lần, xong đặt lại `aria-busy="false"` và gỡ `inert`; thanh `aria-hidden="true"`. Ở `forced-colors`: chỉ thanh placeholder trang trí (không chứa chữ) được dùng `forced-color-adjust: none` với màu hệ thống `Canvas` / `GrayText` để vẫn nhìn thấy khung tải.
 - **Lỗi hay gặp**: khung xương chỉ có header / footer; khung xương khác bố cục thật; nhấp nháy opacity cả trang.
 
 ### 37. Progress / spinner

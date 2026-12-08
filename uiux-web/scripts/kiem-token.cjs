@@ -22,6 +22,11 @@
  *                  CSS `color:` có "/ 0.x" hoặc color-mix(… transparent). Miễn: biến thể disabled:, text-sm/6 (cỡ/line-height)
  *   phong-khong-tai phông đứng đầu font-family / --font-* không có @font-face, @import, <link> Google Fonts
  *                  hay gói @fontsource nào tải nó (05 §4) — máy có cài thì hiện, máy khác tự thay
+ *   forced-color-none forced-color-adjust: none tắt High Contrast (06 §8b, Sàn; miễn có chú thích forced-color-ok)
+ *   viewport-khoa-zoom <meta name="viewport"> có user-scalable=no/0 hoặc maximum-scale <= 1 (03 §10, WCAG 1.4.4, Sàn)
+ *   oklch-neutral-mix color-mix(in oklch, ...) pha với trắng / đen / trung tính / transparent (lỗi ánh hồng Chromium → dùng in oklab)
+ *   break-all      word-break: break-all / Tailwind break-all cho văn xuôi (05 §6)
+ *   reduced-motion-001ms (animation|transition)-duration: 0.01ms !important toàn cục (07 §8)
  *
  * --allow <glob>   bỏ qua file khớp (lặp được, hoặc cách nhau dấu phẩy); glob theo đường dẫn tương đối, `**` / `*` / `?`;
  *                  glob không có "/" so với tên file.
@@ -137,6 +142,14 @@ const CSS_COLOR_ALPHA = /(?:^|[;{\s])color\s*:\s*[^;]*(?:\/\s*(?:0?\.\d+|\d{1,2}
 const FONT_DECL = /(?:^|[;{\s])(?:font-family|--font-(?!weight|size|feature|variation|stretch|style|display|synthesis)[\w-]+)\s*:\s*([^;}{]*)/g;
 const GENERIC_FONT = /^(?:inherit|initial|unset|revert|var\(.*|system-ui|-apple-system|blinkmacsystemfont|segoe ui|segoe ui variable|roboto|helvetica|helvetica neue|arial|sans-serif|serif|monospace|cursive|fantasy|ui-sans-serif|ui-serif|ui-monospace|ui-rounded|emoji|math|menlo|monaco|consolas|courier new|sf mono|sf pro|sf pro text|sf pro display|apple color emoji|segoe ui emoji|noto color emoji)$/i;
 const fontKey = (s) => s.toLowerCase().replace(/["']/g, '').replace(/[\s_-]+/g, ' ').trim();
+// luật nền tảng web hiện đại (2.2.0)
+const FORCED_COLOR_NONE = /forced-color-adjust\s*:\s*none\b/gi;
+const META_VIEWPORT = /<meta\b[^>]*name\s*=\s*["']viewport["'][^>]*>/gi;
+const VIEWPORT_LOCK = /(?:user-scalable\s*=\s*(?:no|0)\b|maximum-scale\s*=\s*(?:0(?:\.\d+)?|1(?:\.0+)?)(?![\d.]))/i;
+const OKLCH_NEUTRAL_MIX = /color-mix\(\s*in\s+oklch\b(?:[^;()]|\([^()]*\))*(?:\b(?:white|black|transparent)\b|#(?:fff|ffffff|000|000000)\b|oklch\(\s*[\d.]+%?\s+0(?:\.0[01]\d*)?\s)/gi;
+const CSS_BREAK_ALL = /word-break\s*:\s*break-all\b/g;
+const TW_BREAK_ALL = /(?:^|[\s"'`{:])(?:[\w-]+:)*break-all(?![\w-])/g;
+const REDUCED_001MS = /(?:animation|transition)-duration\s*:\s*0?\.01ms\s*!important/gi;
 
 const out = [];
 const fontDecls = [];
@@ -237,6 +250,26 @@ for (const f of scan) {
         fontDecls.push({ f, ln, col: m.index + 1, name: fontKey(first), doan: m[0] });
       }
     }
+
+    // forced-color-none (Sàn, 06 §8b)
+    if (!/forced-color-ok/i.test(lines[i])) {
+      for (const m of raw.matchAll(FORCED_COLOR_NONE)) add('forced-color-none', f, ln, m.index + 1, m[0]);
+    }
+    // viewport-khoa-zoom (Sàn, 03 §10 / WCAG 1.4.4)
+    if (!isCss) {
+      for (const m of raw.matchAll(META_VIEWPORT)) if (VIEWPORT_LOCK.test(m[0])) add('viewport-khoa-zoom', f, ln, m.index + 1, m[0]);
+    }
+    // oklch-neutral-mix (lỗi ánh hồng Chromium 565837690 → dùng in oklab)
+    if (!inPrint) {
+      for (const m of raw.matchAll(OKLCH_NEUTRAL_MIX)) add('oklch-neutral-mix', f, ln, m.index + 1, m[0]);
+    }
+    // break-all (05 §6 — miễn khối code / pre / mono)
+    if (!/<(?:code|pre|kbd)\b|\bfont-mono\b/.test(raw)) {
+      if (isCss) { for (const m of raw.matchAll(CSS_BREAK_ALL)) add('break-all', f, ln, m.index + 1, m[0]); }
+      else { for (const m of raw.matchAll(TW_BREAK_ALL)) add('break-all', f, ln, m.index + 1, m[0]); }
+    }
+    // reduced-motion-001ms (07 §8)
+    for (const m of raw.matchAll(REDUCED_001MS)) add('reduced-motion-001ms', f, ln, m.index + 1, m[0]);
   }
 }
 
@@ -266,6 +299,11 @@ const LUAT = {
   'outline-none': 'Bỏ outline mà không có focus-visible -> mất vòng focus (WCAG 2.4.7)',
   'chu-alpha': 'Alpha trên chữ (/80, opacity, color / 0.x) -> dùng token chữ đã đo ≥ 4.5:1 (06 §4, Sàn)',
   'phong-khong-tai': 'Phông đầu font-family không được tải (@font-face / link / @fontsource) -> tải hoặc bỏ khỏi stack (05 §4)',
+  'forced-color-none': 'forced-color-adjust: none tắt High Contrast -> bỏ khỏi nội dung, dùng từ khoá màu hệ thống (06 §8b, Sàn)',
+  'viewport-khoa-zoom': 'Viewport khoá zoom (user-scalable=no / maximum-scale=1) -> bỏ để người dùng phóng được ≥ 200% (WCAG 1.4.4, Sàn)',
+  'oklch-neutral-mix': 'color-mix(in oklch, ...) pha trung tính / alpha gây ánh hồng trên Chromium -> đổi sang color-mix(in oklab, ...) (06 §6)',
+  'break-all': 'word-break: break-all bẻ giữa từ tiếng Việt -> dùng overflow-wrap: anywhere (05 §6)',
+  'reduced-motion-001ms': 'animation/transition-duration: 0.01ms !important toàn cục phá sự kiện và gây giật -> bọc prefers-reduced-motion có chủ đích (07 §8)',
 };
 const theoLuat = {};
 for (const k of Object.keys(LUAT)) theoLuat[k] = 0;

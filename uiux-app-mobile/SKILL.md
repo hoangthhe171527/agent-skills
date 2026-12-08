@@ -5,7 +5,7 @@ description: "Chuẩn Mobile UI chung cho MỌI app điện thoại (Flutter, Sw
 
 # Chuẩn Mobile UI (`uiux-app-mobile`)
 
-Phiên bản 2.5.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Ký hiệu qđ n / #n / S# / V#: tra ở `nghien-cuu/_quyet-dinh-gop.md`, `nghien-cuu/_sua-2-1.md`, `CHANGELOG.md` — được đọc để tra ký hiệu.
+Phiên bản 2.6.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Ký hiệu qđ n / #n / S# / V#: tra ở `nghien-cuu/_quyet-dinh-gop.md`, `nghien-cuu/_sua-2-1.md`, `CHANGELOG.md` — được đọc để tra ký hiệu.
 
 ## Tổng quan
 

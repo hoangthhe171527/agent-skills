@@ -5,7 +5,7 @@ description: "Chuẩn UI/UX web chung cho MỌI dự án — web application (Sa
 
 # Chuẩn UI/UX Web (`uiux-web`)
 
-Phiên bản 2.1.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
+Phiên bản 2.2.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
 
 ## Phạm vi & ba tầng
 
@@ -34,6 +34,8 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 - **Sàn**: không được miễn (trợ năng A/AA, mất dữ liệu, sai số liệu, bịa nội dung, hoặc cổng quy trình do người dùng quy định: dừng ở cổng thương hiệu, không sửa code trước duyệt).
 - **Chuẩn**: miễn được nếu ghi lý do.
 - **Hoàn thiện**: không chặn giao.
+
+**Chính sách nền tảng Baseline (qđ 39):** tính năng *Widely Available* được làm `Chuẩn` / `Sàn`; *Newly Available* dùng tăng cường dần; *Limited / Experimental* chỉ `Hoàn thiện` (bọc `@supports` hoặc polyfill **tải điều kiện**, không bao giờ là lối duy nhất cho `Sàn` → `references/phu-luc-nen-tang-web-hien-dai.md`).
 
 ## Quy trình — có cổng, không nhảy bước (chi tiết: `references/12-quy-trinh.md`)
 
@@ -65,12 +67,12 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 | Tương phản | Chữ 4.5:1, chữ lớn 3:1. Viền ô nhập, icon mang nghĩa, vòng focus, đoạn biểu đồ 3:1. Áp ở mọi theme, kể cả placeholder và chữ phụ; `ink-muted` ≥ 4.5:1 trên **mọi** nền nó đứng (kể cả `*-tint`). Không alpha / `opacity` trên chữ (miễn vô hiệu). Đo token bằng `do-tuong-phan.mjs`. | `06` |
 | Bậc màu theo số đo | Gán bậc cho vai theo tỉ lệ tương phản **đo được**, không theo chỉ số ("600", "bậc 6"): lục / vàng / cam thường phải lên 700. Mỗi màu 4 giá trị Sáng / Tối / Sáng-hc / Tối-hc. | `06` |
 | Icon một bộ | Một bộ icon cho cả sản phẩm, cùng nét / cỡ (16 / 20 / 24), `currentColor`; outline mặc định, filled = đang chọn; không emoji, không trộn bộ. | `17` |
-| Bàn phím & focus | Dùng phần tử gốc (`button`, `a`, `input`, `dialog`), không `div onClick`. Vòng focus ≥ 2px, `focus-visible`, cấm `outline:none` trơn. Header dính không che focus (`scroll-padding`). | `09` |
+| Bàn phím & focus | Dùng phần tử gốc (`button`, `a`, `input`, `dialog`, `popover`), không `div onClick`. Vòng focus ≥ 2px, `focus-visible`, cấm `outline:none` trơn. Header dính không che focus (`scroll-padding`). Handler `Enter` / phím tắt kiểm bộ gõ IME (`e.isComposing \|\| e.keyCode === 229`). | `09`, `16` |
 | Vùng bấm | Sàn 24×24 ([app] dùng chuột). 44×44 cho nút chính, CTA [mkt], `pointer: coarse`, nút đóng lớp phủ. Khe giữa control ≥ 8. | `04` |
 | Tên cho nút icon | Mọi nút chỉ có icon có tên truy cập tả hành động ("Xoá đơn"); tên chứa chữ nhìn thấy. | `09` |
 | Màu bốn nghĩa | Màu nhấn = **bấm được**; đỏ = cần chú ý / lỗi / giảm xấu; xanh lá = thành công / tăng tốt; còn lại trung tính. Trạng thái = nền nhạt + chữ đậm + chữ / icon, không màu đơn độc. [app]: màu đặt trên dữ liệu và hành động, không trên khung. | `06` |
 | Một nút chính mỗi vùng | Tối đa 2 nổi bật khi ngang hàng (khác kiểu, cùng cỡ). Nút phá huỷ không là nút chính. Chân modal / panel: căn phải, nút chính ngoài cùng phải. | `04` |
-| Form | Một cột. Nhãn trên ô, luôn hiện; placeholder không thay nhãn. Kiểm khi rời ô. Lỗi cạnh ô, nói cách sửa, giữ dữ liệu. Gửi lỗi → khung tóm tắt lỗi nhận focus. Không chặn dán; `autocomplete` đúng. | `thanh-phan`, `16` |
+| Form | Một cột. Nhãn trên ô, luôn hiện; gợi ý đặt trên ô; placeholder không thay nhãn. Kiểm khi rời ô (`:user-invalid`, đặt sẵn `aria-invalid="false"`, chỉ gắn ID lỗi vào `aria-describedby` khi đang lỗi). Lỗi cạnh ô, nói cách sửa, giữ dữ liệu. Gửi lỗi → khung tóm tắt lỗi nhận focus. Không chặn dán; `autocomplete` đúng (Passkey `username webauthn`, OTP một ô `one-time-code`). | `thanh-phan`, `09`, `16` |
 | Bảng dữ liệu | Hàng 32 / 40 / 48 theo mật độ. Số căn phải + `tabular-nums`, đơn vị ở tiêu đề cột, không căn giữa. Tiêu đề dính. Chọn nhiều → thanh "N đã chọn". ≥ 3 hành động hàng → "⋯". | `thanh-phan` |
 | Xác nhận theo hệ quả | Thấp → làm ngay + Hoàn tác. Vừa → hộp thoại nêu đối tượng + số lượng / số tiền, nút ghi kết quả. Cao → gõ để xác nhận. Tiền / ghi sổ / nộp bài → bước Xem lại trước khi gửi. | `16` |
 | Toast | Không nút: 5–8 s, dừng đếm khi hover / focus. Có nút hoặc báo lỗi → không tự ẩn. `role="status"`, không dời focus. Lỗi form không chỉ nằm ở toast. | `thanh-phan` |
@@ -115,6 +117,7 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 | Thương hiệu mới / DESIGN.md | `13` (+ skill `brandkit` cho logo) |
 | Rà soát / chấm điểm | `11` → `09` → `14` |
 | Hiệu năng, SEO, metadata | `10` → `07` |
+| API Web hiện đại, Baseline, bẫy trình duyệt, React/SSR, WebMCP | `phu-luc-nen-tang-web-hien-dai.md` |
 | Luồng nhiều trang (xác nhận, lọc, nhập / xuất, quyền) | `16` |
 | Dự án shadcn / Tailwind | `phu-luc-shadcn-tailwind.md` |
 

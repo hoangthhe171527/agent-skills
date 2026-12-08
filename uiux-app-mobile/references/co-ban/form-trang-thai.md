@@ -59,9 +59,9 @@ Khung xương ẩn khỏi trình đọc; đọc "Đang tải đơn hàng" một 
 Hai kiểu — một kiểu cho cả app:
 - **Trong nhóm thẻ** (kiểu iOS): ô ≥ 52, nhãn 12/500 `muted` trên giá trị; kẻ thụt 16.
 - **Ô rời** (kiểu Material / web): cao 48–56, bo 12, viền `field-edge` (≥ 3:1), nhãn trên ô.
-Đang nhập: vòng `focus` 2. Lỗi: nhãn + viền `danger-ink` + icon lỗi, câu 13 thay chỗ chữ phụ dưới ô (không đẩy bố cục) nói cách sửa; hiện khi rời ô, không trước khi người dùng chạm ô. Quy tắc mật khẩu: liệt kê dưới ô trước khi gõ, đạt thì ✓; có nút hiện mật khẩu.
-Nhãn luôn hiện; không chữ gợi ý (placeholder) làm nhãn — gợi ý định dạng đặt dưới nhãn (ngoại lệ: ô tìm). Đánh dấu phần thiểu số: "(tuỳ chọn)" khi đa số bắt buộc, hoặc * + chú thích một lần. Hậu tố đơn vị / tiền ("đ", "kg") trong ô.
-Nhập: cho dán; nhận mọi định dạng (SĐT có dấu cách, +84) rồi tự định dạng; tắt tự sửa + tự viết hoa cho tên, địa chỉ, email, mã; khai mục đích tự điền (autofill) mọi ô cá nhân; không bắt nhập lại trong cùng quy trình.
+Đang nhập: vòng `focus` 2. Lỗi: nhãn + viền `danger-ink` + icon lỗi, câu 13 thay chỗ chữ phụ dưới ô (không đẩy bố cục) nói cách sửa; hiện khi rời ô (không trước khi người dùng chạm ô) và **xoá lỗi sớm ngay khi người dùng sửa đúng**. Ô nhiều dòng tự giãn 3 → tối đa 5–6 dòng rồi cuộn bên trong. Quy tắc mật khẩu: liệt kê dưới ô trước khi gõ, đạt thì ✓; có nút hiện mật khẩu.
+Nhãn luôn hiện; không chữ gợi ý (placeholder) làm nhãn — gợi ý định dạng đặt **trên ô** dưới nhãn để thanh tự điền / bàn phím không che (ngoại lệ: ô tìm). Đánh dấu phần thiểu số: "(tuỳ chọn)" khi đa số bắt buộc, hoặc * + chú thích một lần. Hậu tố đơn vị / tiền ("đ", "kg") trong ô.
+Nhập: cho dán; nhận mọi định dạng (SĐT có dấu cách, +84) rồi tự định dạng; tắt tự sửa + tự viết hoa cho tên, địa chỉ, email, mã; khai mục đích tự điền (autofill) mọi ô cá nhân; không bắt nhập lại trong cùng quy trình; an toàn bộ gõ IME Telex/VNI (không gửi / báo lỗi khi vùng đang ghép dấu còn mở → chương 10).
 Chọn giá trị (người, ngày, loại): dòng 52 có › mở sheet / bộ chọn bánh xe.
 Trường liên quan (Email + Mật khẩu) chung một nhóm thẻ, kẻ thụt giữa. Ô tiền: bàn phím số, dấu ngăn nghìn tự chèn, đ nhỏ, không cắt số; số gợi ý (còn lại) là chip dưới ô, chạm để điền. Mật khẩu mới: thanh độ mạnh 4 vạch.
 
@@ -69,12 +69,12 @@ Trường liên quan (Email + Mật khẩu) chung một nhóm thẻ, kẻ thụt
 Bàn phím đúng loại; "Tiếp" nhảy ô kế. Khoá Lưu: form ngắn (≤ 5 trường) khoá đến khi hợp lệ; form dài không khoá — bấm thì cuộn tới ô lỗi đầu tiên, hiện mọi lỗi một lượt; mọi form khoá ngay sau khi gửi. Chỉ đọc: chữ ≥ 4.5:1, focus được, bỏ viền / dấu bấm (khác khoá). Dữ liệu khó sửa (ngày sinh) → hỏi lại xác nhận.
 
 ### Trợ năng
-Nhãn gắn với ô (không chỉ placeholder); lỗi được đọc khi xuất hiện.
+Nhãn gắn với ô (không chỉ placeholder); nối lỗi bằng API ngữ nghĩa (`errorText` / `Semantics` / `.accessibilityValue`) **chỉ sau khi tương tác** (không đọc "lỗi" trên ô bắt buộc chưa chạm) và báo tóm tắt một lần khi gửi lỗi.
 
 ### Nền tảng
 | Flutter | SwiftUI | Compose | React Native |
 |---|---|---|---|
-| `TextFormField` + `AutofillHints` + `textInputAction` | `TextField` trong `Form` + `.textContentType` + `.keyboardType` | `OutlinedTextField` / `TextField` + `KeyboardOptions` | `TextInput` + `autoComplete` + `keyboardType` |
+| `AutofillGroup` + `TextFormField` (`AutofillHints`, `textInputAction`) | `TextField` trong `Form` + `.textContentType` + `.keyboardType` | `OutlinedTextField` + `ContentType` semantics + `KeyboardOptions` | `TextInput` + `autoComplete` + `importantForAutofill` + `keyboardType` |
 
 ### Nên / không nên
 - Nên: mặc định thông minh (hôm nay, mình, lần trước)
@@ -154,7 +154,7 @@ Một ô nhập thật (6 ô chỉ là hình) để trình đọc và tự đi�
 ### Nền tảng
 | Flutter | SwiftUI | Compose | React Native |
 |---|---|---|---|
-| `pinput` + `AutofillHints.oneTimeCode` | `TextField` + `.textContentType(.oneTimeCode)` | `BasicTextField` + `KeyboardType.NumberPassword` + SMS Retriever | `TextInput textContentType="oneTimeCode" autoComplete="sms-otp"` |
+| `pinput` + `AutofillHints.oneTimeCode` | `TextField` + `.textContentType(.oneTimeCode)` | `BasicTextField` + `KeyboardType.NumberPassword` + SMS Retriever / User Consent | `TextInput textContentType="oneTimeCode" autoComplete="sms-otp"` |
 
 ### Nên / không nên
 - Không: 6 ô nhập thật riêng (phá tự điền và dán)

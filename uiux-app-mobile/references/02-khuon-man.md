@@ -222,7 +222,7 @@ Mỗi bước:   [‹ + thanh tiến độ cùng hàng] [Câu hỏi lớn] [Lự
 - Nút Tiếp ngay trên bàn phím, không bị che.
 - Lỗi nói cách sửa ("Mã hết hạn — gửi lại"); không xoá chữ đã gõ.
 - Đăng xuất là cửa một chiều; đăng nhập xong về đúng đích đang mở.
-- Không bắt nhớ / gõ lại (WCAG 3.3.8): ô mật khẩu cho trình quản lý mật khẩu và cho dán, có nút hiện mật khẩu; OTP tự điền; có lối không cần nhớ (passkey, sinh trắc, Apple / Google); không CAPTCHA chữ méo. Hoãn đăng nhập tới khi cần (ecom cho duyệt, đăng nhập khi mua).
+- Không bắt nhớ / gõ lại (WCAG 3.3.8): ô mật khẩu cho trình quản lý mật khẩu và cho dán, có nút hiện mật khẩu; OTP dùng **một ô thật** tự điền (SMS gắn `@domain #code` / app hash); ưu tiên **Passkey** (tự gợi ý trên bàn phím hoặc sheet 1 chạm) và **đăng nhập nhanh tại chỗ** ở bước ngữ cảnh (thanh toán, lưu mục) kèm fallback sang màn đăng nhập chuẩn khi máy chưa có khoá — **không** dùng prompt 1 chạm đơn độc trên màn đăng nhập chuyên dụng hay bước xác thực lại mức cao; không CAPTCHA chữ méo. Hoãn đăng nhập tới khi cần (ecom cho duyệt, đăng nhập khi mua).
 
 ## Kiểm khuôn nhanh
 

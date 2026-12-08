@@ -22,7 +22,7 @@ Giá trị token chữ → `token.md` §Chữ. Tải phông, preload, `size-adju
 |---|---|---|---|---|
 | Chữ thân [app] 14; tiêu đề trang ≤ 32 | 14 · ≤ 32 | [app] | Chuẩn | M3 bodyMedium + Carbon + NN/g · C; qđ 15 |
 | Thân [nd] / [mkt] 16–18 | 16–18 | [nd] [mkt] | Chuẩn | NN/g + Butterick · C; qđ 15 |
-| Hero [mkt] dùng `clamp(min, rem + vw, max)`; không `vw` thuần (chặn phóng chữ) | 48–60 | [mkt] | Sàn | WCAG 1.4.4 · A; web.dev · C |
+| Hero [mkt] dùng `clamp(min, rem + vw, max)` với **`max ≤ 2.5 × min`** (để phóng 500% vẫn tăng cỡ chữ ≥ 200%); không `vw` thuần | 48–60 · max ≤ 2.5×min | [mkt] | Sàn | WCAG 1.4.4 · A; modern-web-guidance · C |
 | Mỗi màn ≤ 3 cỡ chữ chính + `text-xs`; ≤ 2 phần tử lớn (≥ `text-xl`) | 3 · 2 | [chung] | Chuẩn | NN/g visual hierarchy · C |
 | Chữ thân < 12px là lỗi; chữ chức năng (nhãn, huy hiệu, trục) < 11px là lỗi | 12 · 11 | [chung] | Chuẩn | qđ 15 |
 | Chữ nhỏ đến mức khó đọc → bớt nội dung hoặc tách màn, không thu nhỏ chữ | — | [chung] | Chuẩn | E |
@@ -38,7 +38,7 @@ Giá trị token chữ → `token.md` §Chữ. Tải phông, preload, `size-adju
 | Chịu được ghi đè: line-height 1.5×, sau đoạn 2×, chữ +0.12em, từ +0.16em mà không mất / chồng chữ (không chiều cao cứng cho khối chữ) | 1.5 · 2 · 0.12 · 0.16 | [chung] | Sàn | WCAG 1.4.12 · A |
 | Độ dài dòng đoạn đọc → 03 §6 | 66ch · 80ch | [nd] [mkt] | Chuẩn | → 03 §6 |
 | Không căn đều hai bên; không căn giữa đoạn > 2 dòng | — | [chung] | Chuẩn | WCAG 1.4.8 · A (AAA) |
-| Tiêu đề `text-wrap: balance`; đoạn `text-wrap: pretty`; không `<br>` cứng để ngắt tiêu đề | — | [chung] | Hoàn thiện | quy ước CSS Text 4 · D |
+| Tiêu đề `text-wrap: balance`; đoạn `text-wrap: pretty`; không `<br>` cứng; **cấm** đặt lên `*` (tốn layout) và tránh `balance` trên hộp có viền / nền (để khoảng trống lệch bên phải) | — | [chung] | Hoàn thiện | CSS Text 4 · C; modern-web-guidance · C |
 | Bậc đậm: thân 400 · nhãn 500 · tiêu đề 600–700; không < 400 cho chữ thân | 400–700 | [chung] | Chuẩn | M3 + Carbon · D |
 | Nhấn bằng đậm, không nghiêng; không cả hai; không gạch chân trừ liên kết | — | [chung] | Chuẩn | Butterick · E |
 | Hai bậc chữ kề nhau chênh ≥ 2px **hoặc** khác đậm / màu | 2px | [chung] | Chuẩn | E |
@@ -76,6 +76,7 @@ Tối thiểu đo được (lớn nhất qua cỡ 12–32, 400 / 600; "thường
 |---|---|---|---|---|
 | Không cắt dọc chữ tiếng Việt: ô một dòng cần cắt (ellipsis) dùng `overflow-x: clip` thay `overflow: hidden`, hoặc vùng cắt có `padding-block ≥ 0.25em`; mất dấu đổi nghĩa (`ĐỘ` → `ĐÔ`) = mất nội dung | 0.25em | [chung] | Sàn | số đo render 27/11 · B; qđ 0a |
 | `-webkit-line-clamp` / `max-height: Nlh` chỉ trên chữ có line-height ≥ 1.5 và không dùng cho chuỗi CHỮ HOA | 1.5 | [chung] | Chuẩn | số đo render 27/11 · B |
+| Căn quang học bằng `text-box: trim-both cap alphabetic` (nhãn số, nút, KPI): **cấm** ghép với `overflow: hidden` hoặc `padding-block < 0.25em` trên văn bản tiếng Việt (dấu chồng chữ HOA bị cắt mất nội dung); dùng với `overflow-x: clip` + đệm thoáng hoặc số / Latin | 0.25em | [chung] | Sàn (cắt dấu) · Hoàn thiện (`text-box`) | số đo render 27/11 · B; CSS Inline 3 · C |
 | Gói đổi phông → chạy lại bài đo (chuỗi `ẶẪỖỮỸẬỂ QUỲNH ẤN ĐỘ` · `Nguyễn Thị Huỳnh Hương` · `ặẫỗữỹậể gặp quỵ ngậy`) ở mọi trọng lượng đang dùng, chụp ảnh thật | — | [chung] | Chuẩn | số đo render 27/11 · B; Google Fonts diacritics · E |
 
 ## 4. Phông
@@ -96,7 +97,7 @@ Danh sách theo snapshot qđ 2; phông mới vẫn phải qua cổng. Chọn ph�
 | ≤ 2 họ phông mỗi sản phẩm (+ 1 mono nếu có mã / số kỹ thuật) | ≤ 2 + 1 | [chung] | Chuẩn | quy ước Carbon / Polaris / Atlassian · D |
 | Kiểm cả trọng lượng đậm nhất đang dùng (dấu lệch hay xuất hiện ở Black / ExtraBold) | — | [chung] | Chuẩn | vietnamesetypography · E |
 | "Phông quá phổ biến" chỉ là gu [mkt], không phải lỗi | — | [mkt] | Hoàn thiện | qđ 2 |
-| `font-display: swap`, subset qua `unicode-range`, preload woff2 phông thân (→ 10 §3) | — | [chung] | Chuẩn | web.dev · C |
+| `font-display: swap`, subset qua `unicode-range`, preload woff2 phông thân (→ 10 §3); dùng `font-size-adjust: from-font` (Baseline Newly Available) để giữ chiều cao chữ ổn định khi đổi phông dự phòng hoặc trộn 2 phông | — | [chung] | Chuẩn (`swap`) · Hoàn thiện (`font-size-adjust`) | web.dev · C; CSS Fonts 5 · C |
 | **Phông đầu `font-family` phải được tải**: có `@font-face` / `<link>` thật, không để máy tự thay (trang khác nhau giữa máy có cài và máy không cài — đo dấu, line-height, độ rộng trên phông khác phông đang hiện). Phông không tải → bỏ khỏi stack. Kiểm: `chup-do` cờ `font-fallback`; `kiem-token` cờ `phong-khong-tai` (CSS khai báo họ phông không có `@font-face` / `@import` / `<link>` nào) | — | [chung] | Chuẩn (Sàn khi phông đang hiện thiếu subset `vietnamese`) | thử thật 27/11: omni-flow khai báo Be Vietnam Pro, hiện Inter Variable |
 
 ## 5. Chữ số
@@ -113,7 +114,8 @@ Danh sách theo snapshot qđ 2; phông mới vẫn phải qua cổng. Chọn ph�
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Chữ thiết yếu không bị cắt mất; ưu tiên xuống dòng. Kiểm ở 768 / 390: `chup-do` cờ `chu-tran-khung` (chữ tràn thẻ / ô) và `cat-mep` (control bị đẩy ra ngoài khung cuộn) — cả hai là Sàn; chữ trang trí bị cắt là Chuẩn (→ 14) | — | [chung] | Sàn | qđ 26; WCAG 1.4.10 |
-| "…" chỉ khi có lối xem đủ (tooltip bàn phím mở được, mở rộng, trang chi tiết) | — | [chung] | Sàn | mất nội dung · WCAG 1.3.1 / 1.4.10 |
+| "…" chỉ khi có lối xem đủ (hiện khi `:hover` **và** `:focus-visible`, không chỉ hover / `title`; cảm ứng cần trang chi tiết hoặc mở rộng). **Không** cắt chuỗi bằng JS (giữ chữ đủ trong DOM cho trình đọc, Ctrl+F, sao chép); tên file / mã dài giữ phần đuôi (`.pdf`, số cuối) bằng flex + `<span>` cắt ở giữa | — | [chung] | Sàn | mất nội dung · WCAG 1.3.1 / 1.4.10; modern-web-guidance · C |
+| Mờ dần đoạn trích / paywall (teaser): dùng CSS `mask-image: linear-gradient(to top, transparent, black 3lh)` tính theo `lh` (không theo `%`, không phủ lớp bán trong suốt); không đặt link focus được trong vùng mờ; CTA nằm ngoài vùng mask | 3lh | [mkt] [nd] | Hoàn thiện | modern-web-guidance · C |
 | Không bao giờ "…" cho tiền, ngày, trạng thái, mã; không thu nhỏ số để vừa | — | [chung] | Sàn | qđ 26 (sai số liệu) |
 | URL / ID / email / nội dung người dùng: `overflow-wrap: anywhere` + `min-width: 0` ở con flex / grid | — | [chung] | Chuẩn | qđ 26 |
 | Cấm `word-break: break-all` cho văn xuôi | — | [chung] | Chuẩn | qđ 26 |
@@ -189,7 +191,7 @@ new Intl.RelativeTimeFormat('vi', { numeric: 'auto' }).format(-2, 'hour');   // 
 | Khoảng trắng giữa số và `₫` là không ngắt (U+00A0) — số không rơi xuống dòng riêng | — | [chung] | Chuẩn | E |
 | Ô nhập tiền tự chèn dấu ngăn nghìn khi gõ, `inputmode="numeric"`, lưu số nguyên (đồng), không lưu chuỗi đã định dạng | — | [chung] | Chuẩn | E |
 | Ô nhập ngày chấp nhận DD/MM/YYYY, hiện định dạng mong đợi ở nhãn / gợi ý | — | [chung] | Chuẩn | NN/g forms · B |
-| Múi giờ hiển thị theo người xem; ghi múi giờ khi người xem ở múi khác dữ liệu | — | [chung] | Chuẩn | E |
+| Múi giờ hiển thị theo người xem; ghi múi giờ khi người xem ở múi khác dữ liệu. Ngày lịch thuần ưu tiên `Temporal.PlainDate` (tránh lỗi lệch 1 ngày do UTC của `Date`), mốc đa múi giờ dùng `Temporal.ZonedDateTime` (polyfill / `Intl` khi chưa hỗ trợ) | — | [chung] | Chuẩn (múi giờ) · Hoàn thiện (`Temporal`) | E; TC39 Temporal · C |
 
 ## 9. i18n
 

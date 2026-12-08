@@ -143,8 +143,21 @@ export function doUiux(coarse) {
     }
   }
 
+  // ngôn ngữ, viewport khoá zoom, ảnh màn đầu đặt loading="lazy" (WCAG 3.1.1 / 1.4.4, 10 §2)
+  const lang = (doc.getAttribute('lang') || '').trim();
+  const vpMeta = document.querySelector('meta[name="viewport"]')?.getAttribute('content') || '';
+  const maxScaleM = vpMeta.match(/maximum-scale\s*=\s*([\d.]+)/i);
+  const viewportLock = /user-scalable\s*=\s*(?:no|0)\b/i.test(vpMeta) || (maxScaleM && Number(maxScaleM[1]) < 2) ? vpMeta : '';
+  const lcpLazy = [];
+  for (const img of document.querySelectorAll('img[loading="lazy"]')) {
+    const r = img.getBoundingClientRect();
+    if (visible(img, r) && r.top < H && r.bottom > 0 && r.width >= 160 && r.height >= 120) {
+      lcpLazy.push(`${(img.getAttribute('alt') || img.getAttribute('src') || 'img').slice(0, 32)} (${Math.round(r.width)}x${Math.round(r.height)})`);
+    }
+  }
+
   return {
-    tienTat, voDong, tranKhung,
+    tienTat, voDong, tranKhung, lang, viewportLock, lcpLazy: lcpLazy.slice(0, 4),
     tranNgang: tran > 1 ? tran : 0,
     catMep: catMep.length, catMepMau: catMep.slice(0, 4), khungCuon: khungCuon.slice(0, 3),
     chuNhoNhat: minFont, chuNhoNhatMau: minMau, chuDuoi12: duoi12, chuDuoi11: duoi11, chuDuoi11Mau: mauDuoi11, chuAvatar: avatar, soKhoiChu: soChu,

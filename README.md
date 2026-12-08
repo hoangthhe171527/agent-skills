@@ -26,8 +26,8 @@
 
 | Skill | Focus / Trọng tâm | Stack / Phạm vi | Version | Entry |
 |---|---|---|---|---|
-| 🎨 [`uiux-web`](uiux-web/) | Web UI/UX Standard (WCAG 2.2 · W3C APG · NN/g · Baymard) — logo gate, HTML artifact-first, automated browser/token checks, Gate + `Q ≥ 80` | SaaS, ERP, CRM, WMS, LMS, Admin, Dashboard, Landing / Marketing | `2.1.0` | [`SKILL.md`](uiux-web/SKILL.md) |
-| 📱 [`uiux-app-mobile`](uiux-app-mobile/) | Native Mobile UI Standard (iOS HIG · Material 3 · WCAG 2.2 · ~300 app benchmarks) — thumb-zone, 390×844 artifact-first, platform parity | Flutter, SwiftUI, Jetpack Compose, React Native / Expo | `2.5.0` | [`SKILL.md`](uiux-app-mobile/SKILL.md) |
+| 🎨 [`uiux-web`](uiux-web/) | Web UI/UX Standard (WCAG 2.2 · W3C APG · NN/g · Baymard · Modern Web Baseline) — logo gate, HTML artifact-first, automated browser/token checks, Gate + `Q ≥ 80` | SaaS, ERP, CRM, WMS, LMS, Admin, Dashboard, Landing / Marketing | `2.2.0` | [`SKILL.md`](uiux-web/SKILL.md) |
+| 📱 [`uiux-app-mobile`](uiux-app-mobile/) | Native Mobile UI Standard (iOS HIG · Material 3 · WCAG 2.2 · ~300 app benchmarks) — thumb-zone, 390×844 artifact-first, platform parity, static linter | Flutter, SwiftUI, Jetpack Compose, React Native / Expo | `2.6.0` | [`SKILL.md`](uiux-app-mobile/SKILL.md) |
 | 🏛️ [`backend-db-architecture`](backend-db-architecture/) | Backend, API & Database Architecture Standard — DDD/Data Sovereignty (Wipe-Test), PostgreSQL & MongoDB deep guides, OpenAPI 3.1, RFC 9457, OWASP Top 10, Outbox/Saga/CQRS, Pact/Schemathesis/Spectral | PostgreSQL, MongoDB, Polyglot; Modular Monolith → Microservices | `1.0.0` | [`SKILL.md`](backend-db-architecture/SKILL.md) |
 | ⚡ [`lean-task`](lean-task/) | Default Working Mode & Token-Efficient Execution Loop — 7-step ground-truth workflow, happy + failure live verification matrix (Logic & UI), scoped checks, checkpoints & decision log | Any feature, bug fix, investigation, refactor, or multi-phase project | `1.2.0` | [`SKILL.md`](lean-task/SKILL.md) |
 

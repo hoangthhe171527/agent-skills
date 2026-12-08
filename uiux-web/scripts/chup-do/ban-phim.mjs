@@ -60,18 +60,20 @@ const PROBE = `(() => {
   const hit = document.elementFromPoint(cx, cy);
   if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) { for (let p = hit; p && p !== document.body; p = p.parentElement) { const pp = getComputedStyle(p).position; if (pp === 'fixed' || pp === 'sticky') { che = p.tagName.toLowerCase() + (p.getAttribute('role') ? '[' + p.getAttribute('role') + ']' : ''); break; } } }
   const ngoai = r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth;
+  const trongAn = !!el.closest('[aria-hidden="true"]');
   return { tag: el.tagName.toLowerCase(), role: el.getAttribute('role') || '', name: name.slice(0, 50), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
-    outline: ow ? cs.outlineWidth + ' ' + cs.outlineStyle : '', shadow: cs.boxShadow !== 'none', ring: ringNear, mongVong: ow > 0 && ow < 2, vongCat, lechTen, che, ngoai, id: el.id || '', sig: el.tagName + '|' + name.slice(0, 30) + '|' + Math.round(r.left) + ',' + Math.round(r.top) };
+    outline: ow ? cs.outlineWidth + ' ' + cs.outlineStyle : '', shadow: cs.boxShadow !== 'none', ring: ringNear, mongVong: ow > 0 && ow < 2, vongCat, lechTen, che, ngoai, trongAn, id: el.id || '', sig: el.tagName + '|' + name.slice(0, 30) + '|' + Math.round(r.left) + ',' + Math.round(r.top) };
 })()`;
 
 let browser; try { browser = await Browser.launch({ width: kho, height: H }); } catch (e) { console.error('Không mở được Chrome: ' + e.message); process.exit(2); }
-const steps = []; const imgs = [];
+const steps = []; const imgs = []; let tabDuong = [];
 try {
   const p = await moTab(browser, { width: kho, height: H, mobile: false }, phien);
   await p.goto(url, { timeoutMs: 30000, settleMs: 300 });
   // thử thật 27/11: chờ cố định 6 s không đủ — Tab chạy khi menu / dữ liệu còn đang dựng, thứ tự focus sai
   const waited = await choXong(p, { choHet, choMs }); if (waited === 'het-gio') console.error('CẢNH BÁO: trang chưa tải xong sau ' + choMs + ' ms — thứ tự focus có thể sai.');
   await sleep(500);
+  tabDuong = await p.eval(`([...document.querySelectorAll('[tabindex]')].filter((e) => Number(e.getAttribute('tabindex')) > 0).slice(0, 5).map((e) => e.tagName.toLowerCase() + '[tabindex="' + e.getAttribute('tabindex') + '"]'))`).catch(() => []);
   const key = async (k, code, vk, shift) => {
     await p.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, modifiers: shift ? 8 : 0 });
     await p.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, modifiers: shift ? 8 : 0 });
@@ -103,6 +105,9 @@ if (biChe.length) loi.push({ muc: 'San', id: 'focus-bi-che', n: biChe.length, ma
 if (khongTen.length) loi.push({ muc: 'San', id: 'khong-ten', n: khongTen.length, mau: khongTen.slice(0, 5).map((s) => `#${s.i} ${s.tag}${s.role ? '[' + s.role + ']' : ''} ${s.w}x${s.h}`), luat: 'WCAG 4.1.2 · 09' });
 const lech = real.filter((s) => s.lechTen);
 if (lech.length) loi.push({ muc: 'San', id: 'nhan-khong-trong-ten', n: lech.length, mau: lech.slice(0, 5).map((s) => `#${s.i} tên "${s.name}" ≠ chữ thấy "${s.lechTen}"`), luat: 'WCAG 2.5.3 Label in Name · 09' });
+const anFocus = real.filter((s) => s.trongAn);
+if (anFocus.length) loi.push({ muc: 'San', id: 'focus-trong-an', n: anFocus.length, mau: anFocus.slice(0, 5).map((s) => `#${s.i} ${s.tag} "${s.name}" trong [aria-hidden="true"]`), luat: 'WCAG 2.4.3 / 4.1.2 · thiếu inert (09 §6)' });
+if (tabDuong.length) loi.push({ muc: 'San', id: 'tabindex-duong', n: tabDuong.length, mau: tabDuong, luat: 'WCAG 2.4.3 · cấm tabindex dương (09 §1)' });
 if (lap) loi.push({ muc: 'San', id: 'bay-focus', n: 1, mau: [sigs.slice(-3).join(' → ')], luat: 'WCAG 2.1.2' });
 const cat = real.filter((s) => s.vongCat);
 if (cat.length) loi.push({ muc: 'Chuan', id: 'vong-bi-cat', n: cat.length, mau: cat.slice(0, 5).map((s) => `#${s.i} "${s.name}"`), luat: 'vòng focus bị khung overflow cắt — mở ảnh focus kiểm; cắt gần hết = 2.4.7 (Sàn)' });

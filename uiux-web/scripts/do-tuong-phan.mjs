@@ -154,6 +154,19 @@ function readMarkdown(text) {
   }
   return t;
 }
+function splitLightDark(val) {
+  const m = val.match(/^light-dark\(\s*([\s\S]+)\s*\)$/i);
+  if (!m) return null;
+  const inner = m[1];
+  let depth = 0;
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === '(') depth++;
+    else if (c === ')') depth--;
+    else if (c === ',' && depth === 0) return [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
+  }
+  return null;
+}
 function readCss(text) {
   const t = { light: {}, dark: {}, 'light-hc': {}, 'dark-hc': {} };
   const clean = text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -164,7 +177,15 @@ function readCss(text) {
     if (/data-theme=["']?light/.test(sel) && !hc) continue;
     if (/data-contrast=["']?normal/.test(sel)) continue;
     const key = dark ? (hc ? 'dark-hc' : 'dark') : (hc ? 'light-hc' : 'light');
-    for (const d of m[2].matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/gi)) t[key][d[1]] = d[2].trim();
+    for (const d of m[2].matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+      const name = d[1], val = d[2].trim();
+      const ld = splitLightDark(val);
+      if (ld) {
+        if (key === 'light') { t.light[name] = ld[0]; if (!(name in t.dark)) t.dark[name] = ld[1]; }
+        else if (key === 'light-hc') { t['light-hc'][name] = ld[0]; if (!(name in t['dark-hc'])) t['dark-hc'][name] = ld[1]; }
+        else t[key][name] = ld[1];
+      } else t[key][name] = val;
+    }
   }
   // giải var()
   for (const key of Object.keys(t)) {

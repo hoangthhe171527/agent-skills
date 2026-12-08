@@ -61,12 +61,15 @@ Trợ năng là chất lượng, không phải tính năng thêm: cùng những 
 - Dòng nhiều phần (ô đầu dòng + tên + dòng phụ + số) gộp thành **một** phần tử trợ năng; icon trang trí ẩn.
 - Mỗi màn một tiêu đề; sheet / hộp thoại có tiêu đề cửa sổ riêng; đầu nhóm khai là heading.
 - Thông báo trạng thái ("Đã thêm vào giỏ", "12 kết quả") đọc mà không dời focus: lịch sự (polite) cho tin / thành công, ngắt lời (assertive) chỉ cho lỗi chặn (WCAG 4.1.3).
+- **Đồng bộ lỗi form cho trình đọc**: không đánh dấu lỗi (cả hình lẫn ngữ nghĩa `errorText` / `Semantics` / `accessibilityValue`) trên ô bắt buộc khi người dùng chưa chạm; khi gửi lỗi, đưa focus về ô lỗi đầu hoặc banner tóm tắt và phát **một** câu tóm tắt duy nhất (không bắn N thông báo chồng nhau).
+- **Sắp xếp lại danh sách**: khi đổi vị trí mục (↑/↓, "Chuyển tới…"), báo lịch sự vị trí mới ("Đã chuyển lên vị trí 2 trên 8"), giữ focus trên mục vừa dời khi cùng danh sách (chuyển sang mục kế khi dời sang danh sách khác) và tắt trượt khi Giảm chuyển động.
+- Nội dung bị làm mờ / khoá (teaser paywall): ẩn phần chữ khoá khỏi trình đọc, thay bằng mô tả ngắn rõ ràng; không để link / nút nhận focus trong vùng mờ.
 - Khoá: không focus, không đọc. Chỉ đọc: focus và đọc được.
 
 ## Nên
 
-- Màu trạng thái cần phân biệt nhau theo **độ sáng**, không chỉ sắc (đỏ/xanh lá khó với người mù màu đỏ-lục). Thành công nghiêng về xanh dương-lục, lỗi nghiêng về cam-đỏ, kèm icon.
-- Giao diện tương phản cao (theme thêm): chữ ≥ 7:1, viền thay bóng, không kính.
+- Màu trạng thái cần phân biệt nhau theo **độ sáng**, không chỉ sắc (đỏ/xanh lá khó với người mù màu đỏ-lục). Thành công nghiêng về xanh dương-lục, lỗi nghiêng về cam-đỏ, kèm icon; tôn trọng cài đặt hệ thống `Differentiate Without Color`.
+- Giao diện tương phản cao (theme thêm): chữ ≥ 7:1, viền thay bóng, không kính; tôn trọng **Giảm trong suốt** (`Reduce Transparency` → bỏ mờ kính về nền đặc) và `@media (forced-colors: active)` trong WebView / artifact HTML. Thanh cuộn / chỉ báo cuộn khi hiển thị đạt ≥ 3:1 với nền kề.
 - Hỗ trợ "Đậm chữ" hệ thống: độ đậm tăng một bậc vẫn không tràn.
 - Toast không nút tự ẩn 4–7 s, nhân theo cài đặt "thời gian thao tác" của hệ (Android `calculateRecommendedTimeoutMillis`); toast có nút ở lại đến khi bấm / đóng / rời màn; trình đọc màn hình bật → không tự ẩn; lỗi không tự ẩn.
 - Nội dung động (số đổi, tin mới) báo cho trình đọc màn hình bằng thông báo lịch sự (polite), không cắt ngang.

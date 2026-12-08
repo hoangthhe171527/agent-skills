@@ -75,7 +75,7 @@ Dòng 2 hàng là lưới 2 × 2: tên (`row-title`, ≤ 2 dòng) · tiền (`ro
 Đầu nhóm bên phải: tổng tiền nhóm **hoặc** một hành động chữ — không cả hai. Thêm mục: dòng "Thêm …" (icon + chữ `accent`) cuối nhóm. Chọn một mục: ✓ `accent` bên phải, không tô nền.
 
 ### Trạng thái
-Nhấn: đổi nền `fill`, không co. Danh sách dài: đầu nhóm dính khi cuộn; theo chữ cái → thanh chữ cái phải.
+Nhấn: đổi nền `fill`, không co. Danh sách dài: đầu nhóm dính khi cuộn (chuyển trạng thái phẳng → nền đặc + kẻ mảnh theo `03-bo-cuc.md` § Cuộn và mép); theo chữ cái → thanh chữ cái phải.
 
 ### Trợ năng
 Một dòng là một phần tử đọc: tên → giá trị → trạng thái. › không đọc riêng.
@@ -103,7 +103,7 @@ Vuốt dòng để làm nhanh việc thường gặp (đã đọc, lưu trữ, x
 Vuốt trái lộ tối đa 2 ô 72–76 rộng: ô trong là việc an toàn (`accent`), ô ngoài là phá huỷ (`danger-ink`). Vuốt hết cỡ = làm việc ở ô ngoài. Icon 20 + nhãn 12.
 
 ### Trạng thái
-Qua ngưỡng: rung nhẹ một lần. Xoá: dòng thu lại + toast "Hoàn tác". Nghĩa vuốt không đổi theo trạng thái dòng; ô lộ ra không che tên dòng.
+Phân tách rõ **vuốt để lộ** (bắt buộc cho thao tác phá huỷ không đảo được: dừng snap lộ đủ nút, **không** cho vuốt hết cỡ thực thi ngay) và **vuốt hết cỡ thực thi** (chỉ cho việc nhẹ đảo được: rung nhẹ ở ngưỡng kích ~20%, chốt khi qua ~80% + thu dòng + toast "Hoàn tác", chuyển focus sang dòng kế). Nghĩa vuốt không đổi theo trạng thái dòng; ô lộ ra không che tên dòng; tránh đặt vuốt từ mép trái đụng cử chỉ Back hệ thống của iOS.
 
 ### Trợ năng
 Thao tác vuốt có trong menu trợ năng của dòng (custom actions) và trong "…" của dòng / màn chi tiết (WCAG 2.5.1).

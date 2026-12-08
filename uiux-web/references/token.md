@@ -316,7 +316,12 @@ Không dùng được `var()` trong media query — ghi hằng số (bằng `em`
   --elev-3: 0 0 0 1px var(--line), 0 20px 40px oklch(0 0 0 / .50);
 }
 
-/* Theo hệ thống: chép nguyên khối [data-theme="dark"] vào đây (hoặc sinh bằng bước build) */
+/* Theo hệ thống: chép nguyên khối [data-theme="dark"] vào đây (hoặc sinh bằng bước build).
+   Cách gọn hơn trên trình duyệt hiện đại (Baseline Newly Available 2024 — 06 §8, do-tuong-phan.mjs hỗ trợ):
+     :root { color-scheme: light dark; --bg: light-dark(oklch(0.97 0 0), oklch(0.18 0 0)); … }
+     :root[data-theme="light"] { color-scheme: light; }
+     :root[data-theme="dark"]  { color-scheme: dark; }
+   (Bóng --elev-* và khối hc vẫn khai theo selector riêng.) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { /* …cùng giá trị khối Tối… */ }
 }

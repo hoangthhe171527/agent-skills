@@ -6,8 +6,8 @@ Chuyển động trả lời ba câu: *cái gì vừa thay đổi, nó đi đâu
 
 | Loại | Khi nào | Đường cong | Ví dụ |
 |---|---|---|---|
-| **Theo tay** | Người dùng đang kéo / vuốt | Lò xo nhận vận tốc lúc thả, không thời lượng cố định | Kéo sheet, vuốt quay lại, vuốt dòng, kéo làm mới |
-| **Kể chuyện** | Hệ thống tự chạy | Ra nhanh vào êm (`ease-standard`), 120–380ms | Vào màn, hiện khối, lấp thanh, đổi trạng thái |
+| **Theo tay** | Người dùng đang kéo / vuốt | Lò xo nhận vận tốc lúc thả, **ngắt được giữa chừng** giữ nguyên quán tính (interruptible retargeting), không thời lượng cố định | Kéo sheet, vuốt quay lại, vuốt dòng, kéo làm mới |
+| **Kể chuyện** | Hệ thống tự chạy | Ra nhanh vào êm (`ease-standard`), 120–380ms; mọc từ **góc / nút kích** (trigger origin) và giữ **trục hướng** tiến / lùi nhất quán | Vào màn, mở menu / popover từ nút, bước tiến–lùi, đổi trạng thái |
 
 Sheet đóng bằng thời lượng cố định sau cú vuốt mạnh = "chết". Nút nảy 800ms khi chạm = "đồ chơi".
 
@@ -54,10 +54,10 @@ Chỉ khi có nghĩa: đổi lựa chọn (selection), tick / bật tắt (light
 
 ## Luật
 
-- Chỉ animate `transform` và `opacity`; không animate chiều cao dòng trong danh sách dài, không animate độ mờ kính.
-- Không chặn thao tác: người dùng bấm được ngay cả khi hiệu ứng chưa xong.
+- Chỉ animate `transform` và `opacity`; **khoanh vùng chuyển tiếp** (không bật `LayoutAnimation` / CSS `transition: all` tràn lan làm giật các phần tử anh em không liên quan); không animate chiều cao dòng trong danh sách dài, không animate độ mờ kính.
+- Không chặn thao tác: người dùng bấm được ngay cả khi hiệu ứng chưa xong; thao tác lặp nhanh phải ngắt và đổi đích lò xo mượt từ vị trí hiện tại.
 - Không vòng lặp vô cớ (lấp lánh, nhấp nháy, nảy liên tục) trên màn làm việc.
-- **Giảm chuyển động** (cài đặt hệ điều hành): mọi chuyển động không gian về hiện ngay hoặc mờ dần (thay trượt x / y / z bằng mờ dần, không animate chiều sâu z, không animate vào / ra blur, lò xo bớt nảy); số hiện giá trị cuối; không "nhanh hơn" thay cho "không".
+- **Giảm chuyển động** (cài đặt hệ điều hành): mọi chuyển động không gian về hiện ngay hoặc mờ dần (thay trượt x / y / z bằng mờ dần, không animate chiều sâu z, không animate vào / ra blur, lò xo bớt nảy, tắt trượt đổi chỗ khi sắp xếp lại danh sách); số hiện giá trị cuối; không "nhanh hơn" hay mẹo `0.01ms` (trong WebView / artifact) thay cho bản thay thế có chủ đích.
 - Chuyển động tự chạy > 5 s song song nội dung (băng chuyền tự trượt, chữ chạy, nền video) có nút tạm dừng (WCAG 2.2.2). Không nhấp nháy > 3 lần / giây. Âm báo luôn kèm rung + dấu hiệu hình.
 - Android: phản hồi chạm bằng ripple / lớp trạng thái (nhấn 10%) thay co 0.97; chuyển cảnh giữ kiểu Android (container transform, shared axis, fade through) — không chép trượt iOS. Hiệu ứng xem trước Back tự viết: màn thoát co 100 → 90%, cách mép ≥ 8; thả trước ngưỡng → bật về nguyên trạng. Hỏi qua một điểm duy nhất (thời lượng của hệ trả 0 khi bật), không mỗi màn tự đọc cài đặt. Hoạt ảnh vô hạn (logo, quỹ đạo) vẽ tĩnh khung cuối.
 - Chỉ thời lượng / đường cong trong token; không số thời lượng tay, không đường cong nảy / đàn hồi ngoài `ease-pop`.

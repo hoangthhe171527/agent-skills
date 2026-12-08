@@ -23,7 +23,7 @@ Mọi dòng là bậc A. Mức Sàn, trừ chỗ ghi khác.
 | Vùng bấm ≥ 24×24 CSS px, hoặc vòng tròn Ø24 đặt ở tâm mỗi đích không chạm đích khác. Được miễn: link trong câu, control gốc của trình duyệt, chỗ đã có control tương đương đạt chuẩn. Mốc 44 (nút chính, CTA, `pointer: coarse`): → 04 §6 (qđ 1) | 24×24 | [chung] | Sàn | 2.5.8 · AA | Đo hộp bằng DevTools; soi kỹ icon trong hàng bảng |
 | Trợ giúp lặp lại (SĐT, email, liên hệ, chat, trợ giúp) nằm **cùng vị trí tương đối** trên mọi trang có nó | — | [chung] | Sàn | 3.2.6 · A | So ba trang |
 | Thông tin đã nhập trong cùng quy trình phải được tự điền hoặc chọn lại được ("Địa chỉ giao giống địa chỉ thanh toán"). Được miễn: nhập lại mật khẩu, dữ liệu đã hết hiệu lực | — | [chung] | Sàn | 3.3.7 · A | Đi hết một luồng nhiều bước |
-| Đăng nhập không bắt làm bài kiểm nhận thức. Cho **dán** mật khẩu / OTP; cho trình quản lý mật khẩu tự điền (`autocomplete` `username` / `current-password` / `new-password` / `one-time-code`); có nút hiện mật khẩu. Cấm chặn dán, bắt gõ ký tự thứ 1-3-5, CAPTCHA chép chữ, câu đố. OTP chia ô: dán vào ô đầu điền đủ mọi ô | — | [chung] | Sàn | 3.3.8 · AA | Thử dán; thử trình quản lý mật khẩu |
+| Đăng nhập không bắt làm bài kiểm nhận thức. Cho **dán** mật khẩu / OTP; cho trình quản lý mật khẩu và passkey tự điền (`autocomplete` `username webauthn` / `current-password` / `new-password` / `one-time-code`); có nút hiện mật khẩu. Cấm chặn dán, bắt gõ ký tự thứ 1-3-5, CAPTCHA chép chữ, câu đố. OTP dùng **một ô** `<input type="text" inputmode="numeric" autocomplete="one-time-code">` (không `type="number"`, không xé 6 ô phá autofill / dán / trình đọc; nếu chia ô trực quan thì dán vào ô đầu tràn đủ) | — | [chung] | Sàn | 3.3.8 · AA; WebAuthn / WebOTP · C | Thử dán; thử trình quản lý mật khẩu / autofill |
 
 4.1.1 Parsing đã bị bỏ khỏi 2.2, không kiểm nữa.
 
@@ -33,7 +33,7 @@ Cách kiểm từng mục: §14.
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Cấu trúc nằm trong mã: heading là `h1–h6`, danh sách là `ul/ol/dl`, bảng là `table/th`, nhóm lựa chọn là `fieldset/legend`, nhãn là `label for` | — | [chung] | Sàn | 1.3.1 · A |
+| Cấu trúc nằm trong mã: heading là `h1–h6`, danh sách là `ul/ol/dl` (Safari bỏ ngữ nghĩa list ngoài `<nav>` khi đặt `list-style: none` / flex / grid → thêm `role="list"`), bảng là `table/th`, nhóm lựa chọn là `fieldset/legend` (**không** bọc checkbox / radio trong `ul/li`), nhãn là `label for`. Chữ trang trí sinh bằng CSS `::before`/`::after` ẩn với trình đọc bằng `content: " →" / ""` (kèm dòng fallback 1 giá trị phía trước; không đặt alt rỗng cho ảnh nội dung) | — | [chung] | Sàn | 1.3.1 · A; CSS Content 3 / Safari · C |
 | Thứ tự DOM là thứ tự đọc; CSS `order` / grid không được đảo nghĩa | — | [chung] | Sàn | 1.3.2 · A |
 | Hướng dẫn không chỉ dựa vào hình, vị trí hay màu ("bấm nút xanh bên phải") mà phải kèm tên nút | — | [chung] | Sàn | 1.3.3 · A |
 | Không khoá xoay dọc / ngang | — | [chung] | Sàn | 1.3.4 · AA |
@@ -58,7 +58,7 @@ Cách kiểm từng mục: §14.
 | Phiên sắp hết hạn: cảnh báo trước, gia hạn bằng một thao tác, giữ dữ liệu đang nhập (cách làm → 16 §12) | ≥ 20 s | [chung] | Sàn | 2.2.1 · A |
 | Thứ tự động tự chạy quá 5 s (carousel, marquee, video nền, số liệu tự cập nhật) có nút dừng | 5 s | [chung] | Sàn | 2.2.2 · A |
 | Không nhấp nháy quá 3 lần / giây | 3 / s | [chung] | Sàn | 2.3.1 · A |
-| Skip link "Bỏ qua tới nội dung" là phần tử focus được đầu tiên, hiện ra khi focus, nhảy tới `main` | — | [chung] | Sàn | 2.4.1 · A |
+| Skip link "Bỏ qua tới nội dung" là phần tử focus được đầu tiên, hiện ra khi focus, nhảy tới `<h1 id="content" tabindex="-1">` (tránh đặt `tabindex="-1"` lên `<main>`, dễ đặt lại điểm xuất phát Tab khi click vào vùng trống trong trang) | — | [chung] | Sàn | 2.4.1 · A; modern-web-guidance · C |
 | Mỗi trang / route có `<title>` riêng; SPA đổi title khi đổi route. Định dạng title: → 10 §8–9 | — | [chung] | Sàn | 2.4.2 · A |
 | Thứ tự Tab theo thứ tự nhìn; cấm `tabindex` dương | — | [chung] | Sàn | 2.4.3 · A |
 | Chữ link nói đích đến; nhiều "Xem thêm" thì thêm chữ ẩn hoặc `aria-describedby` | — | [chung] | Sàn | 2.4.4 · A |
@@ -81,7 +81,7 @@ Cách kiểm từng mục: §14.
 | Lỗi báo bằng **chữ**, chỉ rõ ô nào, kèm cách sửa ("Nhập email dạng ten@congty.vn") | — | [chung] | Sàn | 3.3.1 · A, 3.3.3 · AA |
 | Mọi ô có nhãn nhìn thấy; định dạng yêu cầu nói trước ("dd/mm/yyyy"); dấu bắt buộc có chú giải | — | [chung] | Sàn | 3.3.2 · A |
 | Giao dịch tiền, pháp lý hay xoá dữ liệu: hoàn tác được, **hoặc** kiểm lỗi rồi cho sửa, **hoặc** có bước xem lại. Chọn kiểu nào: → 16 §Xác nhận theo hệ quả (qđ 21) | — | [chung] | Sàn | 3.3.4 · AA |
-| Mọi control có tên, vai trò, trạng thái máy đọc được (`aria-expanded`, `-pressed`, `-checked`, `-selected`, `-current`, `-invalid`) và cập nhật khi đổi | 100% | [chung] | Sàn | 4.1.2 · A |
+| Mọi control có tên, vai trò, trạng thái máy đọc được (`aria-expanded`, `-pressed`, `-checked`, `-selected`, `-current`, `-invalid`) và cập nhật khi đổi. Nút bật/tắt đã **đổi chữ nhìn thấy** ("Tạm dừng" ↔ "Phát") thì **không** đặt thêm `aria-pressed` (tránh đọc "Phát, đang nhấn") | 100% | [chung] | Sàn | 4.1.2 · A; APG · C |
 
 AAA đáng làm: 2.4.13 vòng focus (§6, Chuẩn) · 2.3.3 giảm chuyển động (§12, Chuẩn) · 2.4.12 focus không bị che chút nào và 1.4.6 tương phản 7:1 cho đọc dài / bảng số dày (Hoàn thiện).
 
@@ -131,7 +131,7 @@ AAA đáng làm: 2.4.13 vòng focus (§6, Chuẩn) · 2.3.3 giảm chuyển đ�
 | Vòng tự vẽ dùng token `focus`, đạt ≥ 3:1 với nền kề (cả trên nền màu / ảnh: thêm vòng ngoài ngược màu) | 3:1 | [chung] | Sàn | WCAG 1.4.11 · AA |
 | Vòng dày ≥ 2px, `outline-offset` 2px, hiện qua `:focus-visible` (chuột không thấy, bàn phím luôn thấy) | 2px | [chung] | Chuẩn | WCAG 2.4.13 · AAA |
 | Vẽ vòng bằng `outline`, không chỉ bằng `box-shadow`, vì `box-shadow` biến mất trong `forced-colors` (High Contrast của Windows) | — | [chung] | Chuẩn | quy ước · D |
-| Trang có thanh dính đặt `scroll-padding-top` / `scroll-padding-bottom` bằng chiều cao thanh | = chiều cao thanh | [chung] | Sàn | WCAG 2.4.11 · AA (kỹ thuật C43) |
+| Trang có thanh dính đặt `scroll-padding-top` / `scroll-padding-bottom` bằng chiều cao thanh (+ `env(safe-area-inset-bottom, 0px)` với thanh đáy) | = chiều cao thanh | [chung] | Sàn | WCAG 2.4.11 · AA (kỹ thuật C43) |
 | Phần đang ẩn (sidebar đã thu, drawer đóng, panel ẩn) không nhận focus: dùng `inert` / `hidden` | 0 | [chung] | Sàn | WCAG 2.4.3 · A; qđ 18 |
 | Xoá phần tử đang có focus (xoá hàng, đóng thẻ): đưa focus tới mục kế hoặc tiêu đề danh sách, không để rơi về `body` | — | [app] | Chuẩn | quy ước · D |
 | Mở / đóng lớp phủ: focus vào trong, đóng thì trả về nút mở: → `thanh-phan.md` | — | [chung] | Sàn | WCAG 2.4.3 · A |
@@ -140,7 +140,7 @@ AAA đáng làm: 2.4.13 vòng focus (§6, Chuẩn) · 2.3.3 giảm chuyển đ�
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Vùng live có **sẵn trong DOM trước** khi chèn chữ vào | — | [chung] | Sàn | WCAG 4.1.3 · AA; inclusive components · C |
+| Vùng live có **sẵn trong DOM trước** khi chèn chữ vào; khi phát lại cùng một chuỗi (vd "Đã chép") trên VoiceOver, xen kẽ `\u00A0` để không bị nuốt tin. `ariaNotify()` là tăng cường dần khi hỗ trợ — vẫn giữ vùng live DOM làm fallback Sàn | — | [chung] | Sàn (DOM live) · Hoàn thiện (`ariaNotify`) | WCAG 4.1.3 · AA; inclusive components · C |
 | `role="status"` (lịch sự) cho "Đã lưu", "18 kết quả", "Đang tải", số trong giỏ; `role="alert"` chỉ cho lỗi chặn và tóm tắt lỗi form; `role="log"` cho chat và nhật ký | — | [chung] | Sàn | WCAG 4.1.3 · AA |
 | Không phát qua live region việc mở dialog, đổi trang, mở / đóng accordion hay menu (đã có `aria-expanded`) | — | [chung] | Chuẩn | APG · C |
 | Đọc cả cụm có ngữ cảnh ("Hộp thư, 3 chưa đọc"), không đọc mỗi con số (qđ 25) | — | [chung] | Chuẩn | qđ 25 |
@@ -168,7 +168,7 @@ Bố cục form, thời điểm kiểm, khoảng cách: → `thanh-phan.md` §5 
 |---|---|---|---|---|
 | Nhãn `<label for>` nhìn thấy được. Placeholder không phải nhãn. Chỉ ẩn nhãn khi ngữ cảnh đã rõ (ô tìm cạnh nút Tìm), ẩn bằng `.sr-only`, không `display: none` | — | [chung] | Sàn | WCAG 3.3.2, 1.3.1 · A |
 | Nhóm radio / checkbox dùng `fieldset` + `legend` | — | [chung] | Sàn | WCAG 1.3.1 · A |
-| Gợi ý và lỗi nối vào ô bằng `aria-describedby`; ô lỗi có `aria-invalid="true"`; lỗi gồm icon + chữ, không chỉ viền đỏ | — | [chung] | Sàn | WCAG 3.3.1 · A, 1.4.1 · A |
+| Gợi ý đặt **trên ô** (hoặc chỗ không bị menu tự điền / bàn phím ảo che) và nối bằng `aria-describedby`. Đồng bộ lỗi CSS + ARIA: dùng `:user-invalid` (trừ `input[type="range"]`) thay `:invalid`; đặt sẵn `aria-invalid="false"` ngay khi tải (Firefox / Safari mặc định đọc ô `required` trống là lỗi); **chỉ gắn ID lỗi vào `aria-describedby` khi ô thực sự đang lỗi** (phần tử `display: none` được `aria-describedby` trỏ tới vẫn bị trình đọc đọc ra!); lỗi gồm icon + chữ, không chỉ viền đỏ; dùng một vùng live `role="status"` tập trung thay vì bật/tắt `aria-live` từng ô | — | [chung] | Sàn | WCAG 3.3.1 · A, 1.4.1 · A; modern-web-guidance · C |
 | Bắt buộc: `required` (hoặc `aria-required`) kèm dấu nhìn thấy có chú giải | — | [chung] | Sàn | WCAG 3.3.2 · A |
 | Gửi lỗi: thêm tiền tố vào `<title>` ("Lỗi (2) · Tạo đơn"); khung tóm tắt `role="alert"` nhận focus, mỗi lỗi là link tới đúng ô | — | [chung] | Chuẩn | WAI forms tutorial · C |
 | Form nhiều bước: tiến độ bằng chữ ("Bước 2/4: Giao hàng"); bước hiện tại `aria-current="step"`; quay lại vẫn giữ dữ liệu | — | [chung] | Chuẩn | WAI · C |

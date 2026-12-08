@@ -61,6 +61,7 @@ Bản web (bảng so sánh 6 bộ, giấy phép, Lucide 1.x đổi tên): `uiux-
 | Nét đều cả bộ | Icon nét: 1.5–2 ở cỡ 24 (gói tham chiếu: chọn nét 2.1 ở tab) — không trộn độ nét trong một thanh | HIG + Lucide · D |
 | Một chỗ một cỡ | Cùng vị trí (thanh trên, dòng, tab) cùng cỡ trong cả app | Carbon · C |
 | Icon cạnh chữ phóng theo cỡ chữ hệ thống | iOS: SF Symbols trong `Label` / chữ tự phóng; Flutter / RN: nhân cỡ icon theo hệ số chữ cho icon nằm trong dòng chữ (không cho icon thanh tab) | HIG Dynamic Type · C; E (Flutter) |
+| Căn quang học với dòng chữ | Dòng nhiều hàng (2–3 dòng): căn icon giữa theo **cap-height dòng đầu**, không căn giữa cả khối chữ; icon bất đối xứng (▶, ›) dịch quang học +1–2px; chừa khoảng dọc cho dấu tiếng Việt | HIG + modern-web-guidance · C |
 
 ## 5. Trợ năng
 

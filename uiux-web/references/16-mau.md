@@ -70,7 +70,7 @@ Khi nào: danh sách / bảng / danh mục có nhiều chiều. Sắp xếp cộ
 | Khi lọc: chỉ báo ngay, làm mờ vùng kết quả, không nháy từng ô, không nhảy lên đầu trang | — | [chung] | Chuẩn | NN/g · B |
 | Bộ lọc đã áp hiện thành chip trên kết quả (tên + giá trị + ✕) + "Xoá tất cả" + tổng số kết quả; facet [mkt] hiện số kết quả cạnh mỗi giá trị | — | [chung] | Chuẩn | NN/g data-tables, applying-filters · B; Baymard · D |
 | Lọc, sắp xếp, chế độ xem nằm trong URL; mở link ra đúng kết quả | — | [chung] | Chuẩn | D; qđ 18 |
-| Sắp xếp mặc định có nghĩa và được nói ra ("Mới nhất"); chỉ cột đang sắp hiện mũi tên + `aria-sort` | — | [app] | Chuẩn | Carbon · C; APG · A |
+| Sắp xếp mặc định có nghĩa và được nói ra ("Mới nhất"); chỉ cột đang sắp hiện mũi tên + `aria-sort`. Đổi thứ tự động trên DOM: di chuyển nút có sẵn bằng `parent.moveBefore()` (fallback `append()`, giữ state / focus — không dựng lại bằng `innerHTML` hay giả bằng CSS `order`) và báo **một lần** qua `role="status"` có sẵn ("Đã sắp xếp theo giá tăng dần, 24 mục"), không gắn `aria-live` lên cả danh sách | — | [app] | Chuẩn (sắp xếp) · Sàn (không giả bằng `order` / không spam live) | Carbon · C; APG / WCAG 4.1.3 · A; modern-web-guidance · C |
 
 Sai hay gặp: bộ lọc ẩn trong panel đóng mà không báo đang lọc · đổi một ô lọc là tải lại cả trang · lọc ra 0 không có lối gỡ.
 
@@ -111,7 +111,7 @@ Giải phẫu checkbox, thanh "N đã chọn": qđ 9 + `thanh-phan.md` §DataTab
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Ô sửa được lộ dấu hiệu khi hover **và** focus (icon bút / viền `line-strong`); vào sửa bằng click hoặc Enter | — | [app] | Chuẩn | NN/g · B; WCAG 2.1.1 · A |
-| Enter lưu · Esc huỷ (trả giá trị cũ) · Tab sang ô kế; ô đang sửa khác biệt rõ với ô khác | — | [app] | Sàn | WCAG 2.1.1 · A; NN/g data-tables · B |
+| Enter lưu · Esc huỷ (trả giá trị cũ) · Tab sang ô kế; ô đang sửa khác biệt rõ với ô khác; handler `Enter` phải an toàn bộ gõ IME (`→ §10`) | — | [app] | Sàn | WCAG 2.1.1 · A; NN/g data-tables · B |
 | Lưu lạc quan được, nhưng lỗi thì hoàn nguyên có báo lỗi tại ô (giữ chữ đã gõ để sửa), không im lặng | — | [app] | Sàn | qđ 23 |
 | Không sửa tại chỗ cho tiền đã ghi sổ / trường có hệ quả → luồng có Xem lại | — | [app] | Sàn | qđ 21 |
 
@@ -143,6 +143,7 @@ Người thạo làm cùng việc hàng trăm lần mỗi ngày; người mới 
 |---|---|---|---|---|
 | Phím một ký tự (không modifier) phải tắt được, đổi được, hoặc chỉ chạy khi focus ở thành phần đó | 1 trong 3 | [app] | Sàn | WCAG 2.1.4 · A |
 | Không bắt phím khi focus đang trong ô nhập / textarea / contenteditable | 0 | [app] | Sàn | WCAG 2.1.4 · A |
+| **An toàn bộ gõ IME (tiếng Việt Telex/VNI & CJK)**: mọi handler `Enter` / `Escape` / phím tắt tuỳ biến (ô chat, ô tìm, sửa tại chỗ, command palette, modal) bắt buộc kiểm `if (e.isComposing \|\| e.keyCode === 229) return;` để không gửi nhầm hoặc nuốt dấu đang ghép (`229` bắt lỗi WebKit 165004 trên Safari) | 0 gửi nhầm | [chung] | Sàn | UI Events spec · A; vi-VN usability · B; modern-web-guidance · C |
 | Bộ phím danh sách quen: J/K hoặc ↑↓ di chuyển · Enter mở · X chọn · Esc bỏ chọn / đóng; `?` mở bảng phím | — | [app] | Hoàn thiện | quy ước Gmail / Linear / GitHub · D |
 | Ctrl/⌘+Z hoàn tác thao tác vừa làm trong app (khi có hoàn tác); Ctrl/⌘+S lưu form không mở hộp thoại trình duyệt | — | [app] | Chuẩn | NN/g user-control · B |
 | Thao tác lặp làm được ngay trên trang chính (hàng, thanh chọn nhiều), không bắt qua modal | — | [app] | Chuẩn | Carbon modal · C |
