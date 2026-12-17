@@ -5,7 +5,7 @@ description: "Chuẩn Mobile UI chung cho MỌI app điện thoại (Flutter, Sw
 
 # Chuẩn Mobile UI (`uiux-app-mobile`)
 
-Phiên bản 2.6.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Ký hiệu qđ n / #n / S# / V#: tra ở `nghien-cuu/_quyet-dinh-gop.md`, `nghien-cuu/_sua-2-1.md`, `CHANGELOG.md` — được đọc để tra ký hiệu.
+Phiên bản 2.10.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Ký hiệu qđ n / #n / S# / V#: tra ở `nghien-cuu/_quyet-dinh-gop.md`, `nghien-cuu/_sua-2-1.md`, `CHANGELOG.md` — được đọc để tra ký hiệu.
 
 ## Tổng quan
 
@@ -31,6 +31,7 @@ Rút từ ~300 màn app doanh thu cao (Appllama) + HIG + M3 + WCAG 2.2.
 7. **Chờ duyệt.** Ngoại lệ: lỗi rõ không đổi bố cục (tràn, che, lệch, dính) ≤ 10 dòng → sửa thẳng.
 8. **Code**: sửa thành phần dùng chung trước, rồi từng màn; chỉ token; ánh xạ nền tảng ở chương 10 và từng thẻ thành phần.
 9. **Nghiệm thu**: chấm điểm ≥ 80/100 trên ảnh thật, không mục nào 0 (chương 11; `code-read` chỉ tạm) + danh sách soát (chương 12 §5) + nhìn màn thật.
+10. **Học có chọn lọc** (`references/hoc-chon-loc.md`): sau khi người dùng duyệt, từ chối hoặc sửa, hoặc khi bắt được lỗi lặp lại, chỉ ghi luật qua được cửa vào và không dính cửa loại; ghi đúng tầng (lõi / ngành / gói), ≤ 3 luật mỗi lượt, gỡ luật cũ bị thay, ghi CHANGELOG, đồng bộ bản chép, báo người dùng một dòng.
 
 ## Luật cứng
 
@@ -42,7 +43,7 @@ Rút từ ~300 màn app doanh thu cao (Appllama) + HIG + M3 + WCAG 2.2.
 | Số đủ, không cắt, không thu | `12.500.000đ` (vi-VN; dạng theo gói); không `12,5tr`, không "…", **không `FittedBox`/`adjustsFontSizeToFit` quanh số**. Hẹp → xếp 2 dòng (nhãn trên, số dưới). Ngoại lệ: nhãn trục biểu đồ; ô đang nhập AmountEntry giảm theo bậc 56 → 44 → 36 (#28). |
 | Tên dài xuống dòng | Tối đa 2 dòng ở thân (thẻ trong lưới, dòng); ngoại lệ: tên đối tượng ở đầu màn chi tiết ≤ 3 dòng. "…" chỉ ở tiêu đề thanh trên. Không cắt giờ, ngày, trạng thái. |
 | Vùng ngón cái | Việc chính ở đáy; ≤ 3 chạm (thường xuyên nhất ≤ 2); vùng chạm ≥ 44 / 48, cách ≥ 8; nút chính, nút +, app di chuyển / đeo găng ≥ 56, cách ≥ 12. Thanh tab không chứa hành động. |
-| Kính chỉ lớp nổi | Thanh tab, thanh trên khi đã cuộn, thanh chọn nhiều, menu / popover, khay đáy, nút nổi trên ảnh / bản đồ. Nội dung, thẻ, sheet, nút luôn đặc. ≤ 2 lớp mờ sống khi cuộn; lớp phủ chỉ tối (`scrim`). |
+| Kính chỉ lớp nổi | Thanh tab, thanh trên khi đã cuộn, thanh chọn nhiều, menu / popover, khay đáy, nút nổi trên ảnh / bản đồ (2 biến thể Regular / Clear + dimming 35%). Nội dung, thẻ, sheet, nút luôn đặc. ≤ 2 lớp mờ sống khi cuộn, cấm chồng kính; có fallback đặc khi giảm trong suốt; lớp phủ chỉ tối (`scrim`). |
 | Không tự dựng | Màn chỉ ghép thành phần của thư viện; thiếu → thêm vào thư viện. Không hex, cỡ chữ, khoảng cách, thời lượng tay. |
 | Đủ trạng thái | Tải (khung xương) · trống · lỗi · làm mới · không quyền. |
 | Trợ năng | Chữ ≥ 4.5:1 (hc ≥ 7:1); viền thành phần và dấu không chữ (chấm, sao, đoạn vòng) ≥ 3:1 ở mọi giao diện; chữ 1.3× không vỡ, 200% không mất chức năng; mọi vuốt / kéo / chụm có lối một chạm, kích khi nhấc tay; icon đứng một mình có nhãn; giảm chuyển động. |
@@ -51,7 +52,7 @@ Rút từ ~300 màn app doanh thu cao (Appllama) + HIG + M3 + WCAG 2.2.
 | Xác nhận theo hệ quả | Thấp → làm ngay + toast "Hoàn tác" · vừa (nhiều mục, có tiền) → hộp thoại nêu đối tượng + số tiền · cao → gõ để xác nhận. Tiền đã đi / đã ghi sổ → màn Xem lại + nút "<Việc> · <số tiền>" (`16-mau.md` §1). |
 | Sheet, toast, nháp | Một sheet mỗi lúc; iOS Huỷ / ✕ trái, Xong phải. Toast có nút ở lại đến khi bấm / rời màn; không nút 4–7 s. Đóng khi đang sửa: tự lưu nháp, không thì action sheet (`16-mau.md` §2–3). |
 | Premium = chiều sâu | Bóng nhẹ, số có hình, ô đầu dòng cho vật / người, tổng đầu nhóm — không thêm màu, chữ, khối; chụp lại dòng cuối (chương 15). |
-| Trung thực & bản sắc | Lỗi tải không hiện thành màn trống; tổng không tính từ 1 trang; không bịa số liệu / nhãn "Trực tiếp". Tránh mẫu mặc định mới (thẻ trắng viền xám + icon ô tint + 3 KPI vô nghĩa); qua kiểm *Che logo* & *Kiểm đối thủ* (chương 11, 14). |
+| Trung thực dữ liệu | Lỗi tải không hiện thành màn trống; tổng không tính từ 1 trang; không bịa số liệu, không gắn nhãn "Trực tiếp" cho dữ liệu cache. Làm lại màn có sẵn: gọi mức Nặng / Nhẹ / Đạt sẵn trước, sửa theo thang chi phí (Xoá → widget gốc → token sẵn → sửa giá trị → mới thêm wrapper). Báo cáo luôn có dòng "Hiệu năng cảm nhận" + "Chưa kiểm" (chương 11, 12, 14). |
 
 ## Số đo nhanh (khung 390)
 
@@ -99,7 +100,7 @@ Rút từ ~300 màn app doanh thu cao (Appllama) + HIG + M3 + WCAG 2.2.
 | 5 trạng thái, phản hồi, ngoại tuyến, quyền | `references/07-trang-thai.md` |
 | Trợ năng | `references/08-tro-nang.md` |
 | Ngân sách làm mờ, tốc độ cảm nhận | `references/09-hieu-nang.md` |
-| iOS vs Android, Flutter / SwiftUI / Compose / RN | `references/10-nen-tang.md` |
+| iOS vs Android, Flutter / SwiftUI / Compose / RN, Apple Pay 4.9, Liquid Glass, iPhone Duo | `references/10-nen-tang.md` |
 | Chấm điểm 100 | `references/11-cham-diem.md` |
 | Quy trình, Appllama, artifact, nghiệm thu, rà nhiều màn, giao việc agent | `references/12-quy-trinh.md` |
 | Lập gói thương hiệu (9 quyết định, quyết định đã duyệt) | `references/13-goi-thuong-hieu.md` |

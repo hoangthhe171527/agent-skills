@@ -14,7 +14,7 @@
 - Màn có trên cả web và app: đối chiếu web trước; app theo web về nội dung, icon, màu phân loại.
 - Chấm điểm bản đang chạy theo chương *Chấm điểm*; ghi 3 thiếu sót lớn nhất bằng lời cụ thể ("ba dòng cùng trọng lượng, không có điểm nhìn").
 - **Phân mức can thiệp (Triage) khi làm lại màn có sẵn**:
-  - **Nặng** (slop diện rộng cũ hoặc mới, sai khuôn/luồng, hoặc lỗi mức 3–4 ở tác vụ chính / trung thực dữ liệu): đi đủ quy trình, viết 5 dòng định hướng (Sản phẩm · Cảnh dùng · Tính cách [cấm từ sáo "sạch/hiện đại/tối giản/premium"] · Điểm sáng · Chi tiết đặc trưng) trước khi dựng artifact.
+  - **Nặng** (slop diện rộng, sai khuôn/luồng, hoặc lỗi mức 3–4 ở tác vụ chính / trung thực dữ liệu): đi đủ quy trình trước khi dựng artifact.
   - **Nhẹ** (màn đã có thiết kế tốt, chỉ sót vài lỗi cục bộ): chỉ vá đúng lỗi tìm thấy, giữ nguyên bảng màu/phông/bố cục.
   - **Đạt sẵn (Healthy)** (≥ 80, không lỗi chặn, đúng bản sắc): nói thẳng là màn đã tốt; chỉ gợi ý 2–3 tinh chỉnh nhỏ có số đo và sửa khi người dùng đồng ý. **Không sửa màn đã tốt chỉ để khác đi.**
 
@@ -69,7 +69,7 @@
 
 ## 4. Code
 
-- **Thang chi phí sửa (Fix-cost ladder — chọn bậc thấp nhất giải quyết được lỗi)**: 1. **Xoá bớt** (khung/viền/chữ thừa) → 2. **Dùng widget gốc / thành phần hệ** → 3. **Tái dùng token sẵn có** → 4. **Sửa giá trị** → 5. **Cuối cùng mới thêm token hoặc wrapper mới**. Thêm code ở chỗ xoá là xong cũng là một lỗi.
+- **Thang chi phí sửa (Fix-cost ladder — chọn bậc thấp nhất giải quyết được lỗi)**: 1. **Xoá bớt** (code chết, chữ giải thích lặp, lớp bọc thừa) → 2. **Dùng widget gốc / thành phần hệ** → 3. **Tái dùng token sẵn có** → 4. **Sửa giá trị** → 5. **Cuối cùng mới thêm token hoặc wrapper mới**. Thêm code ở chỗ xoá là xong cũng là một lỗi.
 - Sửa thành phần dùng chung trước (một chỗ, cả app theo), rồi tới từng màn.
 - Không màu hex, cỡ chữ, thời lượng, khoảng cách tay trong màn — chỉ token.
 - Test đúng phạm vi; ảnh golden cập nhật có chủ đích.
@@ -92,7 +92,7 @@
 
 Bằng chứng trước, ý kiến sau.
 
-1. **Đo** — chạy `node scripts/do-tinh-mobile.mjs <đường_dẫn>` để quét nhanh dấu hiệu lệch chuẩn theo file màn (màu mẫu `Colors.deepPurple`, `FittedBox` quanh số, `textScaleFactor` cố định, `resizeToAvoidBottomInset: false`, danh sách chưa ảo hoá, `BackdropFilter` trên nội dung, `Drawer` điều hướng, emoji, copy sáo / `Oops`, hex tay…). Chỉ là bản đồ; phải xác minh bằng mắt.
+1. **Đo** — chạy `node scripts/do-tinh-mobile.mjs <đường_dẫn>` để quét nhanh dấu hiệu lệch chuẩn theo file màn (màu mẫu `Colors.deepPurple`, `FittedBox` quanh số, `textScaleFactor` cố định, `resizeToAvoidBottomInset: false`, danh sách chưa ảo hoá, `BackdropFilter` / Liquid Glass trên nội dung, `Drawer` điều hướng, emoji, lỗi chung chung `Oops`, nhãn nút mơ hồ, hex tay, khoá xoay, `WillPopScope`, nút Apple Pay tự vẽ / glyph ``, khoá `UIScreen.main.bounds` / `Dimensions.get('screen')`…). Nhớ quét cả bề mặt WebView checkout/đăng nhập mở từ app. Chỉ là bản đồ; phải xác minh bằng mắt.
 2. **Chụp màn thật** — bản web demo hoặc thiết bị; chụp theo danh sách route và kịch bản chạm (JSON: route + các bước chạm / chờ / gõ / cuộn / chụp). Toạ độ theo khung CSS 390 × 844: đo trên ảnh @2x thì chia đôi, ảnh ghép đã thu về 390 thì dùng thẳng. Chạm "không ăn" → kiểm URL hiện tại trước khi nghi app. Đóng popup trước khi đổi route. Kiểm màn mặc định: xoá đường dẫn sâu rồi tải lại. Ghép 4 màn một tấm để xem một lượt.
 3. **Bảng lệch** — | Màn | file · symbol (không số dòng) | Mức | Lệch gì | Đề xuất | Bằng chứng (ảnh / code-read) |. Mức theo chương 11.
 4. **Artifact** (§3) → duyệt → **sửa** thành phần chung trước, rồi màn → **chụp lại** so artifact.

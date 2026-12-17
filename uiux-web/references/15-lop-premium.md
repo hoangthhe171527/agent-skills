@@ -84,6 +84,10 @@ Khi người dùng hỏi "làm đẹp hơn / premium hơn" cho một màn đã c
 3. **Nheo mắt giữa các biến thể**: hai biến thể có mô tả một dòng "vần nhau" thì làm lại một cái. Khác màu phải khác chiến lược, không phải ba sắc độ của cùng một màu.
 4. **Chỉ phá identity lock khi người dùng yêu cầu làm lại từ đầu.** Lúc đó đi theo bước khám phá ở 12, không đi ở đây.
 5. Đặt ba biến thể cạnh bản đang chạy trong `templates/web-so-sanh.html`, ghi phần thêm khối / đổi bố cục vào "Cần chốt", **chờ duyệt** (→ 12).
+6. **Ba phép tự kiểm giữ bản sắc (không rơi về mẫu chung)**:
+   - *Dồn táo bạo vào một điểm chữ ký (Signature moment)*: hệ thống gánh điều hướng và control quen thuộc; bản sắc tập trung vào màu, chữ hiển thị, hình ảnh, giọng văn và **1 điểm nhớ duy nhất** thuộc về sản phẩm.
+   - *Tự kiểm "có dán sang sản phẩm khác được không?"*: nếu bản đề xuất vẫn khớp nguyên xi cho một sản phẩm khác cùng ngành → quá chung chung, điều chỉnh lại.
+   - *Phép lột trần & bỏ 1 phụ kiện*: tưởng tượng gỡ hết mọi chi tiết trang trí (*Deference*), chỉ giữ lại thứ chứng minh được vai trò; trước khi chốt, hỏi xem có thể bỏ đi 1 phụ kiện mà không mất gì không.
 
 ## 7. Chụp lại và so trước / sau
 

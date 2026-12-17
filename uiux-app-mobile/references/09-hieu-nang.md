@@ -26,6 +26,15 @@ Làm mờ nền đè lên nội dung cuộn là chi phí đồ hoạ lớn nhấ
 
 Tiết kiệm pin hạ một bậc. Phát hiện giật lúc chạy (p90 thời gian khung > 20ms hai cửa sổ liền) → tự hạ một bậc và nhớ. Hỏi bậc qua một điểm chung, không mỗi màn tự đọc cài đặt tương phản / pin.
 
+### Kỷ luật Liquid Glass (2 lớp & 2 biến thể)
+
+- **2 lớp**: Lớp **Nội dung** (văn bản, danh sách, thẻ, media) luôn đặc; Lớp **Chức năng nổi** (tab bar, thanh trên khi cuộn, sidebar, popover, sheet) mới dùng kính. Ngoại lệ duy nhất ở lớp nội dung: control tương tác thoáng qua chỉ trong lúc đang kéo/chạm (núm slider, công tắc).
+- **2 biến thể**:
+  - `Regular` (mờ ~20–40, nền 60–80%, tăng bão hoà 1.2–1.5×): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar, nền phức tạp.
+  - `Clear` (mờ ~8–16, nền 20–40%): **chỉ** dùng trên ảnh / video / bản đồ giàu hình ảnh; trên nền sáng kèm lớp làm tối (`dimming`) ~35% đen (HIG · C).
+- **Cấm chồng kính & màu trên kính**: không xếp hai lớp kính chồng nhau (gom bằng `GlassEffectContainer` / `UIGlassContainerEffect`); không sơn nền đặc/bán đục sau thanh kính làm mất hiệu ứng mép cuộn; chữ/icon trên kính mặc định đơn sắc tự đảo theo độ sáng nền (kiểm cả trạng thái nghỉ đầu trang); nhấn hành động chính bằng tô nền nút (≤ 1–2 nút, `.glassProminent`), không tô màu nhiều nút kính.
+- **Fallback trợ năng**: `Reduce Transparency` → nền đặc; `Increase Contrast` → nền đặc + viền rõ; `Reduce Motion` → tắt hiệu ứng biến hình/khúc xạ. (Flutter chưa lộ tín hiệu Reduce Transparency → dùng `MediaQuery.highContrastOf` hoặc tuỳ chọn trong app; React Native đọc `AccessibilityInfo.isReduceTransparencyEnabled()`, trên Android ưu tiên nền đặc/bán đục nhẹ thay vì giả kính iOS).
+
 ## Nhanh như cảm giác
 
 - Hiện ngay dữ liệu đệm, làm mới ngầm (stale-while-revalidate).
@@ -47,6 +56,11 @@ Tiết kiệm pin hạ một bậc. Phát hiện giật lúc chạy (p90 thời 
 - Hỏi định kỳ (poll): mỗi lượt tự hẹn lượt sau (không bộ đếm lặp cố định), giãn cách có nhiễu, dừng khi màn / tab ẩn hoặc app ở nền.
 - Dữ liệu ít dùng tự giải phóng khi rời màn (giữ thêm một lúc để quay lại nhanh).
 - Video / âm thanh / ghi âm dừng khi rời màn hoặc app vào nền.
+
+## Tiết kiệm màn hình & pin OLED (Screen Economy)
+
+- Màn đầu (390×844) phải hiển thị ngay nội dung thật và lối hành động chính, không để ảnh/thẻ mở đầu nuốt trọn màn.
+- Ở chế độ Tối OLED: tránh mảng trắng/sáng lớn kéo dài; dừng animation lặp khi ra khỏi khung nhìn hoặc app vào nền.
 
 ## Đo
 

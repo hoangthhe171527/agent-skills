@@ -69,6 +69,8 @@ Dùng khi bọc thành phần cho Android hoặc vẽ artifact Android (khung 41
 | An toàn bộ gõ IME (Telex/VNI) | `value.composing.isValid` | `markedTextRange != nil` | `TextFieldValue.composition != null` | kiểm cờ IME, không gửi khi đang ghép dấu |
 | Giảm trong suốt / Khác biệt màu | `MediaQuery.highContrastOf` / kênh OS | `accessibilityReduceTransparency` / `accessibilityDifferentiateWithoutColor` | `UiModeManager.getContrast()` | `AccessibilityInfo.isReduceTransparencyEnabled` |
 | Kéo tự do 2D (ảnh / bản đồ) | `InteractiveViewer(constrained: false)` | `UIScrollView` / `MagnifyGesture` + `DragGesture` | `Modifier.transformable` | RNGH `Gesture.Simultaneous(Pan, Pinch)` |
+| Vật liệu kính (Liquid Glass) | `BackdropFilter` trong `ClipRRect` + fallback `highContrastOf` (kiểm Cupertino mới trước khi tự vẽ) | `.glassEffect(_:in:)` + `GlassEffectContainer` (`UIGlassEffect` / `UIGlassContainerEffect`) | Nền đặc / M3 surface (không giả kính iOS) | `BlurView` + `isReduceTransparencyEnabled` (Android dùng nền đặc) |
+| Nút Apple Pay (bắt buộc) | `ApplePayButton` (gói `pay` / Stripe native qua `UiKitView`) | `PayWithApplePayButton` / `PKPaymentButton` | — (dùng Google Pay API) | `PlatformPayButton` (Stripe RN native, không tự vẽ JS) |
 
 Mỗi app nên bọc các widget gốc này **một lần** trong thư viện thành phần của mình (vd `Omni*` ở Viomni) để token, trạng thái, trợ năng và hiệu năng nằm một chỗ.
 
@@ -119,3 +121,13 @@ Chiều cao compact < 480 (điện thoại xoay ngang): thu thanh trên, sheet c
 **Xoay ngang & màn gập**: cửa sổ ≥ 600 không được khoá xoay (Android 16 bỏ qua khoá hướng, khoá tỉ lệ; API 37 hết cách tắt). Điện thoại < 600 được khoá dọc, trừ màn cần (ảnh, bảng, video). Xoay / gập / đổi cỡ: giữ trạng thái, đủ chức năng, không viền đen. Màn gập (Foldable): đọc bản lề qua `FoldingFeature` (Android Jetpack WindowManager) / `MediaQuery.displayFeaturesOf` (Flutter), không bề rộng cố định, lưới cột chẵn, tách 2 vùng né bản lề ở tư thế Book (mở ngang) và Tabletop (nửa gập — nội dung trên, điều khiển dưới).
 
 **Bàn phím ngoài & con trỏ** (iPadOS, tablet Android, Chromebook): mọi sheet / hộp thoại / menu đóng được bằng `Esc` và trả focus; hỗ trợ `Tab` / mũi tên đúng thứ tự đọc, `Enter` / `Cmd+Enter` gửi (kiểm IME đang ghép dấu), và trạng thái hover rõ khi có chuột / trackpad.
+
+## Kiểm tra code App Store & Sẵn sàng màn gập (iPhone Duo / Foldable)
+
+- **Apple Pay & Nhãn hiệu Apple (App Store Guideline 4.9 — Sàn / Chặn phát hành)**:
+  - Quét **cả trang web mở trong app** (`SFSafariViewController`, `ASWebAuthenticationSession`, `WKWebView`, `url_launcher`, `webview_flutter`, `react-native-webview`, `expo-web-browser`).
+  - Bắt buộc dùng thành phần gốc (bảng trên). Cấm: tự vẽ nút bằng `ElevatedButton`/`Pressable`/`<button>`, glyph `` (`U+F8FF`) thay chữ "Apple", icon bộ thứ 3 (`fa-apple-pay`, `siApplepay`), sửa/đổ bóng/bo góc/animation lên mark (chỉ đổi `height` + khoảng thở ≥ 1/10 chiều cao), viết liền/dịch "Apple Pay", hiện mục chỉ chữ khi ví khác có logo, ẩn/làm xám nút vì chưa chọn size/màu (chỉ ẩn khi thiết bị không hỗ trợ; thiếu tuỳ chọn thì báo sau khi chạm), nút nhỏ hơn `100×30pt` (`140×30pt` với nút có loại như Buy).
+- **Sẵn sàng màn gập / iPhone Duo & Liquid Glass trong code**:
+  - Cấm khoá bề rộng theo kích thước màn hình vật lý (`UIScreen.main.bounds`, `Dimensions.get('screen')`, `.frame(width: 390)`, nhánh `userInterfaceIdiom == .phone`) → dùng size class / bề rộng cửa sổ (`horizontalSizeClass`, `LayoutBuilder`, `MediaQuery.sizeOf`, `useWindowDimensions`).
+  - Nút toolbar phải có **cả icon lẫn nhãn** (`Label` thay `Image(systemName:)` trơn) để khi co giãn/tràn vào menu phụ (overflow) vẫn có chữ rõ nghĩa; không tự vẽ thanh tab/toolbar rời khi hệ thống đã tự thích ứng vị trí cạnh bên trên màn gập.
+  - Cờ tạm `UIDesignRequiresCompatibility = YES` trên iOS 26 sẽ bị bỏ qua từ SDK iOS/iPadOS 27+ → đánh dấu cần gỡ khi nâng SDK.

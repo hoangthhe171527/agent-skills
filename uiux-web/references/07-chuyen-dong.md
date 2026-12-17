@@ -123,6 +123,7 @@ Mỗi chuyển động không gian có **bản thay thế có chủ đích** khi
 | Mọi animation có bản `prefers-reduced-motion` theo bảng trên | — | [chung] | Chuẩn | qđ 24 · WCAG 2.3.3 (AAA) |
 | Chuyển động do tương tác gây ra (ngoài chỉ báo thiết yếu) tắt được | — | [chung] | Chuẩn | WCAG 2.3.3 · A (AAA) |
 | Không dựa vào animation để truyền thông tin; bản tĩnh vẫn đủ nghĩa | — | [chung] | Sàn | WCAG 1.3.1 · A |
+| **Giữ nguyên nội dung khi giảm chuyển động (Parity Loss)**: mọi phần tử hiển thị ở `no-preference` bắt buộc vẫn hiển thị ở `prefers-reduced-motion: reduce` (kiểm song song hai chế độ để bắt phần tử khởi đầu `opacity: 0` chờ animation vào bị tàng hình vĩnh viễn; kiểm máy `chup-do` cờ `reduced-hidden`) | 0 nội dung mất | [chung] | Sàn | WCAG 1.3.1 · A; XIAS `verify_reduced_motion` · C |
 
 ## 9. View Transitions API
 

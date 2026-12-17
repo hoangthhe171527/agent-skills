@@ -36,6 +36,9 @@ Chạy `scripts/do-tinh.ps1` + `scripts/kiem-token.cjs` (→ 11 §6). Mỗi dòn
 | Nội dung ẩn sẵn chờ JS hiện ra (reveal không chạy để lại khoảng trắng) | tắt JS / chụp | nội dung hiện mặc định, JS chỉ làm đẹp lối vào | [chung] | Chuẩn | E |
 | Emoji / ký tự Unicode làm icon hoặc bullet | grep | một thư viện icon, một nét, một độ đậm | [chung] | Chuẩn | D (7/10 nguồn) |
 | Form "gửi giả": hiện "Đã gửi" khi không có request | soi code | nối endpoint thật, hoặc ghi rõ "chưa nối" | [chung] | Sàn | qđ 23 |
+| Nút hoặc mark Apple Pay tự vẽ, dùng glyph `` (`U+F8FF`) hoặc icon bên thứ 3 (`fa-apple-pay`, `siApplepay`) trên trang web / WebView thanh toán | grep JSX / SVG / CSS | dùng `<apple-pay-button>` (`apple-pay-sdk.js`) hoặc `-webkit-appearance: -apple-pay-button`, mark gốc Apple giữ nguyên tỉ lệ (`phu-luc-nen-tang-web-hien-dai.md`) | [chung] | Sàn | App Store Guideline 4.9 · A |
+| Nút phá huỷ (Xoá, Gỡ, Thu hồi, Huỷ gói) tô màu `action`/`primary`, hoặc lệch vai màu giữa nút mở và hộp thoại xác nhận | `kiem-token` (`intent-pha-huy`) / soi màu render | dùng vai `danger` (hoặc trung tính ghost/outline) nhất quán xuyên luồng (`06 §1`) | [chung] | Chuẩn (Sàn khi dễ bấm nhầm phá huỷ) | XIAS Token by Intent · C |
+| Control khai báo `aria-expanded` / `pressed` / `checked` / `selected` / `sort` nhưng bấm không đổi gì (hợp đồng chết) hoặc chỉ lật ARIA mà hình thức thị giác không đổi | bấm thật khi nghiệm thu (`11 §4b`) | cập nhật đồng bộ cả trạng thái ARIA lẫn tín hiệu thị giác | [chung] | Sàn | WCAG 4.1.2, 1.4.1 · A |
 
 ## 2. [chung] — áp mọi bề mặt
 
@@ -45,7 +48,9 @@ Căn cứ: quy ước gom từ ≥ 3 nguồn (D), trừ dòng ghi gu (E). Nhánh
 |---|---|---|---|
 | Gradient tím → xanh / tím → hồng, cyan trên nền tối, **chữ gradient** | grep `linear-gradient` trên chữ / nền lớn | một sắc neo, mực đặc; nhấn bằng độ đậm / cỡ | Chuẩn |
 | Glow, quầng sáng sau hero, blob / aurora / quả cầu mờ, bóng màu trên nền tối | grep `radial-gradient`, `box-shadow` không offset | bề mặt đặc; chiều sâu bằng bậc sáng và bóng có offset | Chuẩn |
-| Glass / `backdrop-filter` làm trang trí | grep `backdrop-filter` | bề mặt đặc lệch một bậc tông; glass chỉ khi gói chọn và có lý do | Hoàn thiện (gu) |
+| Glass / `backdrop-filter` làm trang trí | grep `backdrop-filter` | tuân kỷ luật 2 lớp `06 §8c` (cấm đặt kính trên lớp nội dung / chữ thân); ngoài lớp nổi chỉ dùng bề mặt đặc | Chuẩn (lớp nội dung) · Hoàn thiện (gu) |
+| Tab điều hướng biến mất hoặc bị vô hiệu hoá im lặng theo trạng thái | soi luồng | giữ tab hiển thị, giải thích trạng thái trong màn (HIG Tab bars · C) | Chuẩn |
+| Nút đang tải mượn độ mờ của trạng thái `disabled`; hoặc để sót UI debug/scaffolding trên màn sản phẩm | soi code / ảnh | loading giữ nguyên độ đậm + spinner + `aria-busy`; gỡ mọi UI debug (`04 §3`, `08 §1`) | Chuẩn |
 | Thẻ lồng thẻ | đếm lớp viền / nền lồng nhau ≥ 2 | một lớp bao; nhóm bằng khoảng cách trước (qđ 16) | Chuẩn |
 | Viền 1px + bóng rộng trên cùng một bề mặt; bóng dưới mọi thẻ | dò style | chọn **một**: viền HOẶC bóng; bóng chỉ cho thứ nổi thật | Chuẩn |
 | Viền màu một bên > 1px trên thẻ / callout bo góc | dò `border-left` có màu | nền tint + icon, hoặc bỏ | Chuẩn |
@@ -60,19 +65,6 @@ Căn cứ: quy ước gom từ ≥ 3 nguồn (D), trừ dòng ghi gu (E). Nhánh
 | Từ sáo: "liền mạch", "nâng tầm", "đột phá", "giải pháp toàn diện hàng đầu", "tối ưu trải nghiệm"; seamless, empower, next-gen | đếm | nói sản phẩm làm gì bằng danh từ của nó | Chuẩn |
 | Tên giữ chỗ: Nguyễn Văn A, Công ty ABC, John Doe, Acme, Lorem ipsum | grep | dữ liệu mẫu tin được, liệt kê để thay; ghi "mẫu" | Chuẩn (Sàn khi giao bản thật) |
 | Trang "né tránh": bỏ hết dấu hiệu mà không thêm gì, trống lịch sự | mắt | chất: nội dung đầy đủ, chữ to hơn, hình thật | Chuẩn |
-
-### 2b. Mẫu mặc định mới (New Default Slop)
-
-Kiểu slop thay thế cho gradient tím: trông gọn gàng, điềm đạm nhưng **giống hệt mọi app do AI tạo**. Sửa một màn tím thành kiểu dưới đây chỉ là đổi mẫu này sang mẫu khác:
-
-- Mọi nhóm đều nhốt trong thẻ trắng bo tròn + viền xám 1px + bóng nhẹ, một bán kính khắp nơi.
-- Một màu nhấn xanh dương hoặc đen duy nhất, phần còn lại không mang ngữ nghĩa.
-- Icon nằm trong ô vuông bo tròn nền tint ở đầu mọi dòng danh sách.
-- Chấm tròn màu nhỏ cạnh nhãn không gắn trạng thái hành động (không có chữ/hình đi kèm).
-- Tiêu đề khu vực chung chung ("Tổng quan", "Thao tác nhanh", "Hoạt động gần đây") viết HOA nhỏ giãn chữ.
-- Lề trống quá rộng đẩy nội dung chính xuống ít diện tích hơn cả khung điều hướng.
-- Dãy 3 ô KPI đồng đều đặt trên đỉnh mọi màn chính dù màn không cần KPI.
-- Nút nhãn chung chung ("Gửi", "Xác nhận", "OK") hoặc lỗi chung chung ("Đã xảy ra lỗi", "Oops") không nêu nguyên nhân và bước tiếp theo.
 
 ## 3. [app] — áp mọi nơi, viết cho màn thao tác
 
@@ -128,13 +120,12 @@ Căn cứ: quy ước ≥ 3 nguồn (D) cho dòng mức Chuẩn; còn lại gu (
 | Tổng số / KPI **không được** tính từ 1 trang phân trang mà không ghi rõ phạm vi | 0 | [app] | Sàn | trung thực dữ liệu · A |
 | Dữ liệu cache / trễ **không được** dán nhãn "Trực tiếp / Live" hay "Gần đây" sai sự thật | 0 | [chung] | Sàn | trung thực dữ liệu · A |
 
-## 6. Tự kiểm độ riêng (trước khi giao)
+## 6. Tự kiểm độ riêng
 
-1. **Che logo (Cover the logo)**: che tên sản phẩm và logo — trang còn đọc ra là của sản phẩm này, ngành này không? Nếu gắn logo app ngân hàng, thể thao hay ghi chú đều khớp → đang rơi vào mẫu mặc định mới (§2b).
-2. **Kiểm đối thủ (Neighbor test)**: đưa cùng yêu cầu cho một đối thủ cùng ngành — có ra đúng màn này không? Nếu có, đổi ít nhất **một** quyết định thiết kế (nhịp nội dung, điểm sáng, hoặc chi tiết đặc trưng) và ghi rõ.
-3. **Đếm khung & màu**: số thẻ / viền / nền tint có giảm xuống so với bản cũ không? Mọi màu trên màn có mang nghĩa không?
-4. [mkt] Đoán được thẩm mỹ chỉ từ tên ngành → làm lại hướng.
-5. [app] Độ riêng nằm ở dữ liệu, danh từ riêng của nghiệp vụ và độ chính xác (số thẳng cột, trạng thái rõ), không ở trang trí.
+1. Che tên sản phẩm: trang còn đọc ra là của sản phẩm này, ngành này không?
+2. Có sạch bằng chuẩn ngành (`nganh/`) không, và có một điểm riêng hơn không?
+3. [mkt] Đoán được thẩm mỹ chỉ từ tên ngành → làm lại hướng.
+4. [app] Độ riêng nằm ở dữ liệu và độ chính xác (số thẳng cột, trạng thái rõ), không ở trang trí.
 
 ## Soát nhanh
 

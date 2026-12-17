@@ -13,8 +13,8 @@
    Kính (--a-glass) CHỈ: thanh tab, thanh trên khi cuộn, thanh chọn nhiều. Menu / popover / sheet: nền đặc.
    Lịch sử: bảng màu cũ (#0159DB nhấn, Tối ánh xanh) bỏ 26/11; giá trị nay sinh từ code bằng scripts/sync-kit-tokens.py. */
 /* === token:start === */
-/* SINH BỞI scripts/sync-kit-tokens.py (2026-11-29) — ĐỪNG SỬA TAY khối này; code đổi thì chạy lại script.
-   Nguồn: omni-flow-app origin/main @ d278d3c (2026-11-27)
+/* SINH BỞI scripts/sync-kit-tokens.py (2026-12-16) — ĐỪNG SỬA TAY khối này; code đổi thì chạy lại script.
+   Nguồn: omni-flow-app origin/main @ 89ce79fe (2026-12-16)
    File: omni_colors.dart, omni_spacing.dart, omni_typography.dart, omni_motion.dart, omni_feature_tones.dart, omni_label_colors.dart, omni_glass.dart, omni_segmented.dart, omni_liquid_fab.dart, message_bubble.dart, message_composer.dart, message_composer_parts.dart
    --oc-*  = OmniColors nguyên bản · --a-* = vai trong kit (Sáng/Tối) · --t-* = OmniType / OmniChatType
    --sp-* OmniSpacing · --r-* OmniRadius · --ic-* OmniIconSize · --dur-* / --ease-* OmniDuration / OmniCurves
@@ -63,26 +63,29 @@
    --a-shadow-raised menu, popover (nền đặc)
    --a-shadow-sheet  sheet
    --a-shadow-glass  bóng viên kính
-   --a-shadow-fab    nút + Cobalt 3D: bóng xanh loang + bóng tối sát (D15) */
+   --a-shadow-fab    nút + kính: một lớp bóng xám (D15) */
 :root{
   --oc-ink:#0B1A33;--oc-ink-raised:#132744;--oc-ink-muted-foreground:#A9B6CA;--oc-ink-line:#1F3A5F;--oc-danger-on-ink:#FF8A80;
-  --oc-ink-halo-outer:#10284A;--oc-ink-halo-inner:#0E2240;--oc-orbit:#2DABFF;--oc-sun:#FFC43D;--oc-primary:#1D5FD1;
-  --oc-primary-foreground:#FFFFFF;--oc-primary-pressed:#164CAB;--oc-accent:#E8EFFB;--oc-accent-soft:#F3F6FC;--oc-tab-inactive-icon:#8A94A6;
-  --oc-tab-inactive-label:#5F6B7E;--oc-dark-tab-inactive-icon:#8E8E93;--oc-dark-tab-inactive-label:#98989F;--oc-background:#F5F7FA;
-  --oc-card:#FFFFFF;--oc-muted:#EEF1F5;--oc-border:#E3E8EF;--oc-divider:#EEF1F5;--oc-control-border:#C9D2DE;--oc-border-interactive:#8390A5;
-  --oc-secondary-foreground:#3A4760;--oc-muted-foreground:#56637A;--oc-success:#10B981;--oc-warning:#F59E0B;--oc-sla:#E0A100;
-  --oc-destructive:#C8322A;--oc-heart:#E5484D;--oc-info:#2456D6;--oc-info-surface:#2456D6;--oc-info-soft:#E6EDFD;
-  --oc-info-text:#1D46B0;--oc-warning-soft:#FFF4D6;--oc-warning-text:#7A4F00;--oc-danger-text:#A32720;--oc-success-text:#047857;
-  --oc-danger-soft:#FDECEA;--oc-note-surface:#FFF6DB;--oc-note-border:#F3D78A;--oc-danger-border:#E7B6B1;--oc-warning-text-dark:#E8A33D;
-  --oc-danger-text-dark:#FF6B60;--oc-success-text-dark:#34D399;--oc-danger-surface:#C8322A;--oc-warning-mark:#C27803;
-  --oc-dark-warning-mark:#F5B544;--oc-success-mark:#059669;--oc-dark-background:#000000;--oc-dark-card:#1C1C1E;--oc-dark-muted:#2C2C2E;
-  --oc-dark-border:#38383A;--oc-dark-border-interactive:#7C7C82;--oc-dark-accent:#16294A;--oc-dark-accent-foreground:#ADCFFF;
-  --oc-dark-primary-fill:#2F6FE0;--oc-switch-on:#34C759;--oc-dark-switch-on:#30D158;--oc-attention-dot:#FF3B30;--oc-dark-attention-dot:#FF453A;
-  --oc-dark-info-soft:#17264A;--oc-dark-info-text:#9DB6F5;--oc-dark-warning-soft:#3A2E12;--oc-unread-row:#F3F8FF;
+  --oc-ink-halo-outer:#10284A;--oc-ink-halo-inner:#0E2240;--oc-orbit:#2DABFF;--oc-sun:#FFC43D;--oc-search-mark:#FFD60A;
+  --oc-primary:#1D5FD1;--oc-primary-foreground:#FFFFFF;--oc-primary-pressed:#164CAB;--oc-accent:#E8EFFB;--oc-accent-soft:#F3F6FC;
+  --oc-tab-inactive-icon:#8A94A6;--oc-tab-inactive-label:#5F6B7E;--oc-dark-tab-inactive-icon:#8E8E93;--oc-dark-tab-inactive-label:#98989F;
+  --oc-background:#F5F7FA;--oc-card:#FFFFFF;--oc-muted:#EEF1F5;--oc-border:#E3E8EF;--oc-divider:#EEF1F5;--oc-control-border:#C9D2DE;
+  --oc-border-interactive:#8390A5;--oc-secondary-foreground:#3A4760;--oc-muted-foreground:#56637A;--oc-success:#10B981;
+  --oc-warning:#F59E0B;--oc-sla:#E0A100;--oc-destructive:#C8322A;--oc-heart:#E5484D;--oc-info:#2456D6;--oc-info-surface:#2456D6;
+  --oc-info-soft:#E6EDFD;--oc-info-text:#1D46B0;--oc-warning-soft:#FFF4D6;--oc-warning-text:#7A4F00;--oc-danger-text:#A32720;
+  --oc-success-text:#047857;--oc-danger-soft:#FDECEA;--oc-note-surface:#FFF6DB;--oc-note-border:#F3D78A;--oc-danger-border:#E7B6B1;
+  --oc-warning-text-dark:#E8A33D;--oc-danger-text-dark:#FF6B60;--oc-success-text-dark:#34D399;--oc-danger-surface:#C8322A;
+  --oc-dark-danger-soft:#3A1A18;--oc-warning-mark:#C27803;--oc-dark-warning-mark:#F5B544;--oc-success-mark:#059669;
+  --oc-dark-background:#000000;--oc-dark-card:#1C1C1E;--oc-dark-muted:#2C2C2E;--oc-dark-border:#38383A;--oc-dark-border-interactive:#7C7C82;
+  --oc-dark-accent:#16294A;--oc-dark-accent-foreground:#ADCFFF;--oc-dark-primary-fill:#2F6FE0;--oc-switch-on:#34C759;
+  --oc-dark-switch-on:#30D158;--oc-attention-dot:#FF3B30;--oc-dark-attention-dot:#FF453A;--oc-dark-info-soft:#17264A;
+  --oc-dark-info-text:#9DB6F5;--oc-dark-warning-soft:#3A2E12;--oc-unread-row:#F3F8FF;--oc-thread-bubble-edge:rgba(11,26,51,.102);
+  --oc-thread-pill:rgba(255,255,255,.902);--oc-dark-thread-pill:rgba(28,28,30,.941);--oc-dark-thread-pill-foreground:#AEAEB2;
   --oc-dark-foreground:#FFFFFF;--oc-dark-muted-foreground:#98989F;--oc-dark-primary:#5E9BFF;--oc-dark-primary-foreground:#000000;
   --oc-hc-primary:#0040A8;--oc-hc-accent:#DBE7FF;--oc-hc-accent-foreground:#002F7A;--oc-hc-muted:#EBEBEB;--oc-hc-muted-foreground:#3B4250;
-  --oc-hc-border:#737373;--oc-sun-foreground:#0B1A33;--oc-accent-foreground:#164CAB;--oc-secondary:#E8EFFB;--oc-foreground:#0B1A33;
-  --oc-avatar-surface:#E3E8EF;--oc-avatar-foreground:#3A4760;--oc-dark-avatar-surface:#2C2C2E;--oc-dark-avatar-foreground:#98989F;
+  --oc-hc-border:#737373;--oc-sun-foreground:#0B1A33;--oc-search-mark-foreground:#0B1A33;--oc-accent-foreground:#164CAB;
+  --oc-secondary:#E8EFFB;--oc-foreground:#0B1A33;--oc-thread-pill-foreground:#3A4760;--oc-avatar-surface:#E3E8EF;
+  --oc-avatar-foreground:#3A4760;--oc-dark-avatar-surface:#2C2C2E;--oc-dark-avatar-foreground:#98989F;
   --tone-blue-1:#2F6BEB;--tone-blue-2:#1D4FD1;--tone-red-1:#EF5A5F;--tone-red-2:#D63A40;--tone-orange-1:#F5893A;--tone-orange-2:#E06A1B;
   --tone-violet-1:#8B5CF6;--tone-violet-2:#6D3FE0;--tone-teal-1:#14A394;--tone-teal-2:#0B8477;--tone-sky-1:#0EA5E9;
   --tone-sky-2:#0284C7;--tone-neutral-1:#7A8599;--tone-neutral-2:#5F6B7E;--sp-xxs:2px;--sp-xs:4px;--sp-sm:8px;--sp-md:12px;
@@ -94,15 +97,13 @@
   --t-greeting:600 26px/1.4 var(--font);--t-greeting-ls:-.0192em;--t-nav-title:600 17px/1.4118 var(--font);--t-wordmark:800 22px/1.4 var(--font);
   --t-wordmark-ls:-.02em;--t-title:600 20px/1.4 var(--font);--t-title-ls:-.01em;--t-section:600 16px/1.4 var(--font);
   --t-overline:600 13px/1.4 var(--font);--t-body-strong:600 15px/1.4667 var(--font);--t-body:400 15px/1.4667 var(--font);
-  --t-body-sm:400 14px/1.4 var(--font);--t-search:400 14px/1.4 var(--font);--t-search-hint:italic 400 14px/1.4 var(--font);
+  --t-body-sm:400 14px/1.4 var(--font);--t-search:400 16px/1.4 var(--font);--t-search-hint:400 16px/1.4 var(--font);
   --t-caption:400 13px/1.4 var(--font);--t-tab-label:500 11px/1.2 var(--font);--t-row-body:400 13.5px/1.35 var(--font);
   --t-micro:500 12px/1.4 var(--font);--t-chip:500 14px/1.4 var(--font);--t-input:400 16px/1.4 var(--font);--t-list-title:600 15px/1.4 var(--font);
   --t-money:600 15px/1.4667 var(--font);--t-money-hero:700 32px/1.4 var(--font);--t-money-hero-ls:-.03em;--t-money-sheet:700 40px/1.4 var(--font);
   --t-money-sheet-ls:-.03em;--t-chat-message:400 15.5px/1.45 var(--font);--t-chat-peer:600 17px/1.4 var(--font);--t-chat-meta:500 11.5px/1.4 var(--font);
-  --t-chat-reaction-chip:500 12px/1.4 var(--font);--fab-size:52px;--fab-core:linear-gradient(135deg,#4B8BFF 0%,#2563EB 52%,#1D4ED8 100%);
-  --fab-rim:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(147,197,253,.22) 50%,rgba(30,58,138,.4) 100%);--fab-rim-w:1.5px;
-  --fab-spec:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));--fab-spec-top:2px;--fab-spec-x:8px;
-  --fab-spec-h:14px;--bubble-r:19px;--bubble-tail:5px;--bubble-tail-mid:6px;--bubble-max:76%;--bubble-pad:8px 13px;
+  --t-chat-reaction-chip:500 12px/1.4 var(--font);--fab-size:52px;--fab-bg:rgba(255,255,255,.72);--fab-edge:rgba(255,255,255,.6);
+  --fab-ink:#1D5FD1;--bubble-r:19px;--bubble-tail:5px;--bubble-tail-mid:6px;--bubble-max:76%;--bubble-pad:8px 13px;
   --composer-r:19px;
   --a-canvas:#F5F7FA;--a-card:#FFFFFF;--a-fill:#EEF1F5;--a-fill2:#C9D2DE;--a-sep:#EEF1F5;--a-border:#E3E8EF;--a-field-edge:#8390A5;
   --a-ink:#0B1A33;--a-ink2:#3A4760;--a-muted:#56637A;--a-blue:#1D5FD1;--a-blue-fill:#1D5FD1;--a-on-blue:#FFFFFF;--a-blue-tint:#E8EFFB;
@@ -113,7 +114,7 @@
   --a-chat-quote-in:rgba(11,26,51,.06);--a-avatar-bg:#E3E8EF;--a-avatar-fg:#3A4760;--a-add-bg:rgba(86,99,122,.12);
   --a-composer-edge:rgba(11,26,51,.14);--a-shadow-group:0 0 0 .5px rgba(11,26,51,.071),0 1px 2px rgba(11,26,51,.039),0 8px 24px -12px rgba(11,26,51,.102);
   --a-shadow-raised:0 4px 16px rgba(11,26,51,.122);--a-shadow-sheet:0 -8px 32px rgba(11,26,51,.122);--a-shadow-glass:0 4px 16px rgba(0,0,0,.07);
-  --a-shadow-fab:0 6px 20px rgba(37,99,235,.28),0 2px 6px rgba(11,26,51,.14);
+  --a-shadow-fab:0 4px 14px rgba(0,0,0,.18);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --a-canvas:#000000;--a-card:#1C1C1E;--a-fill:#2C2C2E;--a-fill2:#7C7C82;--a-sep:#38383A;--a-border:#38383A;--a-field-edge:#7C7C82;
@@ -124,7 +125,7 @@
   --a-day-stamp:#98989F;--a-day-stamp-now:#98989F;--a-thread-bg:#000000;--a-chat-in:#2C2C2E;--a-chat-out:#2F6FE0;
   --a-chat-quote-in:rgba(255,255,255,.06);--a-avatar-bg:#2C2C2E;--a-avatar-fg:#98989F;--a-add-bg:rgba(152,152,159,.16);
   --a-composer-edge:rgba(255,255,255,.1);--a-shadow-group:0 0 0 .5px rgba(255,255,255,.071);--a-shadow-raised:0 8px 24px rgba(0,0,0,.32);
-  --a-shadow-sheet:0 -8px 32px rgba(11,26,51,.122);--a-shadow-glass:0 4px 16px rgba(0,0,0,.32);--a-shadow-fab:0 6px 20px rgba(37,99,235,.48),0 2px 6px rgba(0,0,0,.55);
+  --a-shadow-sheet:0 -8px 32px rgba(11,26,51,.122);--a-shadow-glass:0 4px 16px rgba(0,0,0,.32);--a-shadow-fab:0 4px 14px rgba(0,0,0,.18);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -136,7 +137,7 @@
   --a-day-stamp:#98989F;--a-day-stamp-now:#98989F;--a-thread-bg:#000000;--a-chat-in:#2C2C2E;--a-chat-out:#2F6FE0;
   --a-chat-quote-in:rgba(255,255,255,.06);--a-avatar-bg:#2C2C2E;--a-avatar-fg:#98989F;--a-add-bg:rgba(152,152,159,.16);
   --a-composer-edge:rgba(255,255,255,.1);--a-shadow-group:0 0 0 .5px rgba(255,255,255,.071);--a-shadow-raised:0 8px 24px rgba(0,0,0,.32);
-  --a-shadow-sheet:0 -8px 32px rgba(11,26,51,.122);--a-shadow-glass:0 4px 16px rgba(0,0,0,.32);--a-shadow-fab:0 6px 20px rgba(37,99,235,.48),0 2px 6px rgba(0,0,0,.55);
+  --a-shadow-sheet:0 -8px 32px rgba(11,26,51,.122);--a-shadow-glass:0 4px 16px rgba(0,0,0,.32);--a-shadow-fab:0 4px 14px rgba(0,0,0,.18);
   color-scheme:dark;
 }
 /* === token:end === */
@@ -195,6 +196,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .phone{width:410px;height:864px;border:10px solid var(--frame);border-radius:58px;overflow:hidden;position:absolute;top:0;left:0;transform-origin:0 0;
   background:var(--a-canvas);color:var(--a-ink);font-size:16px;line-height:1.4;box-shadow:0 24px 60px rgba(0,0,0,.22)}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.scr[hidden]{display:none!important} /* display:flex đè [hidden] → các màn chồng nhau (gặp 2 lần: Sunrise 10/12, KPI/hoa hồng 10/12) */
 .island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:var(--island);z-index:20}
 .home{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--a-ink);z-index:20;opacity:.9}
 .sb{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 44px;font-weight:600;font-size:16px;position:relative;z-index:1}
@@ -273,16 +275,14 @@ svg.tb{width:26px;height:26px;fill:currentColor;stroke:none;flex:none}
 .pill.red{background:var(--a-red-tint);color:var(--a-red-ink)}
 .pill.gray{background:var(--a-fill);color:var(--a-ink2)}
 .warn{color:var(--a-amber-ink);font-weight:600}
-/* nút + (OmniLiquidFab) "Cobalt 3D" (D15): 52, phải 20, khe 20 trên thanh tab; lõi gradient 3 màu,
-   viền sáng 1.5 (rim), vệt sáng đỉnh, bóng xanh + bóng tối. Dấu + trắng (Colors.white). */
+/* nút + (OmniLiquidFab) kính (D15, 14/12/2026): 52, phải 20, khe 20 trên thanh tab; nền trắng mờ + nhoè,
+   viền sáng 1, dấu + màu chính 26, bóng xám. Sáng và Tối cùng một mặt. */
 .p .fab{position:absolute;right:20px;bottom:120px;width:var(--fab-size);height:var(--fab-size);z-index:4;border-radius:50%;display:grid;place-items:center;
-  box-sizing:border-box;border:var(--fab-rim-w) solid transparent;
-  background:var(--fab-core) padding-box,var(--fab-rim) border-box;color:#fff;box-shadow:var(--a-shadow-fab);overflow:hidden}
-.p .fab::before{content:"";position:absolute;top:var(--fab-spec-top);left:var(--fab-spec-x);right:var(--fab-spec-x);height:var(--fab-spec-h);
-  border-radius:999px;background:var(--fab-spec);pointer-events:none}
-.p .fab svg{position:relative;width:24px;height:24px;stroke-width:2.2}
+  box-sizing:border-box;border:1px solid var(--fab-edge);background:var(--fab-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:var(--fab-ink);box-shadow:var(--a-shadow-fab)}
+.p .fab svg{width:26px;height:26px;stroke-width:2.2}
 /* Tương phản cao (code: nền surface + viền màu chính 1.5, dấu + màu chính) */
-@media (prefers-contrast:more){.p .fab{background:var(--a-card);border-color:var(--a-blue);color:var(--a-blue)}.p .fab::before{display:none}}
+@media (prefers-contrast:more){.p .fab{background:var(--a-card);border:1.5px solid var(--a-blue);color:var(--a-blue);backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* thanh tab (app_shell.dart): viên kính 66, lề 16, cách đáy 34; mục = icon 26 (hộp 44×30) + nhãn 11.
    Chưa chọn: icon NÉT xám + nhãn 500 xám. Đang chọn: icon ĐẶC + nhãn 600 màu mực. Không viên nền, không xanh.
    Markup: <span class="on"><i class="ti"><svg class="tb"><use href="#t-receipt-f"/></svg><i class="ndot"></i></i>Đơn hàng</span> */
@@ -337,10 +337,16 @@ svg.tb{width:26px;height:26px;fill:currentColor;stroke:none;flex:none}
 .p .kv + .kv::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--a-sep)}
 .p .kv .val{display:flex;align-items:center;gap:4px;color:var(--a-muted)}
 .p .kv .val svg{width:15px;height:15px;opacity:.6}
-/* nút chính (FilledButton): viên thuốc 48, nền blue-fill, không bóng màu */
-.p .bigbtn{all:unset;box-sizing:border-box;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--a-blue-fill);color:var(--a-on-blue);
-  font:600 16px/1 var(--font);cursor:pointer;transition:transform var(--dur-fast) var(--ease-standard)}
+/* nút chính (FilledButton): viên thuốc 48, nền blue-fill, không bóng màu.
+   all:unset xoá độ rộng mặc định → <button> co theo chữ nếu cha không phải flex cột: LUÔN width:100% + đệm ngang 24. */
+.p .bigbtn{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 24px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--a-blue-fill);color:var(--a-on-blue);
+  font:600 16px/1 var(--font);white-space:nowrap;cursor:pointer;transition:transform var(--dur-fast) var(--ease-standard)}
 .p .bigbtn:active{transform:scale(.97)}
+/* khay đáy (OmniBottomDock): nút chính của màn đẩy ghim đáy. Nền ĐẶC màu màn + kẻ 0.5 trên, nút 52,
+   đệm đáy 42 = vùng an toàn 34 + 8 (không chạm vạch Home). Đặt làm con trực tiếp của .scr; .scroll đệm đáy ≥ 120.
+   Markup: <div class="dock"><button type="button" class="bigbtn">Bán / Đặt trước</button></div> */
+.p .dock{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px 16px 42px;background:var(--a-canvas);border-top:.5px solid var(--a-border)}
+.p .dock .bigbtn{height:52px}
 /* menu neo / popover (showOmniAnchoredMenu): nền ĐẶC + bóng nổi, không kính */
 .p .menu{display:none;position:absolute;right:30px;width:220px;border-radius:16px;background:var(--a-sheet);z-index:7;
   box-shadow:var(--a-shadow-raised),0 0 0 .5px var(--a-border);overflow:hidden;font-size:16px;transform-origin:top right;animation:pop var(--dur-base) var(--ease-standard)}

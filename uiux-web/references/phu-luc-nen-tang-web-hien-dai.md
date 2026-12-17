@@ -77,6 +77,17 @@ Những lỗi thật của engine dễ tạo bug khó phát hiện trên bản d
 | **Đăng nhập hiện đại** (`02a K11`, `09 §1`, `16`) | Passkey Conditional UI (`autocomplete="username webauthn"`); Quick Sign-In (`mediation: 'conditional'` / `uiMode: 'immediate'` kiểm `capabilities.immediateGet` — **chỉ** cho luồng trong ngữ cảnh như thanh toán/lưu, **không** dùng trên trang đăng nhập chính hay xác thực lại mức cao); WebOTP (`navigator.credentials.get({ otp })` + SMS dòng cuối `@domain #code` + `AbortController` + `form.requestSubmit()`) | `Chuẩn` (Passkey Conditional UI, 1 ô OTP) / `Hoàn thiện` (WebOTP, Quick Sign-In) · `C` |
 | **WebMCP — lớp cho tác nhân AI** (Early Preview, W3C CG) | Gắn `toolname` / `tooldescription` lên `<form>` ngữ nghĩa hoặc đăng ký công cụ nguyên tử qua `navigator.modelContext` (dọn bằng `AbortSignal`) khi sản phẩm muốn hỗ trợ tác nhân AI tương tác trực tiếp trên web | `Hoàn thiện · E/C`. Lớp tăng cường trên HTML ngữ nghĩa — **không** thay UI cho người; **cấm** tự gửi hành động phá huỷ / tiền mà không có xác nhận của người dùng (`16 §1`) |
 
+## 7. Bề mặt Web trong App (WebView checkout) & Desktop Webview (Tauri / Electron)
+
+- **WebView thanh toán / đăng nhập & App Store 4.9 (Apple Pay)**:
+  - Mọi trang web mở từ app qua `SFSafariViewController`, `ASWebAuthenticationSession`, `WKWebView`, `url_launcher`, `webview_flutter`, `expo-web-browser` đều chịu kiểm duyệt App Review như app native.
+  - Bắt buộc dùng `<apple-pay-button>` (`apple-pay-sdk.js`) hoặc `-webkit-appearance: -apple-pay-button` (chỉ chỉnh các CSS custom property `--apple-pay-button-*`, không đặt nội dung bên trong hay nền riêng).
+  - Mark thanh toán: dùng đúng file gốc của Apple (đánh dấu binary trong `.gitattributes` nếu repo chuẩn hoá line ending), chỉ đổi `height`, giữ khoảng thở ≥ 1/10 chiều cao, không bo góc/bóng/xoay/animation.
+  - **Cấm (Sàn)**: glyph `` (`U+F8FF`), icon bộ thứ 3 (`fa-apple-pay`, `siApplepay`), viết liền hoặc dịch "Apple Pay", tuỳ chọn chỉ chữ khi ví khác có logo, ẩn/làm xám nút vì chưa chọn size/màu (chỉ ẩn khi thiết bị không hỗ trợ; thiếu tuỳ chọn thì báo sau khi bấm), nút nhỏ hơn `100×30pt` (`140×30pt` với nút có loại như Buy).
+- **Desktop Webview (Tauri / Electron)**:
+  - Đưa mọi lệnh (gồm cả nút trên toolbar) vào menu bar gốc của OS; tôn trọng phím tắt hệ thống, hạn chế phím tắt lạ; cửa sổ co giãn linh hoạt, không dồn thông tin cốt lõi xuống thanh đáy cửa sổ; sidebar ≤ 2 cấp và thu gọn được; cài đặt nằm trong cửa sổ Settings dưới menu ứng dụng.
+  - Ưu tiên vật liệu cửa sổ gốc (`vibrancy` macOS / `backgroundMaterial` Windows ở Electron; `window-vibrancy` ở Tauri) thay vì giả lập CSS `backdrop-filter`. Lưu ý: `prefers-reduced-transparency` chỉ có trên Chromium (không chạy trên Tauri WebKit macOS/Linux → đọc cờ OS `accessibilityDisplayShouldReduceTransparency` hoặc fallback `prefers-contrast: more`).
+
 ## Soát nhanh
 
 - Kiểm trạng thái Baseline của API mới: Widely Available dùng thẳng; Newly/Limited luôn có tăng cường dần hoặc polyfill **tải lười điều kiện**, không là lối duy nhất của luật Sàn.

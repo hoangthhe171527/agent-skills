@@ -7,32 +7,81 @@ Quy ước phiên bản (semver):
 
 Nguồn sự thật là `references/*.md`. Trước khi đảo một quyết định, đọc `nghien-cuu/_quyet-dinh-gop.md`. Mỗi mục ghi rõ việc cần làm cho gói hoặc dự án, nếu có.
 
-## 2.2.0 — 2026-12-08
+## 2.4.0 — 2026-12-17
 
-MINOR: Nhập khẩu tinh hoa nền tảng Web hiện đại, chính sách Baseline, bẫy trình duyệt đã kiểm chứng và nâng cấp bộ kiểm máy từ `GoogleChrome/modern-web-guidance` (qđ 39).
+MINOR: Chắt lọc tinh hoa từ `plugin87/ux-ui-agent-skills` (XIAS v3.1.1) vào bản gốc `~/.claude/skills/uiux-web` (qđ 42).
 
-### Thêm
+### Thêm & Sửa
+- **`references/06-mau-token.md` §1 & §4**: thêm quy tắc **Token theo ý định (Token by Intent)** (nút phá huỷ luôn dùng `danger` hoặc trung tính ghost/outline, cấm tô `action` và nhất quán xuyên luồng) và **Đo tương phản theo trạng thái (State-Aware WCAG)** trên cả default / hover / focus ở Sáng & Tối.
+- **`references/04-thanh-phan.md` §1 & §3**: bổ sung cách chống lệch chiều cao hàng form khi 1 ô có dòng gợi ý (`align-items: start` + `block-size` tường minh từ `control-*`), và làm rõ **Loading ≠ Disabled** (giữ nguyên độ đậm màu + spinner + `aria-busy`, không mượn `opacity` của trạng thái khoá).
+- **`references/08-trang-thai.md` §1 & §4**: cấm để sót UI scaffolding/debug trên màn sản phẩm; trạng thái trống toàn màn phải làm chủ khung nhìn thay vì dính sát đỉnh để lại khoảng trắng trống rỗng.
+- **`references/03-bo-cuc.md` §8 & §10**: thêm **4 bẫy tràn màn hẹp (280–320px) + bẫy ẩn `.sr-only` không có cha `position: relative`**, quy tắc **Tiết kiệm màn hình & pin OLED (Screen Economy)**, và **Màn gập iPhone Duo** (5 mốc Safari 27.1 + `@media (horizontal-viewport-segments: 2)` với `env()`).
+- **`references/07-chuyen-dong.md` §8**: thêm dòng **Sàn** **Parity Loss** — mọi nội dung hiển thị ở `no-preference` phải giữ nguyên hiển thị ở `prefers-reduced-motion: reduce`.
+- **`references/11-cham-diem.md` §4b & §6**: bổ sung kiểm **Sự thật tương tác (Interactive Truth)** chống hợp đồng ARIA chết / trạng thái vô hình, và **Kỷ luật bằng chứng đo** (mã thoát `2` không coi là đạt; sửa file sau khi đo làm hết hạn kết quả cũ).
+- **`references/14-chong-slop.md` §1 & §2**: thêm 2 dòng bắt (nút phá huỷ tô `action`/`primary`, hợp đồng ARIA chết / trạng thái vô hình) và 1 dòng (loading mờ như `disabled`, sót UI debug).
+- **`scripts/kiem-token.cjs`** + **`scripts/tests/chay-kiem.ps1`** + fixture `Bad.tsx`/`Ok.tsx`: thêm rule tĩnh `intent-pha-huy` (bắt nút phá huỷ gắn `variant="primary"`).
+- **`SKILL.md`**, **`nghien-cuu/_quyet-dinh-gop.md`** (qđ 42).
+
+### Bỏ (không nhập)
+- Cấm tuyệt đối native `<select>`, ép display heading ≥ 2.5× body cho `[app]`, thư viện 2.144 design system (27.6 MB) + luật gu `slop_tells` / `taste preflight`, và luật chữ tiếng Thái.
+
+Việc cho gói / dự án: chạy `kiem-token.cjs` kiểm tra thêm `intent-pha-huy`; khi rà trang thật kiểm thêm trạng thái hover/focus, `prefers-reduced-motion: reduce` và bấm thật các control có `aria-*`.
+
+## 2.3.0 — 2026-12-16
+
+MINOR: Chắt lọc tinh hoa từ `dickwu/apple-design-skill` vào bản gốc `~/.claude/skills/uiux-web` (qđ 41), giữ nguyên quyết định bỏ luật gu thẩm mỹ (qđ 40).
+
+### Thêm & Sửa
+- **`references/06-mau-token.md` §8c & Soát nhanh**: bổ sung kỷ luật **Liquid Glass** (mô hình 2 lớp Nội dung vs Chức năng nổi, 2 biến thể Regular vs Clear + lớp dimming 35% trên ảnh sáng, cấm kính chồng kính, nhấn nút bằng nền nút), fallback `prefers-contrast: more` / `prefers-reduced-motion` và cảnh báo bẫy `prefers-reduced-transparency` chỉ hỗ trợ trên Chromium.
+- **`references/phu-luc-he-mau.md` §5**: tách 3 vai accent khi dùng màu kiểu iOS (`#007AFF` cho focus/icon, `#0071EC` nền nút ≥ 4.5:1, `#0062CE` chữ nhấn ≥ 4.5:1) và quy tắc trộn alpha nhiều lớp từ trong ra ngoài trước khi tính độ chói WCAG trên nền kính/lớp phủ.
+- **`references/05-noi-dung.md` §4 & §7**: cấm nhúng file phông hệ thống Apple (SF Pro/New York) lên web; thêm nhất quán động từ xuyên luồng ("Xuất bản" → "Đã xuất bản"), thông báo lỗi nói thẳng không xin lỗi sáo, và không trộn kiểu viết hoa trong cùng một màn.
+- **`references/11-cham-diem.md` §1b & §7**: thêm **8 nguyên lý Apple HIG 2026** + **5 phép thử di sản HIG** để phân xử xung đột; bổ sung vào khung báo cáo dòng `Luận điểm màn hình` + `Điểm tốt cần giữ` cùng 4 kỷ luật review studio (số đo thay tính từ, ghi rõ hạng nguồn, nêu đánh đổi, không chấm thừa & không làm phẳng cá tính).
+- **`references/14-chong-slop.md` §1 & §2**: thêm dòng **Sàn** cấm tự vẽ nút / mark Apple Pay, dùng glyph `` (`U+F8FF`) hoặc icon bên thứ 3 trên web/WebView thanh toán (App Store 4.9); thêm dòng **Chuẩn** cấm ẩn/vô hiệu hoá im lặng tab điều hướng; cập nhật dòng kính trỏ về `06 §8c`.
+- **`references/15-lop-premium.md` §6**: thêm 3 phép tự kiểm giữ bản sắc ở bước đề xuất nâng cấp (1 điểm chữ ký *Signature moment*, tự kiểm không dán sang sản phẩm khác, phép lột trần & bỏ 1 phụ kiện).
+- **`references/phu-luc-nen-tang-web-hien-dai.md` §7**: thêm quy tắc **WebView thanh toán/đăng nhập (Apple Pay 4.9)** và **Desktop Webview (Tauri / Electron)** (menu bar, cửa sổ co giãn, vật liệu gốc OS `vibrancy`/`backgroundMaterial`, bẫy `prefers-reduced-transparency` trên WebKit).
+- **`SKILL.md`**, **`nghien-cuu/_quyet-dinh-gop.md`** (qđ 41).
+
+### Bỏ (không nhập)
+- 123 trang HIG thô, `pt-br-copy.md`, ép Title Case tiếng Anh đè chuẩn viết hoa đầu câu tiếng Việt, và danh sách cấm gu "3 look AI" (giữ qđ 40).
+
+Việc cho gói / dự án: kiểm tra các trang thanh toán mở từ WebView app iOS (dùng `<apple-pay-button>` / mark gốc Apple, bỏ icon thư viện hay glyph ``).
+
+## 2.2.0 — 2026-12-09
+
+MINOR: **Gộp bản Gemini 02/12 + 08/12** vào bản gốc `~/.claude/skills/uiux-web` (người dùng duyệt gộp 09/12), rồi đồng bộ 4 nơi. Giữ nguyên 2.1.0 (Học có chọn lọc). Hồ sơ: `nghien-cuu/_quyet-dinh-gop.md` qđ 39 (Gemini) + qđ 40 (gộp).
+
+### Lấy từ Gemini 08/12 — nền tảng web hiện đại (`GoogleChrome/modern-web-guidance`, qđ 39), lấy đủ
+
 - **`references/phu-luc-nen-tang-web-hien-dai.md`**: phụ lục chuẩn hoá chính sách Baseline (Widely / Newly / Limited + cấm nạp polyfill vô điều kiện), hướng dẫn thích ứng React/Vue/SSR (`useId()` cho `anchor-name`, giữ `@starting-style`/`::view-transition-*` ngoài scoped CSS, gọi `showModal()`/`moveBefore()` qua `ref`), bảng 3 hướng lớp phủ top-layer gốc, 11 bẫy trình duyệt thực tế đã kiểm chứng (Chromium `color-mix(in oklch)` ánh hồng, Safari IME `keyCode === 229`, WebKit `scrollbar-color` nháy, Firefox `allow-discrete`, `text-box-trim` cắt dấu Việt, `aria-describedby` đọc lỗi ẩn, VoiceOver lặp tin…) và bản đồ Sanitizer API / Temporal / Passkeys / WebOTP / WebMCP (Early Preview).
 - **Trợ năng, bộ gõ & form (`09`, `16`, `02a K11`, `thanh-phan-1`, `thanh-phan-4`)**: luật **Sàn** an toàn bộ gõ IME Telex/VNI (`e.isComposing || e.keyCode === 229`); đồng bộ `:user-invalid` + đặt sẵn `aria-invalid="false"` + chỉ gắn ID lỗi vào `aria-describedby` khi đang lỗi; đặt gợi ý **trên ô** tránh bị autofill/bàn phím che; OTP ưu tiên một `<input type="text" inputmode="numeric" autocomplete="one-time-code">` + WebOTP; Passkey Conditional UI (`username webauthn`) & Quick Sign-In (`uiMode: 'immediate'` có giới hạn); skip link trỏ `<h1 tabindex="-1">`; `content: " →" / ""`; Safari `role="list"`; không `aria-pressed` khi nhãn đổi; CopyButton không `disabled` lúc hiện "Đã chép", `role="status"` ngoài `<button>`, xen `\u00A0` cho VoiceOver; `field-sizing: content`, `appearance: base-select`, `<input switch>`.
 - **Bố cục, chữ, màu & chuyển động (`03`, `04`, `05`, `06`, `07`, `15`, `thanh-phan-3`)**: ngân sách thanh dính < 12% viewport / banner pháp lý < 15%; `subgrid`, `align-items: safe center`, `overscroll-behavior: contain`, `<meta name="text-scale">`, kéo 2D không khoá trục (giữ `pinch-zoom`); toán `clamp()` WCAG 1.4.4 (`max ≤ 2.5 × min`), `font-size-adjust: from-font`, `text-box-trim` kèm cảnh báo cắt dấu tiếng Việt, giữ chữ đủ trong DOM khi cắt 1 dòng + giữ đuôi file, teaser `mask-image` theo `lh`; `color-mix(in oklab)` tránh lỗi ánh hồng Chromium, `light-dark()`, đồng bộ theme đa tab qua `storage`; nâng `<dialog>.showModal()` + Popover API lên `Chuẩn · C` kèm CSS Anchor Positioning (`@supports` chặn rơi `(0,0)`), Invoker Commands (`commandfor`), `@starting-style` + `transition-behavior: allow-discrete` tách dòng; `linear()` cho `[mkt]`; cấm reset `* { animation-duration: 0.01ms !important }`; View Transitions Level 2 (`@view-transition`, `types`, element-scoped); `hidden="until-found"` + `beforematch`; cấm đặt heading trong `<summary>`; không bắn toast sau modal đang mở; `moveBefore()` khi sắp xếp động + báo một lần qua `role="status"`.
 - **Hiệu năng & bảo mật DOM (`10`)**: `scheduler.yield()` / `postTask()` + LoAF / `web-vitals/attribution`; làm rõ `fetchpriority="low"` (chỉ cho ảnh màn đầu ban đầu ẩn); `scrollend`; Speculation Rules (chỉ MPA, loại trừ URL đổi trạng thái); `content-visibility: auto` chỉ dưới màn đầu hoặc vùng Kanban tự khép; luật **Sàn** không gán HTML chưa làm sạch (`setHTML()` / DOMPurify + Trusted Types); ghi chú WebMCP (Early Preview).
 
-### Sửa & Công cụ
+#### Sửa & Công cụ
 - `templates/web-so-sanh.html`: sửa `--lh-xs: 16px` → `18px` (khớp qđ 15a), thêm `<meta name="text-scale" content="scale">`, nâng `.sr-only` sang `clip-path: inset(50%)` + `:where(:not(:focus-within, :active))`, đổi dấu mục nav đang chọn sang `border-left` an toàn `forced-colors`, thêm `overscroll-behavior: contain`.
 - `scripts/do-tuong-phan.mjs`: hỗ trợ phân tích cú pháp CSS `light-dark(<sáng>, <tối>)` (gồm cả `oklch(...)` lồng nhau) khi đọc file `.css`.
 - `scripts/kiem-token.cjs`: thêm 5 luật tĩnh không báo nhầm — `forced-color-none` (Sàn), `viewport-khoa-zoom` (Sàn), `oklch-neutral-mix` (bắt lỗi ánh hồng Chromium), `break-all`, `reduced-motion-001ms` — kèm ca kiểm hồi quy trong `scripts/tests/chay-kiem.ps1` (và thêm kiểm `do-tuong-phan.mjs` vào bộ hồi quy).
 - `scripts/chup-do/lib/do-uiux.mjs`, `chup-do.mjs`, `ban-phim.mjs`: bổ sung kiểm `thieu-lang` (Sàn, 3.1.1), `viewport-khoa-zoom` (Sàn, 1.4.4), `color-scheme-lech` (Chuẩn, 06 §8), `lcp-lazy` (Chuẩn, 10 §2), `tabindex-duong` (Sàn, 2.4.3) và `focus-trong-an` (Sàn, `aria-hidden="true"`).
 - `SKILL.md`, `references/token.md`, `nghien-cuu/_quyet-dinh-gop.md` (qđ 39).
 
-## 2.1.0 — 2026-12-02
+### Lấy từ Gemini 02/12 (`unslop-anything`) — chỉ phần chức năng / trung thực dữ liệu
 
-MINOR: Nhập khẩu các cơ chế chống slop thế hệ mới, trung thực dữ liệu, phân mức can thiệp và thang chi phí sửa (tham khảo `unslop-anything`).
+- `references/14-chong-slop.md` §5 **Luật nội dung thật (Sàn)**: thêm 3 dòng — lỗi tải / lỗi mạng không hiện như trạng thái trống; tổng / KPI không tính từ 1 trang phân trang khi không ghi phạm vi; dữ liệu cache / trễ không dán nhãn "Trực tiếp / Live".
+- `references/12-quy-trinh.md` Bước 7: **Phân mức can thiệp** (Nặng / Nhẹ / Đạt sẵn — màn đã đạt không sửa chỉ để trông khác) và **Thang chi phí sửa** (Xoá bớt → Phần tử gốc → Token sẵn → Sửa giá trị → Mới thêm token / wrapper).
+- `references/11-cham-diem.md`: dòng lỗi mức 4 (Sàn) cho sai sự thật dữ liệu ở §2; 2 dòng bắt buộc **Hiệu năng cảm nhận** và **Chưa kiểm** trong khung báo cáo §7.
+- `SKILL.md`: dòng "Nội dung thật" thêm 3 luật trên; dòng mới "Mức can thiệp & thang sửa".
 
-### Thêm
-- `references/14-chong-slop.md`: mục §2b **Mẫu mặc định mới (New Default Slop)** (thẻ trắng viền xám 1px, icon ô vuông tint, 3 KPI vô nghĩa, tiêu đề nhóm HOA giãn); mở rộng §5 **Luật nội dung thật (Sàn)** cấm hiện lỗi tải như màn trống, cấm tính tổng từ 1 trang phân trang, cấm gắn nhãn "Trực tiếp" cho dữ liệu cache; nâng cấp §6 **Tự kiểm độ riêng** với **Che logo (Cover the logo)** và **Kiểm đối thủ (Neighbor test)**.
-- `references/12-quy-trinh.md`: bổ sung **Phân mức can thiệp (Triage: Nặng / Nhẹ / Đạt sẵn)** kèm 5 dòng định hướng cho ca Nặng và **Thang chi phí sửa (Fix-cost ladder)** ở Bước 7.
-- `references/11-cham-diem.md`: thêm dòng lỗi mức 4 (Sàn) cho sai sự thật dữ liệu ở §2; thêm 2 dòng bắt buộc **Hiệu năng cảm nhận** và **Chưa kiểm** trong khung báo cáo §7.
-- `SKILL.md`: cập nhật tóm tắt luật nội dung thật và tránh mẫu mặc định mới.
+### Bỏ (không gộp)
+
+- `14` §2b **Mẫu mặc định mới (New Default Slop)** — thẻ trắng viền xám 1px, icon ô vuông tint, 3 KPI, tiêu đề nhóm HOA giãn…; `14` §6 **Che logo**, **Kiểm đối thủ**, **Đếm khung & màu** (giữ §6 bản gốc); 5 dòng định hướng của mức Nặng (có "Điểm sáng: 1–2 chỗ mang màu"); dòng "Tránh mẫu mặc định mới" trong `SKILL.md`. Lý do: đây là luật thẩm mỹ ép bớt màu / bớt khung, cùng hướng unslop người dùng đã từ chối 01/12 ("bỏ unslop đi tôi thấy bản cũ đẹp hơn" — đã gỡ chương 18, qđ ghi "không gộp lại").
+
+Việc cho gói / dự án: không. Bộ hồi quy `scripts/tests/chay-kiem.ps1` có thêm ca cho 5 luật `kiem-token` mới và `do-tuong-phan.mjs`.
+
+## 2.1.0 — 2026-12-09
+
+MINOR: thêm quy trình **Học có chọn lọc** (`references/hoc-chon-loc.md`) và bước 9 trong `SKILL.md`. Sau mỗi lần người dùng duyệt / từ chối / sửa artifact, hoặc khi bắt được lỗi lặp lại, skill tự cập nhật luật nhưng chỉ khi qua được cửa vào (đã duyệt, lặp ≥ 2 lần, có chuẩn / số đo, thay cách làm bị chê) và không dính cửa loại (sở thích một lần, trùng luật cũ, mâu thuẫn luật Sàn, dữ liệu dự án, chưa duyệt). Tối đa 3 luật mỗi lượt, ghi đúng tầng (lõi / ngành / gói), ghi CHANGELOG, đồng bộ bằng `~/.claude/scripts/dong-bo-skill-web.ps1`, báo người dùng một dòng. Không đổi luật Sàn.
+
+Việc cho gói / dự án: không.
 
 ## 2.0.0 — 2026-11-27
 

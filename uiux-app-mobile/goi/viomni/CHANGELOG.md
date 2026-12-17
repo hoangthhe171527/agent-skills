@@ -2,6 +2,21 @@
 
 Quy ước phiên bản theo `~/.claude/skills/uiux-app-mobile/CHANGELOG.md`. Mốc ngày, số PR, lý do lịch sử ghi ở đây, không ghi trong luật.
 
+## 2.2.6 — 2026-12-16
+
+PATCH. Kit vẽ đúng nút + kính của D15: artifact Bản Chính app ra nút Cobalt xanh cũ vì kit chưa dựng lại từ 14/12 (người dùng bắt lỗi).
+
+- `scripts/sync-kit-tokens.py`: `parse_fab` đọc nút kính; sinh `--fab-bg`, `--fab-edge`, `--fab-ink`, `--a-shadow-fab`. Bỏ `--fab-core`, `--fab-rim*`, `--fab-spec*`.
+- `kit/kit.css`: `.p .fab` kính trắng, dấu + xanh; dựng lại ba trang mẫu. `he-thong.md`: D15 ghi đúng số trong code.
+
+## 2.2.5 — 2026-12-14
+
+PATCH. D15 đổi: nút + từ "Cobalt 3D" sang "Kính, dấu + xanh" (người dùng chọn phương án C trên artifact Đàn cơ app; Cobalt nổi quá trên nền đen). Kit `--fab-*` chưa dựng lại.
+
+## 2.2.4 — 2026-12-09
+
+PATCH. `references/he-thong.md`: thêm D20 (bảng Kanban kiểu cũ: ảnh nền, cột lướt ngang, kéo-thả, ⋮ ở dòng dưới header — người dùng sửa: không dồn ⋮ vào header).
+
 ## 2.2.3 — 2026-11-29
 
 PATCH, theo lõi 2.4.3.

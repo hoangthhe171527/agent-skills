@@ -147,6 +147,13 @@ Cỡ chữ, line-height đọc dài → 05 §1–3.
 | 840–1199 | sidebar mở hoặc rail; master–detail 2 pane |
 | ≥ 1200 | sidebar mở có nhãn; 2–3 pane; cột phụ phải |
 
+**Bốn bẫy tràn màn hẹp (280–320px) & bẫy ẩn `.sr-only`:**
+1. `<input>` giữ bề rộng nội tại ~20 ký tự trong grid → đặt `inline-size: 100%; min-inline-size: 0`.
+2. Con flex/grid giữ `min-width: auto` → đặt `min-inline-size: 0` hoặc `grid-template-columns: minmax(0, 1fr)`.
+3. Chuỗi không dấu cách (email, URL, khoá API) → `overflow-wrap: anywhere` (co cả `min-content`; `break-word` đơn thuần không đủ).
+4. Pill / tooltip `white-space: nowrap` không giới hạn → `max-inline-size: min(<n>rem, calc(100vw - <gutter>))`.
+5. **Bẫy `.sr-only`**: phần tử `.sr-only` dùng `position: absolute` không có cha `position: relative` bên trong vùng cuộn ngang sẽ làm phình `documentElement.scrollWidth` dù mắt nhìn không thấy tràn → luôn bọc cha có `position: relative`.
+
 ## 9. Mật độ là theme
 
 Mật độ chỉ đổi **bên trong thành phần và vùng dữ liệu**: cỡ control mặc định, cao hàng bảng, đệm ô, khe thanh công cụ / nhóm control, khoảng giữa ô form. **Không** đổi cỡ chữ, **không** đổi khoảng bố cục trang (lề trang, khoảng giữa section / khối lớn, đệm thẻ ≥ 16 — vẫn lấy từ `space-*` cố định) (qđ 8). Gói chọn mật độ mặc định; người dùng được chọn lại (lưu theo người).
@@ -188,6 +195,8 @@ Giá trị + CSS: `token.md` §Mật độ.
 | Thanh dính đáy / nút nổi cộng vùng an toàn: `padding-bottom: calc(<đệm> + env(safe-area-inset-bottom, 0px))` và `scroll-padding-bottom` tương ứng; dùng `viewport-fit=cover` khi vẽ tràn mép | — | [chung] | Chuẩn | WebKit safe-area · C |
 | Nội dung cuối trang không bị thanh dính đáy che: đệm đáy vùng cuộn = cao thanh + vùng an toàn + `space-16` | — | [chung] | Sàn | WCAG 2.4.11 · A |
 | Lề cửa sổ < 600 | `space-16` | [chung] | Chuẩn | M3 · C |
+| **Tiết kiệm màn hình & pin OLED (Screen Economy)**: màn đầu điện thoại phải hiển thị ngay nội dung thật và lối hành động mà không bị ảnh/hero nuốt trọn; ở nền tối OLED tránh mảng trắng/sáng lớn kéo dài và animation vô hạn không lý do | — | [chung] | Hoàn thiện | XIAS `verify_screen_economy` · C |
+| **Màn gập iPhone Duo (Viewport Segments CSS)**: 5 mốc bề rộng Safari 27.1 (`382` ngoài dọc · `385` Split View trong · `594` ngoài ngang · `669` trong dọc · `951` trong ngang, bản lề ~40px ở `455–495px`); mặc định 1 layout xuyên bản lề là hợp lệ; khi chủ động thích ứng gập dùng `@media (horizontal-viewport-segments: 2)` + `env(viewport-segment-width/left/right)` kèm fallback 1 cột, chia 2 pane (danh sách–chi tiết, không đặt chữ/nút hay cột giữa 3 cột đè bản lề), dò tính năng (`window.viewport.segments`) không dò user-agent | — | [chung] | Hoàn thiện | WebKit Safari 27.1 / XIAS · C |
 
 Z-index và lớp chồng → 06 §9. Ô nhập ≥ 16px trên khổ < 600 → 05 §1.
 

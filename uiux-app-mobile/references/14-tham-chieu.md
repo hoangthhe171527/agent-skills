@@ -47,18 +47,12 @@ Lấy **cách làm**, không lấy màu hay nhận diện. Mọi điều học �
 | "< Back" có chữ | Chiếm chỗ, lỗi thời | OptionStrat |
 | Mẫu lừa: đếm ngược giả, "chỉ còn 2" giả, giá gạch ảo, chọn sẵn phụ phí, nút từ chối mỉa ("Không, tôi không muốn tiết kiệm"), quảng cáo trá hình nội dung | Mất tin, có thể vi phạm luật bảo vệ người tiêu dùng / chính sách store | ecom, paywall (nghiên cứu ngành 27/11) |
 | Màn mồi quyền có "Để sau" / ✕ trước hộp thoại hệ thống | Trái HIG Privacy, bị từ chối duyệt | nhiều app (lõi cũ cũng ghi sai, sửa ở 2.0.0) |
-
-## Mẫu mặc định mới (New Default Slop — cần tránh khi làm lại)
-
-Kiểu slop thay thế cho gradient tím: trông gọn gàng nhưng **giống hệt mọi app do AI sinh ra**. Không được tẩy slop kiểu cũ rồi trượt sang kiểu này:
-
-- Nền trắng / xám nhạt + mọi nhóm đều nhốt trong thẻ bo tròn viền xám 1px + một màu nhấn xanh dương duy nhất.
-- Icon nằm trong ô vuông bo tròn nền tint ở đầu mọi dòng danh sách.
-- Dãy 3 ô KPI đồng đều đặt trên đỉnh mọi màn chính dù màn không cần KPI.
-- Chấm tròn màu nhỏ cạnh nhãn không gắn trạng thái hành động (không có chữ/hình đi kèm).
-- Tiêu đề khu vực chung chung ("Tổng quan", "Thao tác nhanh", "Chào mừng trở lại") thay vì danh từ thật của sản phẩm.
-- Nút nhãn chung chung ("Gửi", "Xác nhận", "OK") hoặc lỗi chung chung ("Oops", "Đã xảy ra lỗi") không nêu nguyên nhân và bước tiếp theo.
-- Biểu tượng tia sáng (`sparkle`) / banner AI chen vào vị trí của tác vụ chính (như ô tìm kiếm) mà không tắt được.
+| Tự vẽ nút / mark Apple Pay hoặc dùng glyph `` / icon bên thứ 3 | Vi phạm App Store Guideline 4.9, bị từ chối duyệt | checkout native & WebView |
+| Ẩn hoặc làm xám tab điều hướng theo trạng thái | Phá tính ổn định cảm nhận; phải giữ tab và giải thích trong màn | nhiều app |
+| Kính chồng kính hoặc Clear glass trên chữ / danh sách | Mất phân tầng, mờ chữ, tụt fps | app lạm dụng Liquid Glass |
+| Nút phá huỷ ("Xoá", "Huỷ gói") tô màu `accent`/`primary` hoặc lệch màu với hộp thoại xác nhận | Dễ bấm nhầm hành động không đảo được, phá quy tắc màu theo ý định | nhiều màn cài đặt / form |
+| Nút đang tải mượn độ mờ của trạng thái khoá (disabled) | Người dùng hiểu nhầm là "không được bấm" thay vì "đang xử lý" | form, nút gửi |
+| Control trạng thái (tab, switch, chip chọn) bấm không đổi gì hoặc chỉ đổi Semantics mà hình không đổi | Phá sự thật tương tác; người nhìn không biết trạng thái đã lật | prototype, màn cắt gấp |
 
 ## Luật trung thực dữ liệu (Sàn)
 

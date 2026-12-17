@@ -10,6 +10,7 @@ export function Bad() {
       <span className="text-rose-600">tw-mau-bang</span>
       <div className="transition-all">transition-all</div>
       <button className="rounded outline-none">outline-none trơn</button>
+      <Button variant="primary">Xoá đơn</Button>
     </div>
   );
 }

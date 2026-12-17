@@ -162,7 +162,7 @@ Nhiệm vụ test viết như tình huống thật, không chứa chữ trên n�
 
 | Mức | Dấu hiệu | Cách xử lý |
 |---|---|---|
-| **Nặng** | Lỗi slop diện rộng (cũ hoặc mới — `14` §2b), sai khuôn / luồng, hoặc lỗi mức 3–4 ở tác vụ chính / trung thực dữ liệu | Đi đủ quy trình; viết **5 dòng định hướng** trước khi vẽ: Sản phẩm · Cảnh dùng · Tính cách (cấm từ sáo "sạch / hiện đại / tối giản / premium") · Điểm sáng (1–2 chỗ dữ liệu chính mang màu) · Chi tiết đặc trưng (1 chi tiết riêng sản phẩm) |
+| **Nặng** | Lỗi slop diện rộng (`14` §1–§4), sai khuôn / luồng, hoặc lỗi mức 3–4 ở tác vụ chính / trung thực dữ liệu | Đi đủ quy trình 0 → 8; chọn độ sâu ở bảng dưới |
 | **Nhẹ** | Màn đã có thiết kế rõ ràng, chỉ sót vài lỗi cục bộ | Chỉ vá đúng lỗi tìm thấy; giữ nguyên bảng màu, phông, bố cục. Ý tưởng lớn hơn ghi mục đề xuất, không tự áp |
 | **Đạt sẵn (Healthy)** | Đã đạt cổng + Q ≥ 80, đúng bản sắc | Nói thẳng là màn đã ổn; gợi ý 2–3 tinh chỉnh nhỏ có số đo và chỉ sửa nếu người dùng đồng ý. **Không sửa màn đã tốt chỉ để trông khác đi** |
 
@@ -175,7 +175,7 @@ Nhiệm vụ test viết như tình huống thật, không chứa chữ trên n�
 | Đánh bóng | chỉ các lỗi chấm điểm chỉ ra | mọi thứ khác; gặp lỗi cấu trúc → ghi ra, không tự làm lại |
 
 **Thang chi phí sửa (Fix-cost ladder — luôn chọn bậc thấp nhất giải quyết được lỗi):**
-1. **Xoá bớt** (bỏ khung thừa, viền thừa, chữ giải thích thừa) → 2. **Dùng phần tử gốc trình duyệt** (`button`, `a`, `dialog`, `select`) → 3. **Tái dùng token sẵn có** → 4. **Sửa giá trị** → 5. **Cuối cùng mới thêm token hoặc wrapper mới**. Thêm code ở chỗ xoá là xong cũng là một lỗi.
+1. **Xoá bớt** (code chết, chữ giải thích lặp, lớp bọc thừa) → 2. **Dùng phần tử gốc trình duyệt** (`button`, `a`, `dialog`, `select`) → 3. **Tái dùng token sẵn có** → 4. **Sửa giá trị** → 5. **Cuối cùng mới thêm token hoặc wrapper mới**. Thêm code ở chỗ xoá là xong cũng là một lỗi.
 
 Đòn bẩy theo thứ tự rủi ro tăng dần: chữ → màu → khung / nhịp → trạng thái → thay thành phần.
 

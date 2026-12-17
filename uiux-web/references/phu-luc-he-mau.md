@@ -126,8 +126,10 @@ Lõi lấy cột 0 làm Chuẩn, WCAG làm Sàn, cột 0.5 làm đích theme `hc
 | antd | hover = bậc 5 (sáng hơn) | sinh từ `#2563EB`: 3.33 | đổi hover sang bậc 7 |
 | antd Tối | thang tối trộn với nền `#141414`: bậc 6 | 2.89:1 | `action` Tối = bậc 7–8 (bậc 7: 4.69) |
 | M3 / Flutter | `ColorScheme.fromSeed` mặc định TonalSpot | chroma 69.6 → 36 | `dynamicSchemeVariant: fidelity` khi giữ thương hiệu |
-| iOS | màu hệ thống làm chữ nhỏ trên trắng: systemBlue · Red · Green | 4.02 · 3.55 · 2.22 | chỉ tint / icon; chữ nhỏ dùng màu tự chọn ≥ 4.5 (HIG: nên 7) |
+| iOS | màu hệ thống làm chữ nhỏ trên trắng: systemBlue (`#007AFF`) · Red · Green | 4.02 · 3.55 · 2.22 | tách **3 vai accent**: focus/icon (`#007AFF`), nền nút chữ trắng ≥ 4.5:1 (`#0071EC`), chữ nhấn trên sáng/tint ≥ 4.5:1 (`#0062CE` — HIG khuyên 7:1) |
 | Carbon | vàng 30 `$support-warning` | 1.68:1 | chỉ icon / nền với chữ đen (Carbon cũng quy định vậy) |
+
+> **Đo màu bán trong suốt trên nền mờ / nhiều lớp**: trộn alpha từng lớp từ trong ra ngoài (`a × fg + (1 − a) × bg`) xuống nền đặc trước khi tuyến tính hoá tính độ chói WCAG (lõi web vẫn cấm alpha trên chữ — `06 §4`; công thức này dùng khi kiểm tương phản trên nền kính/lớp phủ).
 
 ## 6. Mù màu — số đo mẫu
 

@@ -7,30 +7,104 @@ Quy ước phiên bản (semver):
 
 Nguồn sự thật: `references/*.md`. Trước khi đảo một quyết định: đọc `nghien-cuu/_quyet-dinh-gop.md`. Thành phần ngưng dùng giữ ít nhất một bản MINOR với ghi "Ngưng — dùng X" rồi mới xoá ở bản MAJOR. Mỗi mục ghi rõ việc cho gói / app khi có.
 
-## 2.6.0 — 2026-12-08
+## 2.10.0 — 2026-12-17
 
-MINOR: Chắt lọc tinh hoa UX, tương tác tự nhiên, trợ năng form/bộ gõ, nền tảng 4 framework từ `GoogleChrome/modern-web-guidance` (#38); sửa lệch chuẩn trong `templates/mobile-frame.html` và mở rộng `scripts/do-tinh-mobile.mjs` (16 → 21 luật). Giữ toàn bộ 7 đường đọc (`00-duong-doc.md`) dưới trần KB.
+MINOR: Chắt lọc tinh hoa từ `plugin87/ux-ui-agent-skills` (XIAS v3.1.1) vào bản gốc `~/.claude/skills/uiux-app-mobile` (#41).
 
-### Thêm & Nâng cấp chuẩn
+### Thêm & Sửa
+- **`references/04-thanh-phan.md`**: bổ sung **Đang chạy ≠ khoá** (giữ đậm nút + vòng quay, không mờ kiểu `khoá`) và **Màu theo ý định** (nút phá huỷ dùng `danger`/trung tính, cấm `accent`, đồng nhất tới hộp thoại xác nhận).
+- **`references/07-trang-thai.md`**: trạng thái trống thật làm chủ khung nhìn + cấm sót UI debug/test; dòng `Đang gửi` giữ nguyên độ đậm nút.
+- **`references/09-hieu-nang.md`**: thêm `## Tiết kiệm màn hình & pin OLED (Screen Economy)` (màn đầu hiện nội dung thật + hành động chính, hạn chế mảng sáng lớn trên Tối OLED).
+- **`references/11-cham-diem.md`**: thêm vào `Lỗi chức năng` dòng control bấm không đổi / đổi ARIA mà hình không đổi / nút tải mờ như khoá; bổ sung kỷ luật hết hạn kết quả đo sau sửa file và công cụ exit `2` không tính đạt.
+- **`references/14-tham-chieu.md`**: thêm 3 mẫu xấu (nút phá huỷ tô `accent`/lệch hộp thoại xác nhận, nút đang tải mượn độ mờ `disabled`, control trạng thái bấm không đổi).
+- **`scripts/do-tinh-mobile.mjs`** (20 → 21 luật kỹ thuật, 0 luật gu): thêm `destructive-primary-intent` (bắt `<Button variant="primary">Xoá…</Button>`).
+- **`SKILL.md`**, **`references/00-duong-doc.md`** (giữ đường đọc `a–f ≤ 125 KB` và `g ≤ 130 KB`), **`nghien-cuu/_quyet-dinh-gop.md`** (#41).
+
+### Bỏ (không nhập)
+- Cấm native `<select>`, ép display ≥ 2.5× body, thư viện 2.144 design system & luật gu `slop_tells`, và luật chữ tiếng Thái.
+
+Việc cho gói / app: chạy `node scripts/do-tinh-mobile.mjs <thư_mục>` kiểm thêm lỗi `destructive-primary-intent`; soát lại các nút đang gửi/đang tải không mượn độ mờ `disabled`.
+
+## 2.9.0 — 2026-12-16
+
+MINOR: Chắt lọc tinh hoa từ `dickwu/apple-design-skill` vào bản gốc `~/.claude/skills/uiux-app-mobile` (#40), giữ nguyên quyết định bỏ luật gu thẩm mỹ (#39).
+
+### Thêm & Sửa
+- **`references/09-hieu-nang.md`**: thêm `### Kỷ luật Liquid Glass (2 lớp & 2 biến thể)` (lớp Nội dung vs Chức năng nổi, `Regular` vs `Clear` + lớp dimming 35%, cấm kính chồng kính, `GlassEffectContainer`, fallback `Reduce Transparency` / `Increase Contrast` / `Reduce Motion` cho Flutter & RN/Android).
+- **`references/10-nen-tang.md`**: thêm 2 hàng ánh xạ framework (`Vật liệu kính (Liquid Glass)`, `Nút Apple Pay (bắt buộc)`) và mục `## Kiểm tra code App Store & Sẵn sàng màn gập (iPhone Duo / Foldable)` (App Store Guideline 4.9 cho native + WebView checkout, cấm glyph `` & icon bên thứ 3, cấm `UIScreen.main.bounds` / `Dimensions.get('screen')`, nút toolbar cần cả icon + nhãn `Label`, gỡ cờ `UIDesignRequiresCompatibility` trước SDK 27+).
+- **`references/11-cham-diem.md`**: thêm 2 dòng bắt buộc trong báo cáo (`Luận điểm màn hình`, `Điểm tốt cần giữ`), kỷ luật review studio (số đo thay tính từ, hạng nguồn, nêu đánh đổi, không chấm thừa & không làm phẳng cá tính) và mục `## Nguyên lý lọc gốc & 4 phép thử di sản HIG`.
+- **`references/05-noi-dung.md`**: thêm nhất quán động từ xuyên luồng, không trộn kiểu viết hoa trong cùng một màn, và thông báo lỗi nói thẳng không xin lỗi sáo.
+- **`references/14-tham-chieu.md`**: thêm 3 mẫu xấu (tự vẽ Apple Pay / glyph ``, ẩn/làm xám tab điều hướng, kính chồng kính hoặc `Clear` trên chữ/danh sách).
+- **`references/17-he-mau.md` §3**: thêm tách 3 vai accent kiểu iOS (`#007AFF` cho focus/icon, `accent-fill` ≥ 4.5:1, `accent-text` ≥ 4.5:1) và quy tắc trộn alpha từng lớp trước khi tính độ chói WCAG.
+- **`references/12-quy-trinh.md` §6**: cập nhật bước Đo phản ánh 20 luật của `do-tinh-mobile.mjs` và nhắc quét WebView checkout/đăng nhập mở từ app.
+- **`scripts/do-tinh-mobile.mjs`** (17 → 20 luật kỹ thuật, 0 luật gu): thêm `apple-pay-custom` (Sàn), `liquid-glass-api` (Chuẩn), `fixed-screen-bounds` (Chuẩn).
+- **`SKILL.md`**, **`references/00-duong-doc.md`** (đo lại cỡ các đường đọc a–g: a 111 · b 124 · c 115 · d 116 · e 124 · f 119 · g 129.5 KB, giữ a–f ≤ 125 KB và g ≤ 130 KB), **`nghien-cuu/_quyet-dinh-gop.md`** (#40).
+
+### Bỏ (không nhập)
+- 123 trang HIG thô, `pt-br-copy.md`, ép Title Case tiếng Anh đè viết hoa đầu câu tiếng Việt, và luật gu "3 look AI" (giữ #39).
+
+Việc cho gói / app: chạy `node scripts/do-tinh-mobile.mjs <thư_mục>` để kiểm tra nút Apple Pay, `UIScreen.main.bounds` / `Dimensions.get('screen')` và Liquid Glass.
+
+## 2.8.1 — 2026-12-10
+
+PATCH: kit Viomni `kit.css` thêm `.scr[hidden]{display:none!important}`. Lý do: `.scr{display:flex}` đè thuộc tính `hidden`, nên mọi màn ẩn vẫn hiện, chồng lên nhau. Lỗi lặp 2 lần trong artifact (Sunrise, KPI/hoa hồng); từ nay artifact không phải tự thêm.
+
+## 2.8.0 — 2026-12-09
+
+MINOR: **Gộp bản Gemini 02/12 + 08/12** vào bản gốc `~/.claude/skills/uiux-app-mobile` (người dùng duyệt gộp 09/12), rồi đồng bộ 4 nơi. Giữ nguyên 2.5.0–2.7.0 (Học có chọn lọc, TabBar một cột, Lọc mục 7–10, D21 "Header sạch"). Hồ sơ: `nghien-cuu/_quyet-dinh-gop.md` #38 (Gemini) + #39 (gộp).
+
+### Lấy từ Gemini 08/12 — `GoogleChrome/modern-web-guidance` (#38), lấy đủ
+
 - **Form, bộ gõ IME & xác thực (`03-bo-cuc.md`, `02-khuon-man.md` §16, `08-tro-nang.md`, `16-mau.md` §5, `co-ban/form-trang-thai.md`)**: đặt gợi ý định dạng **trên ô** tránh bàn phím / thanh tự điền che; xoá lỗi sớm ngay khi sửa đúng; đồng bộ lỗi trình đọc chỉ sau tương tác + phát một tóm tắt duy nhất khi gửi; an toàn bộ gõ IME tiếng Việt Telex/VNI (không gửi / báo lỗi khi vùng ghép dấu đang mở); ô nhiều dòng tự giãn 3 → 5–6 dòng; họ tên 1 ô chấp nhận Unicode tiếng Việt; Passkey / đăng nhập nhanh ngữ cảnh kèm fallback chuẩn (không dùng prompt 1 chạm đơn độc trên màn đăng nhập chính); bổ sung `AutofillGroup`, Compose `ContentType`, Android `SMS User Consent API`, `importantForAutofill`.
 - **Cuộn, cử chỉ & chuyển động (`03-bo-cuc.md`, `06-chuyen-dong.md`, `15-lop-premium.md`, `16-mau.md` §3 & §7, `co-ban/du-lieu.md`, `co-ban/dieu-huong.md`, `co-ban/hanh-dong.md`, `co-ban/luong.md`, `mo-rong/media.md`, `mo-rong/dieu-huong.md`)**: khung dính < 12% màn / thông báo pháp lý < 15%; gợi ý còn cuộn tiếp (mờ mép ngang vs bóng dọc chỉ hiện phía còn nội dung); định vị trước khi vẽ (`scroll-target-on-load`); đầu mục dính chuyển phẳng → nền đặc + 1 kẻ; chặn rò cuộn nền dưới sheet + bàn giao kéo đóng ở `scrollOffset == 0`; phân tách rõ **vuốt để lộ** (bắt buộc cho phá huỷ không đảo được) vs **vuốt hết cỡ thực thi** (chỉ việc nhẹ đảo được + tránh đụng mép Back iOS); kéo-để-lộ ô tìm tách ngưỡng kéo-làm-mới; kéo tự do 2D (không khoá trục 1D) + phóng theo tâm chụm ở `MediaGallery` / `MapSheet`; lò xo ngắt được giữ quán tính, mọc từ nút kích, khoanh vùng chuyển tiếp; thông báo vị trí mới + giữ focus khi sắp xếp lại (`MoveToSheet`); không bắn toast phía sau sheet/hộp thoại đang mở; teaser mờ dần bằng gradient (không `BackdropFilter` sống khi cuộn, ẩn chữ khoá khỏi trình đọc); lời mời đánh giá store chỉ sau mốc hoàn thành (`07-trang-thai.md`).
 - **Nền tảng, màu cố định tối & căn quang học icon (`10-nen-tang.md`, `17-he-mau.md`, `18-icon.md`, `08-tro-nang.md`)**: bổ sung 5 hàng ánh xạ 4 framework (Passkey, Autofill/OTP, IME, Giảm trong suốt / Khác biệt không màu, Kéo 2D), tư thế màn gập (`FoldingFeature` / `displayFeaturesOf` — Book & Tabletop) và bàn phím ngoài / con trỏ (`Esc`, `Enter`/`Cmd+Enter`, `Tab`, hover); thêm `17-he-mau.md` §8 **Bề mặt cố định tối** (theme Tối khoanh vùng thay hex rời); thêm căn quang học icon theo cap-height dòng đầu và dịch +1–2px cho icon bất đối xứng ở `18-icon.md` §4; hỗ trợ `Differentiate Without Color`, `Reduce Transparency`, thanh cuộn ≥ 3:1 và `@media (forced-colors: active)`.
-
-### Sửa & Công cụ
 - `templates/mobile-frame.html`: đồng bộ tên token theo `token.md` và **sửa nền Tối ám xanh** (`#0B1422`/`#132033` → `#000000`/`#1C1C1E`/`#2C2C2E`); thêm công tắc **390 / 360 / 320px** (reflow), **Chữ 1× / 1.3× / 2×**, **Tương phản cao (HC)**, **Nheo mắt 8px / 20px**, **Giảm chuyển động**; sửa số đo nút đáy 52px, bo sheet 32px, tay nắm 36×5; thêm chặn rò cuộn nền khi mở sheet, `role="dialog" aria-modal="true"`, phím `Esc` đóng + trả focus, `:focus-visible` và `@media (forced-colors: active)`.
-- `scripts/do-tinh-mobile.mjs`: mở rộng `fitted-number` và `fixed-text-size` đủ 4 framework (thêm SwiftUI `.dynamicTypeSize`, Compose `fontScale`, RN `adjustsFontSizeToFit`/`maxFontSizeMultiplier`); thêm 5 luật mới — `blocked-paste` (Sàn), `fromseed-tonalspot` (Chuẩn), `deprecated-willpop` (Chuẩn), `orientation-lock` (Chuẩn), `premature-autovalidate` (Cảnh báo); tối ưu tách dòng một lần mỗi file và dọn danh sách thư mục bỏ qua.
-- `SKILL.md`, `references/00-duong-doc.md` (cập nhật số KB thực tế), `nghien-cuu/_quyet-dinh-gop.md` (#38).
+- `16-mau.md` (§3, §5, §7) và `co-ban/dieu-huong.md` (SearchBar): ghép tay phần Gemini vào bản gốc, giữ mục 7–10 của §6 và luật TabBar một cột.
 
-## 2.5.0 — 2026-12-02
+### Lấy từ Gemini 02/12 (`unslop-anything`) — chỉ phần chức năng / trung thực dữ liệu
 
-MINOR: Thêm bộ quét tĩnh code mobile (`scripts/do-tinh-mobile.mjs`) và bổ sung cơ chế chống mẫu mặc định mới, trung thực dữ liệu, phân mức can thiệp, thang chi phí sửa (tham khảo `unslop-anything`).
+- `references/14-tham-chieu.md`: mục **Luật trung thực dữ liệu (Sàn)** — lỗi tải không hiện như màn trống; tổng không tính từ 1 trang phân trang; không bịa số liệu / nhãn "Trực tiếp" cho cache; không báo "Thành công" khi không có request thật.
+- `references/11-cham-diem.md`: 2 dòng lỗi chức năng mức Cao (sai sự thật dữ liệu; AI / popup chen ngang tác vụ chính không tắt được); mục **Mục bắt buộc trong báo cáo** — dòng "Hiệu năng cảm nhận" + "Chưa kiểm".
+- `references/12-quy-trinh.md`: **Phân mức can thiệp** (Nặng / Nhẹ / Đạt sẵn — màn đã tốt không sửa chỉ để khác đi), **Thang chi phí sửa**, bước Đo của Rà soát nhiều màn chạy `scripts/do-tinh-mobile.mjs`.
+- `scripts/do-tinh-mobile.mjs` (mới, Node 0-dependency, Flutter / SwiftUI / Compose / RN): **17 luật kỹ thuật** — `template-theme`, `fitted-number`, `fixed-text-size`, `blocked-paste`, `keyboard-cover`, `glass-on-content`, `drawer-nav`, `unvirtualized-list`, `oops-error`, `vague-button`, `invented-stat`, `emoji-icon`, `raw-hex`, `fromseed-tonalspot`, `deprecated-willpop`, `orientation-lock`, `premature-autovalidate`.
+- `SKILL.md`: dòng luật cứng "Trung thực dữ liệu" (gồm mức can thiệp, thang sửa, 2 dòng báo cáo) + dòng tra cứu `scripts/do-tinh-mobile.mjs`.
 
-### Thêm
-- `scripts/do-tinh-mobile.mjs`: script Node 0-dependency quét nhanh source code mobile (Flutter `.dart`, SwiftUI `.swift`, Jetpack Compose `.kt`, React Native `.tsx`/`.jsx`) bắt 16 nhóm dấu hiệu lệch chuẩn và AI slop (`template-theme`, `fitted-number`, `fixed-text-size`, `keyboard-cover`, `unvirtualized-list`, `glass-on-content`, `sparkle-icon`, `oops-error`, `welcome-back`, `buzzword-copy`, `vague-button`, `drawer-nav`, `slop-gradient`, `emoji-icon`, `raw-hex`, `invented-stat`).
-- `references/14-tham-chieu.md`: thêm mục **Mẫu mặc định mới (New Default Slop)** và **Luật trung thực dữ liệu (Sàn)**.
-- `references/11-cham-diem.md`: bổ sung lỗi chức năng mức Cao cho sai sự thật dữ liệu và AI/popup chen ngang tác vụ chính; thêm mục **Tự kiểm bản sắc (Che logo + Kiểm đối thủ)** và bắt buộc ghi **Hiệu năng cảm nhận** + **Chưa kiểm** trong báo cáo.
-- `references/12-quy-trinh.md`: bổ sung **Phân mức can thiệp (Nặng / Nhẹ / Đạt sẵn)**, **Thang chi phí sửa (Fix-cost ladder)** và nối bước 1 mục Rà soát nhiều màn tới `scripts/do-tinh-mobile.mjs`.
-- `SKILL.md`: cập nhật luật cứng Trung thực & bản sắc và dòng tra cứu `scripts/do-tinh-mobile.mjs`.
+### Bỏ (không gộp)
+
+- `14` mục **Mẫu mặc định mới (New Default Slop)** (thẻ trắng viền xám 1px, icon ô vuông tint, 3 KPI, tiêu đề chung chung…); `11` **Che logo**, **Kiểm đối thủ**, **Đếm khung & màu**; `12` 5 dòng định hướng của mức Nặng (có "Điểm sáng"); `SKILL.md` vế "Tránh mẫu mặc định mới… Che logo & Kiểm đối thủ".
+- `scripts/do-tinh-mobile.mjs`: 4 luật gu `sparkle-icon`, `slop-gradient`, `buzzword-copy`, `welcome-back` (21 → 17 luật).
+- Lý do: luật thẩm mỹ ép bớt màu / bớt khung, cùng hướng unslop người dùng đã từ chối 01/12 ("bỏ unslop đi tôi thấy bản cũ đẹp hơn").
+- Không lấy phần Gemini thiếu: `nghien-cuu/<ngành>.md` + `hoc-*.md` (15 file) không có ghi chép xoá → giữ; `goi/viomni/*` Gemini là bản cũ hơn (kit.css 30/11, không có D21) → giữ bản gốc.
+
+### Cỡ đường đọc (`00-duong-doc.md`)
+
+Đo lại theo mục: a 109 · b 124 · c 115 · d 116 · e 124 · f 119 · g 130 KB (trần ~125, g ~130). Để giữ trần: e đọc `15-lop-premium.md` chỉ "Đề xuất theo loại màn" (Công thức từng phần +2.7 khi đề xuất premium); g đọc `11-cham-diem.md` trừ "Mười câu hỏi nhanh" + "Mức lỗi khi rà nhiều màn" (rà nhiều màn: +3.1).
+
+Việc cho gói / app: không (gói Viomni không đổi). Quét nhanh app: `node scripts/do-tinh-mobile.mjs <thư mục>`.
+
+## 2.7.0 — 2026-12-09
+
+MINOR (học có chọn lọc, 2 luật): mẫu Lọc (`16-mau.md` §6) thêm mục 10 — tối đa 2 hàng lọc, tầng thêm thành chip "Tên ⌄" hoặc đầu nhóm "Theo … ⌄", thao tác của màn là icon trơn cuối hàng điều khiển (một = icon, từ hai = ⋮). Gói Viomni thêm D21 "Header sạch" (thanh trên chỉ ‹ + tên; thao tác của khối ở đầu khối; Lưu của form ở đáy). Nguồn: artifact "Header sạch" Viomni, người dùng duyệt 09/12/2026 sau khi chê bản lọc nhiều tầng + nút ⋮ trong ô xám.
+
+Việc cho gói / app: Viomni áp ở nhánh `feat/header-sach` (52 chỗ) + bài kiểm kiến trúc chặn nút trên thanh trên.
+
+## 2.6.0 — 2026-12-09
+
+MINOR (học có chọn lọc, 3 luật): mẫu Lọc (`16-mau.md` §6) thêm mục 7–9: một hàng điều khiển dưới ô tìm (mặt lọc phụ vào nút Lọc, kiểu xem là viên "Bảng ⌄"), số không lặp giữa ô số và chip (dải một hàng thay lưới 2 × 2), kỳ ở đầu thẻ tổng thay hàng chip tháng. Nguồn: artifact "Lọc gọn" Viomni, duyệt 09/12/2026.
+
+Việc cho gói / app: Viomni đã áp ở app PR #228 (Đàn cơ, Việc lẻ, Phiếu dịch vụ, Giao hàng, Vật tư xưởng, Nhập kho, Chuyển kho; nút Lọc icon có chấm ở mọi màn Kho).
+
+## 2.5.1 — 2026-12-09
+
+PATCH (luật học đầu tiên theo `hoc-chon-loc.md`): thẻ TabBar › Nên / không nên thêm "menu nhiều mục trên điện thoại: một cột, nhóm thành tiêu đề; không 2 tầng cột nhóm + cột mục". Nguồn: người dùng Viomni chê ngăn 2 cột, chọn ngăn một cột (09/12).
+
+Việc cho gói / app: Viomni đang sửa `AppDrawerPanel` theo artifact ngăn một cột (chờ chốt 3 câu).
+
+## 2.5.0 — 2026-12-09
+
+MINOR: thêm quy trình **Học có chọn lọc** (`references/hoc-chon-loc.md`) và bước 10 trong `SKILL.md`. Sau mỗi lần người dùng duyệt / từ chối / sửa artifact, hoặc khi bắt được lỗi lặp lại, skill tự cập nhật luật nhưng chỉ khi qua được cửa vào (đã duyệt, lặp ≥ 2 lần, có chuẩn / số đo, thay cách làm bị chê) và không dính cửa loại (sở thích một lần, trùng luật cũ, mâu thuẫn luật cứng, dữ liệu dự án, chưa duyệt). Tối đa 3 luật mỗi lượt, ghi đúng tầng, ghi CHANGELOG, đồng bộ bằng `dong-bo-skill-mobile.ps1`, báo người dùng một dòng. Không đổi luật cứng, không đổi tên token.
+
+Việc cho gói / app: không.
 
 ## 2.4.3 — 2026-11-29
 

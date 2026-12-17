@@ -24,10 +24,13 @@ Bậc thứ hai trong thứ tự áp dụng (`~/.claude/skills/uiux-app-mobile/n
 | D12 | Màu theo nghĩa: mực = đang chọn, xanh = hành động, xám = phụ; chip lọc "viên mực đặc" | Toàn app | 26/11/2026 | Người dùng | Không (mặc định lõi #1) |
 | D13 | Bong bóng bo 19, đuôi 5 (cuối cụm) / 6 (giữa cụm) | Hội thoại | 26/11/2026 (chú thích trong `MessageBubble`) | Người dùng | Không (trong `radius-bubble` 18–20 / đuôi 4–6, #36) |
 | D14 | Tiền đủ số `12.500.000`; không lặp tên màn; gợi ý ngầm | Màn tài chính / số liệu | 02/11/2026 | Người dùng | Không |
-| D15 | Nút + "Cobalt 3D": lõi gradient #4B8BFF → #2563EB → #1D4ED8 (chéo trên-trái → dưới-phải), viền sáng 1.5, vệt sáng đỉnh, bóng xanh loang + bóng tối sát; dấu + trắng; tương phản cao: nền đặc viền màu chính. Thay "bóng xám mảnh" (26/11) | Nút + (`OmniLiquidFab`) | 27/11/2026 (PR #125, người dùng merge) | Người dùng | Ngoại lệ có tên: gradient + bóng màu chỉ ở nút + |
+| D15 | Nút + "Kính": nền trắng 72% + nhoè 8 (Sáng và Tối cùng một mặt, theo code), viền sáng mảnh trong, bóng xám mềm; dấu + màu hành động (xanh). Thay "Cobalt 3D" (27/11) — gradient + quầng xanh nổi quá trên nền đen | Nút + (`OmniLiquidFab`) | 14/12/2026 (chọn C trên artifact Đàn cơ app) | Người dùng | Kính trên nút nổi: thuộc "lớp nổi" của lõi; tương phản cao: nền đặc + viền màu chính |
 | D16 | Sheet đang nhập mà đóng: sheet dài (nhiều trường, có tệp / tiền) tự lưu nháp + toast "Đã lưu nháp", mở lại "Tiếp tục nháp · giờ" / "Bỏ nháp"; sheet ngắn nảy lại + hỏi trong sheet "Xoá nháp · Lưu nháp · Tiếp tục sửa"; sheet trống đóng ngay | Mọi sheet có ô nhập | 27/11/2026 | Người dùng | — (theo lõi 16-mau §2) |
 | D17 | Nháp giữ 7 ngày, một nháp mỗi loại sheet, chỉ lưu trên máy | Nháp sheet | 27/11/2026 | Người dùng | — |
 | D18 | Tiêu đề sheet canh giữa; ✕ / Huỷ trái; Xong / Lưu phải khi sheet không có nút đáy | Mọi sheet | 27/11/2026 | Người dùng | Gói cũ: tiêu đề trái, ✕ phải |
+| D19 | Ngăn menu ứng dụng MỘT CỘT: mọi trang hiện sẵn, nhóm web thành tiêu đề (luôn mở, không thu gọn); ô "Tìm trong <ứng dụng>" khi trên 12 mục; đầu ngăn "<ứng dụng> ⇅" mở menu neo đổi ứng dụng (+ Tất cả ứng dụng); không "Gần đây" trong ngăn; Nhắn tin ghim đáy. Thay ngăn hai cột 05/12 | Ngăn menu (`AppDrawerPanel`) | 09/12/2026 (artifact `docs/superpowers/specs/menu-mot-cot/`) | Người dùng | Không |
+| D20 | Bảng Kanban (kế hoạch): ảnh bìa dự án làm nền (chưa có → màu dự án), cột 300 lướt ngang hé cột kế, giữ thẻ để kéo; giữ-thả tại chỗ = menu nhanh; không hàng lọc đầu màn, thao tác gom vào ⋮; **⋮ không dồn vào header cạnh chuông — đặt dòng riêng ngay dưới header** | Bảng kế hoạch (`PlanBoardPage`, Đàn cơ) | 09/12/2026 (artifact 3aMB3Rhjq6MVEyFx7jGxq7, app PR #232) | Người dùng | Thay "một nhóm mỗi lúc + Chuyển sang" (VIEC-1) và hàng lọc gọn 09/12 trên bảng |
+| D21 | **Header sạch**: thanh trên chỉ ‹ + tên (màn gốc thêm chuông + tài khoản). Thao tác của một khối ở đầu khối đó (`OmniTotalCard.more`, `OmniGroupSection.trailingTitle`, `WorkBigHeader.more`); thao tác của cả màn là icon trơn cuối hàng ngay dưới header (`OmniRowActions.trail`, `OmniPillFilter.trailing`, `OmniActionRow`) hoặc cạnh ô tìm (`besideSearch`, cả màn con); Lưu của form = nút đặc full ngang ở đáy (`OmniBottomDock`). Lọc tối đa 2 hàng (lõi 16-mau §6 mục 10). Giữ nguyên: chọn nhiều (Chọn tất cả / Bỏ chọn), đầu hội thoại (ⓘ, gọi), ✕ chi tiết việc, Nhắn tin cạnh chuông ở Ứng dụng. Có bài kiểm `test/architecture/header_sach_test.dart` | Mọi màn (`OmniAppBar` / `OmniTopBar`) | 09/12/2026 (artifact 1zezcFKyQnKTmjWJQf1dL3) | Người dùng | Thay "màn con có ô tìm giữ nút ở hàng trên" và D20 phần "⋮ dòng riêng" thành luật chung |
 
 Không phải quyết định đã duyệt: ô tìm "Biến hình" (agent tự chọn 26/11, người dùng chưa chọn kiểu) — đổi được.
 
@@ -148,7 +151,7 @@ Cỡ chữ mới → thêm vào `OmniType`. `type_scale_test.dart` chặn `fontS
 | Phần | Số đo |
 |---|---|
 | Thanh tab | viên kính cao 66, cách đáy max(vùng an toàn, 12), lề 16; 5 mục; chưa chọn icon nét xám + nhãn 500; chọn icon đặc + nhãn `onSurface` 600; không viên nền; nhấn giữ = sửa thanh tab |
-| Nút + | 52, dấu + Lucide 500 (mọi màn chung dấu +), phải 20, khe 20 trên thanh tab; Cobalt 3D (D15): kit `--fab-core` / `--fab-rim` / `--fab-spec` / `--a-shadow-fab` |
+| Nút + | 52, dấu + Lucide 500 (mọi màn chung dấu +), phải 20, khe 20 trên thanh tab; Kính (D15, 14/12): lớp `.p .fab`, biến `--fab-bg/-edge/-ink` sinh từ code; không vẽ nút + xanh đặc |
 | Hàng đầu màn gốc | cao 48: tên màn trái · chuông 44 phải (chấm đỏ) |
 | Thanh màn con | 44: ‹ xanh trơn · tiêu đề 17 giữa · cột phải 44 |
 | Ô tìm · thanh chọn | 38 bo 10 nền `fill` · rãnh 34 bo 10, núm bo 8 |

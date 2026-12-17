@@ -25,7 +25,7 @@ $can = @('mau-tho Bad.tsx:5', 'tw-mau-tuy-y Bad.tsx:6', 'tw-co-tuy-y Bad.tsx:7',
   'tw-mau-bang Bad.tsx:10', 'transition-all Bad.tsx:11', 'outline-none Bad.tsx:12', 'mau-tho styles.css:19',
   'chu-alpha Alpha.tsx:4', 'chu-alpha Alpha.tsx:5', 'chu-alpha phong.css:10', 'phong-khong-tai phong.css:7',
   'forced-color-none Modern.css:2', 'oklch-neutral-mix Modern.css:3', 'break-all Modern.css:4', 'reduced-motion-001ms Modern.css:6',
-  'viewport-khoa-zoom Modern.html:4') | Sort-Object
+  'viewport-khoa-zoom Modern.html:4', 'intent-pha-huy Bad.tsx:13') | Sort-Object
 foreach ($c in $can) { Test-Ca "bắt: $c" ($thay -contains $c) }
 $thua = @($thay | Where-Object { $can -notcontains $_ })
 Test-Ca 'không báo nhầm (Ok.tsx, BrandMark.tsx, khai báo token, outline có :focus-visible, @media print, text-sm/6, disabled:opacity, phông tải, oklab mix, forced-color-ok, code break-all)' ($thua.Count -eq 0) ($thua -join '; ')

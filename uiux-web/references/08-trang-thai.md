@@ -22,6 +22,7 @@ Mỗi vùng tự tải (bảng, khối dashboard, panel, biểu đồ, danh sác
 | Không hiện "trống" khi dữ liệu còn đang tải; không hiện "0" khi chưa biết | — | [chung] | Sàn | NN/g empty states · B (sai số liệu) |
 | Số đếm, tổng theo đúng bộ lọc / phạm vi đang áp, tính lại mỗi lần đổi | — | [app] | Sàn | E (sai số liệu) |
 | Trạng thái vùng giữ khi chuyển tab trình duyệt / quay lại; bộ lọc, trang, cuộn giữ trong URL | — | [app] | Chuẩn | Baymard · B |
+| **Không để sót UI scaffolding / debug**: checkbox thử nghiệm, toggle debug, hàng "test" chỉ đặt sau cờ build hoặc tham số riêng, không xuất hiện trên màn sản phẩm | 0 | [chung] | Chuẩn | XIAS · C |
 
 ## 2. Thời gian chờ (qđ 23)
 
@@ -69,7 +70,7 @@ Mỗi loại: câu nói cái gì trống + vì sao, **một** hành động. Hì
 | Mỗi trạng thái trống có đúng một hành động chính; không ngõ cụt | 1 | [chung] | Chuẩn | Carbon, NN/g · D |
 | Không khớp lọc: giữ thanh lọc + chip để gỡ; không ẩn công cụ lọc | — | [app] | Chuẩn | NN/g · B |
 | Biểu đồ trống vẫn vẽ trục với đường 0 / cột trống cho kỳ không có số, kèm câu ngắn | — | [app] | Chuẩn | E |
-| Lần đầu cả màn trống: giữ khung trang, đặt hành động đầu tiên đúng chỗ dữ liệu sẽ hiện; thiết lập nhiều bước ghi tiến độ thật | — | [app] | Hoàn thiện | E |
+| Lần đầu cả màn trống: giữ khung trang, đặt hành động đầu tiên đúng chỗ dữ liệu sẽ hiện; **làm chủ khung nhìn** (căn giữa hoặc lấp nhịp không gian có chủ đích, không để khối nhỏ dính sát header với khoảng trắng lớn bên dưới trông như trang lỗi chưa tải xong); thiết lập nhiều bước ghi tiến độ thật | — | [app] | Hoàn thiện | E; XIAS · C |
 
 ## 5. Lỗi
 

@@ -39,6 +39,7 @@ Bốn nghĩa (qđ 12): **màu nhấn = bấm được** · **đỏ = cần chú 
 | Một họ xám (ấm hoặc lạnh hoặc trung tính), không trộn | 1 | [chung] | Chuẩn | Refactoring UI · E |
 | Không chữ xám trên nền màu: dùng `-ink` cùng sắc với nền | — | [chung] | Chuẩn | Refactoring UI · E |
 | Không gradient tím–xanh / cầu vồng / chữ gradient ở [app]; [mkt] chỉ gradient một sắc tông thấp (→ 14) | — | [chung] | Chuẩn | qđ 27 |
+| **Token theo ý định (Token by Intent)**: hành động phá huỷ (Xoá, Gỡ, Thu hồi, Huỷ gói) dùng vai `danger` (hoặc trung tính ghost/outline), cấm tô `action` (`primary`) và phải nhất quán cùng vai `danger` từ nút kích tới hộp thoại xác nhận; hành động khẳng định chính cấm tô `danger` | — | [chung] | Chuẩn | XIAS Token by Intent · C |
 
 ## 2. Ngân sách màu [app] · chiến lược màu [mkt]
 
@@ -118,6 +119,7 @@ WCAG 2 là thước bắt buộc ở **mọi theme**; APCA chỉ kiểm phụ (n
 | `ink-muted` ≥ 4.5:1 trên **mọi** nền nó đứng: `bg`, `surface-1..3` (shadcn `card`, `popover`), `fill` (`muted`), `surface-1-hover`, `selected`, mọi `*-tint`. Gói đổi một nền → đo lại mọi cặp bằng `do-tuong-phan.mjs` (thử thật 27/11: omni-flow `--muted-foreground` 4.1–4.3:1 trên nền sáng — chữ phụ là chỗ trượt AA hay gặp nhất) | 4.5:1 | [chung] | Sàn | WCAG 1.4.3 · A |
 | **Không alpha trên chữ**: không `text-ink-muted/80`, `text-foreground/60`, `opacity` < 1 trên phần tử chứa chữ, màu chữ `rgba` / `oklch(… / a)`. Cần chữ nhạt hơn → dùng token khác đã đo; nền đổi thì tỉ lệ của chữ alpha đổi theo, không script token nào thấy (`kiem-token` báo `chu-alpha`; `chup-do` đo màu đã trộn). Miễn: `ink-disabled` / control vô hiệu, chữ đang chuyển động mờ dần (07) | 0 | [chung] | Sàn | WCAG 1.4.3 · A |
 | Dùng antd: đè `colorBorder` (1.41:1), `colorTextTertiary` (3.36:1), seed `colorPrimary` < 4.5:1 | 3 / 4.5 | [chung] | Sàn | WCAG 1.4.3, 1.4.11 · A; phụ lục §5 |
+| **Đo tương phản theo trạng thái (State-Aware WCAG)**: kiểm tương phản không chỉ ở trạng thái nghỉ mà cả **hover** và **focus** ở cả Sáng lẫn Tối (tránh lỗi nút phụ đạt lúc nghỉ nhưng trượt AA khi hover) | 4.5:1 / 3:1 | [chung] | Sàn | WCAG 1.4.3, 1.4.11 · A; XIAS `verify_states` · C |
 
 Kiểm: `scripts/do-tuong-phan.mjs <token.md | DESIGN.md | file.css>` đo mọi cặp theo bảng trên ở cả 4 theme (Sáng · Tối · Sáng-hc · Tối-hc), gợi ý L mới khi trượt, exit 1 nếu còn cặp trượt; `scripts/kiem-token.cjs` bắt hex thô. Cách tính của script khớp màu Chrome vẽ (172 giá trị, lệch ≤ 1/255 — đo 27/11). Mỗi token ghi tỉ lệ đã đạt trong mô tả (`token.md`).
 
@@ -232,6 +234,17 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 | `forced-colors: active`: không tắt bằng `forced-color-adjust: none` cho nội dung; chỉnh nhỏ bằng từ khoá hệ thống (`CanvasText`, `ButtonText`, `LinkText`, `Highlight`) | — | [chung] | Sàn | MDN forced-colors · C; WCAG 1.4.11 · A |
 | Thành phần nhận diện bằng bóng / nền có `border: 1px solid transparent`; icon `currentColor` (→ 17); focus bằng `outline` (→ 09); không dựa vào `box-shadow` / `background-image` / `border-image` đơn độc cho viền, focus hay vạch tab đang chọn | — | [chung] | Chuẩn | MDN forced-colors · C; modern-web-guidance · C |
 
+## 8c. Vật liệu kính (Liquid Glass) và fallback
+
+Áp dụng khi sản phẩm hoặc gói thương hiệu có dùng kính mờ / `backdrop-filter` (mặc định lõi [app] vẫn ưu tiên bề mặt đặc).
+
+- **Mô hình 2 lớp** (HIG Materials 2025–2026 · C): lớp **Nội dung** (văn bản, danh sách, thẻ, bảng, media) luôn dùng bề mặt đặc hoặc vật liệu tiêu chuẩn; lớp **Chức năng nổi** (thanh điều hướng, toolbar, sidebar nổi, popover, sheet) mới được dùng kính. Ngoại lệ duy nhất ở lớp nội dung: control tương tác thoáng qua chỉ trong lúc đang kéo/chạm (vd núm slider/toggle).
+- **2 biến thể**:
+  - **Regular** (gợi ý mờ 20–40px, nền 60–80%, bão hoà 1.2–1.5×): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar hoặc nền phức tạp.
+  - **Clear** (gợi ý mờ 8–16px, nền 20–40%): **chỉ** dùng trên ảnh / video / bản đồ giàu hình ảnh; khi nền dưới sáng, cân nhắc thêm lớp làm tối (`dimming layer`) ~35% đen (HIG · C).
+- **Kỷ luật kính**: cấm xếp kính chồng kính (`backdrop-filter` lồng nhau); không sơn nền đặc che hiệu ứng mép cuộn dưới thanh kính; chữ & icon trên kính mặc định đơn sắc tự đảo theo độ sáng nền (kiểm cả vị trí nghỉ đầu trang); muốn nhấn hành động chính trên kính thì tô **nền nút** (≤ 1–2 nút), không tô màu chữ/icon hàng loạt.
+- **Fallback trợ năng & bẫy trình duyệt**: `prefers-contrast: more` → nền đặc + viền rõ; `prefers-reduced-motion` → tắt hiệu ứng biến hình/khúc xạ; **bẫy**: `prefers-reduced-transparency` chỉ có trên Chromium (chạy ở Chrome/Electron và Tauri Windows, **không** chạy trên Safari/WebKit/Tauri macOS–Linux → luôn gắn fallback theo `prefers-contrast: more` hoặc đọc cờ OS native).
+
 ## 9. Bo góc · độ cao · z-index
 
 **Bo góc** — giá trị là quyết định gói; lõi chỉ quy cách dùng.
@@ -292,3 +305,4 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 - Thành phần không hex / primitive; hover là hậu tố; theme chỉ đè semantic.
 - Tối: suy ra (nền ~tông 6, lớp cao sáng hơn, chữ không trắng tinh, bóng → viền).
 - `color-scheme` + script chống nháy; mặc định theo hệ thống, có lựa chọn. 4 bậc bo, 3 bậc bóng đi cặp với bề mặt, z-index từ thang 1000–1500.
+- Kính mờ (nếu gói dùng): chỉ ở lớp chức năng nổi (Regular cho chữ/điều hướng, Clear chỉ trên media); cấm xếp kính chồng kính và luôn có fallback đặc khi `prefers-contrast: more`.

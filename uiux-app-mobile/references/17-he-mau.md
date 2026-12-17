@@ -69,6 +69,8 @@ Sàn = WCAG (chương 08). Chuẩn = đích M3 `ContrastCurve` mức 0 + HIG ("s
 | Không thêm bậc chữ dưới `muted` | Kiểu `tertiaryLabel`, placeholder nhạt: dưới 4.5:1 → không dùng cho chữ cần đọc. `secondaryLabel` iOS (rgba 60,60,67 / .6 trên trắng ≈ 3.4:1 — giá trị UIKit bản trước, chưa kiểm bản hiện hành): đo trước khi gán cho `muted` | WCAG 1.4.3 · A |
 | Chữ nhỏ ≤ 13pt dùng màu tự chọn | Nhắm 7:1 (HIG), sàn 4.5:1 | HIG Dark Mode · C |
 | Ghi tỉ lệ đạt cạnh token | Mỗi dòng `token.md` ghi tỉ lệ ở cả Sáng / Tối / hc; `scripts/do-tuong-phan.py` đo lại khi gói đổi | chương 13 |
+| Tách 3 vai accent kiểu iOS | `systemBlue` (`#007AFF`) chỉ đạt 4.02:1 với chữ trắng → tách focus/icon (`accent`), nền nút chữ trắng ≥ 4.5:1 (`accent-fill`), chữ nhấn trên nền sáng ≥ 4.5:1 (`accent-text`) | `apple-design-skill` · C |
+| Trộn alpha trước khi tính tương phản | Với nhãn bán trong suốt trên nền mờ/nhiều lớp, trộn alpha từng lớp từ trong ra ngoài (`a × fg + (1 − a) × bg`) xuống nền đặc rồi mới tính độ chói WCAG | WCAG 1.4.3 · A |
 
 ## 4. Tăng tương phản — bốn giá trị mỗi màu
 

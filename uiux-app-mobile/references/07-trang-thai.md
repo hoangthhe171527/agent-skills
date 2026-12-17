@@ -8,7 +8,7 @@ Màn đẹp ở trạng thái "có dữ liệu" mới chỉ là một phần nă
 |---|---|---|
 | Đang tải lần đầu | Khung xương đúng hình khối thật (khối tổng + 4–6 dòng) | Vòng quay giữa màn trắng |
 | Có dữ liệu | Khuôn màn | — |
-| Trống thật | Ô icon 56–64 nền `fill` + icon `muted` + 1 câu + nút tạo | Đoạn giải thích tính năng, hình minh hoạ chiếm nửa màn, câu hướng dẫn cử chỉ ("Kéo xuống để làm mới"), ô icon màu nhấn |
+| Trống thật | Ô icon 56–64 nền `fill` + icon `muted` + 1 câu + nút tạo (làm chủ khung nhìn, không dính đỉnh) | Đoạn giải thích, hình lớn, hướng dẫn cử chỉ, ô icon màu nhấn, UI debug sót |
 | Trống do lọc / tìm | 1 câu + nút chữ "Bỏ lọc" | Icon lớn (người dùng không cần được an ủi) |
 | Lỗi | Câu nói chuyện gì + cách sửa + "Thử lại"; giữ dữ liệu cũ nếu có | Màn trắng, mã lỗi thô |
 
@@ -20,7 +20,7 @@ Việc dở dang: mở lại app hiện lối "Tiếp tục …" (bài đang h�
 
 | Thao tác | Phản hồi |
 |---|---|
-| Đang gửi | Vòng nhỏ trong nút, khoá nút (chống gửi trùng), nhãn được đổi ("Đang gửi…"); không khoá cả màn |
+| Đang gửi | Vòng nhỏ trong nút giữ nguyên độ đậm (không mờ kiểu khoá), khoá nút chống gửi trùng, nhãn đổi ("Đang gửi…"); không khoá màn |
 | Thành công, kết quả trước mắt | Không toast; chính kết quả là phản hồi |
 | Thành công, kết quả ở chỗ khác | Toast "Đã gửi báo giá cho Phạm Minh Đức" + "Xem" |
 | Hệ quả thấp: xoá / lưu trữ / ẩn một mục | Làm ngay + toast "Đã xoá" + "Hoàn tác" (ở lại đến khi bấm / đóng / rời màn) — không hỏi trước |

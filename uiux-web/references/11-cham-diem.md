@@ -25,6 +25,18 @@ Bộ tiêu chí, thang nghiêm trọng, cách tính điểm, ba lượt rà đ�
 
 Bổ sung heuristic riêng ngành: theo `nganh/<slug>.md` (NN/g cho phép thêm).
 
+### 1b. Nguyên lý lọc gốc & Phép thử di sản HIG (phân xử xung đột)
+
+Dùng làm bộ lọc đầu tiên khi màn "thấy sai" hoặc hai luật kéo ngược nhau:
+
+- **8 nguyên lý Apple HIG 2026**: Mục đích (*Purpose*) · Quyền chủ động (*Agency*) · Trách nhiệm (*Responsibility*) · Quen thuộc (*Familiarity*) · Linh hoạt (*Flexibility*) · Đơn giản (*Simplicity*) · Tinh xảo (*Craft*) · Hứng khởi (*Delight* — cảnh báo của Apple: *đừng nhầm Delight với trang trí*).
+- **5 phép thử di sản HIG**:
+  1. *4 câu hỏi Nhất quán*: chuẩn nền tảng? nhất quán nội bộ (tên, icon, vị trí, hành vi)? nhất quán bản cũ? khớp kỳ vọng người dùng? (lệch câu 4 thường nặng nhất).
+  2. *Tính ổn định cảm nhận ("Làm mờ, đừng giấu")*: lệnh tạm không khả dụng (khác với "không có quyền vai trò" → ẩn ở `16 §11`) giữ nguyên vị trí ở menu/toolbar để bố cục không nhảy; riêng **tab điều hướng không bao giờ bị ẩn hoặc xám im lặng** (giữ tab + giải thích trong màn).
+  3. *Phi chế độ (Modelessness)*: tránh khoá người dùng vào mode đổi nghĩa cùng một thao tác; chế độ hợp lệ (đang sửa, chọn nhiều, công cụ vẽ) phải có chỉ báo ngay cạnh đối tượng + lối thoát 1 bước.
+  4. *Cảnh báo nhiều = lỗi thiết kế, không phải lỗi chữ*: đếm số hộp thoại xác nhận/cảnh báo; hộp thoại chắn thao tác đảo được → thay bằng Hoàn tác / mặc định an toàn.
+  5. *Giải pháp 80% & Đổi công lấy ích*: tối ưu mặc định cho 80% nhu cầu chính; mỗi trường bắt nhập phải đổi lại giá trị thấy ngay (ưu tiên chọn hơn gõ, đọc từ hệ thống hơn hỏi lại).
+
 ## 2. Thang nghiêm trọng 0–4
 
 Xét **4 yếu tố** (NN/g): tần suất · tác động (vượt qua dễ hay khó) · lặp lại (né được không, hay gặp mãi) · ảnh hưởng niềm tin / thị trường.
@@ -120,7 +132,7 @@ Gói giao kèm **nội dung** cần thiết (đoạn report máy cần cho lăng
 | Theme | Sáng và Tối (nếu sản phẩm có Tối) |
 | Trạng thái | Có dữ liệu · đang tải · trống · lỗi · không quyền (→ 08). Trang đang chạy: giả lập bằng `chup-do --trang-thai tai\|trong\|loi\|khong-quyen --api "<mẫu URL API của trang>"` (chặn request qua CDP, không sửa code) |
 | Hợp lệ | Chụp từ bản đang chạy đúng commit / thời điểm ghi kèm; không cắt mất phần; ảnh và phông đã tải xong; không lớp phủ dev / overlay công cụ; **không phải trang đăng nhập** (`chup-do` FAIL `anh-khong-hop-le`), **không phải khung xương** (`chua-xong-tai`); trang app shell có ảnh các màn cuộn **trong** khung chính (`-page-NN`) |
-| Tương tác | [app]: ảnh focus bàn phím trên ít nhất một form + một bảng (`ban-phim` → `focus-NN.jpg`); ảnh menu / lớp phủ đang mở |
+| Tương tác | [app]: ảnh focus bàn phím trên ít nhất một form + một bảng (`ban-phim` → `focus-NN.jpg`); ảnh menu / lớp phủ đang mở; **Sự thật tương tác (Interactive Truth)**: bấm thật mọi control có hợp đồng trạng thái (`aria-expanded`, `aria-pressed`, `aria-checked`, `aria-selected`, `aria-sort`, `role="tab\|switch"`), xác nhận không mắc lỗi *Hợp đồng trạng thái chết* (bấm không đổi gì trong DOM/thuộc tính/focus) hoặc *Trạng thái vô hình* (chỉ lật `aria-*`, hiển thị thị giác giống hệt nhau) |
 
 Thiếu thì kết luận là **chụp lại**, không chấm bù bằng đọc code. Phán xét về phân cấp, mật độ, độ rõ cần ảnh render; đọc source không đủ. Không giả lập được trạng thái (API không chặn được, trang không có vùng dữ liệu riêng) → chấm phần có ảnh, dòng đầu ghi **GIẢM CẤP: thiếu ảnh <trạng thái>**, các tiêu chí H1 / H9 / X3 ghi "chưa kiểm", không báo đạt. Thiếu ảnh **lớp phủ đang mở** (menu, dialog, ô sửa tại chỗ đang mở) xử lý cùng cách: chấm phần có, ghi GIẢM CẤP + H3 / H9 / lượt C phần lớp phủ "chưa kiểm" (thử thật 27/11: hai lượt hiểu khác nhau chỗ này). Ảnh chụp lúc đang tải (khung xương, số đếm "0") chỉ dùng làm bằng chứng trạng thái **tải**, không dùng cho trạng thái có dữ liệu.
 
@@ -151,6 +163,10 @@ Sai → lỗi X1, thường mức 2; tiêu điểm rơi vào thứ trang trí �
 
 Máy bắt mà mắt sót → thêm vào danh sách. Báo nhầm có bằng chứng → bỏ, ghi một dòng lý do. Máy không thay được lượt C (nghe tên / vai trò / trạng thái bằng trình đọc màn hình thật).
 
+**Kỷ luật bằng chứng đo:**
+- Phân tách rõ mã thoát của script đo: `0` (đã đo & đạt) · `1` (phát hiện lỗi) · **`2` (không đo được do thiếu Chrome / sai môi trường — tuyệt đối không coi là đạt)**.
+- Mọi chỉnh sửa file sau thời điểm đo (dù 1 dòng) làm hết hạn kết quả đo cũ — phải chạy lại trước khi báo đạt (đối chiếu hash file hoặc thời điểm commit/lưu).
+
 ## 7. Khung báo cáo
 
 **Cổng 3 bằng chứng.** Một phát hiện chỉ được giữ khi đủ:
@@ -164,12 +180,20 @@ Rồi chạy **vòng phản biện**: mở lại nguồn, xoá phát hiện khi 
 <GIẢM CẤP nếu có> Kết luận: GIAO | SỬA | LÀM LẠI | CHỤP LẠI
 Cổng: ĐẠT | SỬA | CHẶN · Q 72 (14/14 tiêu chí) · 0×4 · 2×3 (Sàn 2) · 3×2 · 4×1 · lượt A/B/C · máy: do-tinh, kiem-token
 d: H1 4 · H2 4 · H3 4 · H4 2,5 · H5 4 · H6 4 · H7 4 · H8 2,5 · H9 4 · H10 4 · X1 4 · X2 0,5 · X3 4 · X4 4 (×2)
+Luận điểm màn hình: <1 câu: việc duy nhất của màn + điểm nhận diện / sự tĩnh lặng chính xác>
+Điểm tốt cần giữ: <mẫu tốt cụ thể để vòng sửa sau không phá>
 Hiệu năng cảm nhận: <Chưa đo + đầu mối tĩnh (list chưa ảo hoá, ảnh nặng…), hoặc kết quả đo thật>
 Chưa kiểm: <liệt kê mọi mục chưa chạy — không bao giờ coi là đạt>
 Sửa trước: <một dòng>
 
 | # | Mã | Vị trí | Mức · P | Sàn | Tần suất | Hợp đồng | Runtime | Sửa |
 ```
+
+**Kỷ luật viết báo cáo:**
+- **Số đo, không tính từ**: "12px `#AAAAAA` trên trắng, 2.3:1 < 4.5:1" thay vì "khó đọc".
+- **Ghi rõ hạng nguồn số liệu**: Chuẩn gốc / Tính toán / Đề xuất / Giới hạn bằng chứng (vd không ước đoán tương phản từ JPEG — ghi là giới hạn thay vì bịa lỗi).
+- **Nêu rõ đánh đổi** khi chuẩn UI đụng nhu cầu kinh doanh rồi mới đề xuất hướng chọn.
+- **Không chấm thừa & không làm phẳng cá tính**: màn đạt thì báo cáo ngắn; chuẩn giữ tính dùng được, không biến mọi sản phẩm thành khuôn giống nhau.
 
 GIAO chỉ khi cổng ĐẠT **và** Q ≥ 80; cổng ĐẠT nhưng Q < 80 → SỬA (nhiều lỗi nhẹ cộng lại); cổng CHẶN → không giao.
 

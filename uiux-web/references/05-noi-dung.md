@@ -98,6 +98,7 @@ Danh sách theo snapshot qđ 2; phông mới vẫn phải qua cổng. Chọn ph�
 | Kiểm cả trọng lượng đậm nhất đang dùng (dấu lệch hay xuất hiện ở Black / ExtraBold) | — | [chung] | Chuẩn | vietnamesetypography · E |
 | "Phông quá phổ biến" chỉ là gu [mkt], không phải lỗi | — | [mkt] | Hoàn thiện | qđ 2 |
 | `font-display: swap`, subset qua `unicode-range`, preload woff2 phông thân (→ 10 §3); dùng `font-size-adjust: from-font` (Baseline Newly Available) để giữ chiều cao chữ ổn định khi đổi phông dự phòng hoặc trộn 2 phông | — | [chung] | Chuẩn (`swap`) · Hoàn thiện (`font-size-adjust`) | web.dev · C; CSS Fonts 5 · C |
+| Không nhúng file phông hệ thống của Apple (SF Pro / New York) lên web — dùng system font stack hoặc phông có giấy phép web + subset `vietnamese` | — | [chung] | Chuẩn | HIG Typography · C |
 | **Phông đầu `font-family` phải được tải**: có `@font-face` / `<link>` thật, không để máy tự thay (trang khác nhau giữa máy có cài và máy không cài — đo dấu, line-height, độ rộng trên phông khác phông đang hiện). Phông không tải → bỏ khỏi stack. Kiểm: `chup-do` cờ `font-fallback`; `kiem-token` cờ `phong-khong-tai` (CSS khai báo họ phông không có `@font-face` / `@import` / `<link>` nào) | — | [chung] | Chuẩn (Sàn khi phông đang hiện thiếu subset `vietnamese`) | thử thật 27/11: omni-flow khai báo Be Vietnam Pro, hiện Inter Variable |
 
 ## 5. Chữ số
@@ -130,11 +131,13 @@ Danh sách theo snapshot qđ 2; phông mới vẫn phải qua cổng. Chọn ph�
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
 | Nhãn nút = động từ + đối tượng ("Tạo đơn", "Gửi lời mời", "Xoá 3 đơn") | — | [chung] | Chuẩn | NN/g + Polaris + Atlassian · D |
+| Nhất quán động từ xuyên luồng: nút và kết quả giữ cùng một động từ ("Xuất bản" → "Đã xuất bản", không bấm "Xuất bản" rồi báo "Đã lưu") | — | [chung] | Chuẩn | HIG Writing · C |
+| Không trộn kiểu viết hoa trong cùng một màn: giữ nhất quán viết hoa đầu câu cho tiếng Việt (hoặc một quy ước duy nhất với bản tiếng Anh, không trộn câu với Title Case trên cùng thanh/nhóm) | — | [chung] | Chuẩn | HIG Writing · C |
 | Không "OK", "Xác nhận", "Có / Không" khi gọi được việc cụ thể | — | [chung] | Chuẩn | NN/g · B |
 | Tiêu đề hộp thoại là cụm động từ khớp nút chính ("Xoá đơn này?" → "Xoá đơn") | — | [chung] | Chuẩn | qđ 20 |
 | Nút bộ lọc nói kết quả khi biết trước ("Xem 24 kết quả") | — | [app] | Hoàn thiện | E |
 | Liên kết có chữ mang nghĩa khi đứng một mình; cấm "bấm vào đây", "xem thêm" trơn | — | [chung] | Sàn | WCAG 2.4.4 · A |
-| Thông báo lỗi đủ 3 phần: **cái gì sai · ở đâu · làm gì để sửa** | 3 phần | [chung] | Chuẩn | NN/g error messages · B; WCAG 3.3.3 |
+| Thông báo lỗi đủ 3 phần: **cái gì sai · ở đâu · làm gì để sửa**; nói thẳng, không xin lỗi sáo ("Rất tiếc…", "Xin lỗi…") | 3 phần | [chung] | Chuẩn | NN/g error messages · B; HIG Writing · C; WCAG 3.3.3 |
 | Lỗi nhập có gợi ý sửa khi biết cách sửa | — | [chung] | Sàn | WCAG 3.3.3 · A |
 | Không mã kỹ thuật làm nội dung chính ("ERR_500", "null", "Invalid input"); mã hỗ trợ (nếu cần) để dòng phụ nhỏ | — | [chung] | Chuẩn | NN/g · B |
 | Không đổ lỗi, không đùa, không "Oops"; không "không hợp lệ" trơn | — | [chung] | Chuẩn | NN/g · B |

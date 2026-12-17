@@ -9,6 +9,7 @@ export function Ok() {
       <p style={{ color: "hsl(var(--primary))" }}>hsl(var(--x)) hợp lệ</p>
       <div className="grid-cols-[minmax(0,1fr)_auto] aria-[invalid=true]:border-destructive">lưới + aria</div>
       {/* <p className="text-[13px]">trong chú thích JSX: bỏ qua</p> */}
+      <Button variant="destructive">Xoá đơn</Button>
     </div>
   );
 }

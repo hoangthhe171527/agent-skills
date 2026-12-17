@@ -45,7 +45,7 @@ Giá trị ở `token.md` § Chữ. Đây là cách dùng.
 | "Xoá đơn" (đỏ) + "Huỷ" | "Có" / "Không" |
 | "Thử lại" | "Lỗi! Bấm để thử lại" |
 
-"Tiếp tục" chỉ dùng ở: onboarding nhiều bước giống nhau (không bước nào có việc riêng để gọi tên); nút của màn mồi xin quyền (luật store: nút mở hộp thoại hệ thống, chương 02 §14); màn chen giữa chỉ có một lối đi tiếp (ăn mừng, chúc mừng mốc). "Tiếp tục nháp", "Tiếp tục sửa" là việc cụ thể (quay lại việc dở), không thuộc luật này.
+"Tiếp tục" chỉ dùng ở: onboarding nhiều bước giống nhau (không bước nào có việc riêng để gọi tên); nút của màn mồi xin quyền (luật store: nút mở hộp thoại hệ thống, chương 02 §14); màn chen giữa chỉ có một lối đi tiếp (ăn mừng, chúc mừng mốc). "Tiếp tục nháp", "Tiếp tục sửa" là việc cụ thể (quay lại việc dở), không thuộc luật này. Giữ **nhất quán động từ xuyên luồng** ("Xuất bản" → "Đã xuất bản") và **không trộn kiểu viết hoa** trong cùng một màn.
 
 ## Số, tiền, đơn vị
 
@@ -77,7 +77,7 @@ Luôn theo múi giờ người xem; hiển thị múi giờ khi người dùng �
 
 - **Trống:** một câu nói điều gì sẽ ở đây + một nút để tạo cái đầu tiên. "Chưa có khoản chi tháng này" · "Thêm khoản chi".
 - **Trống do lọc:** "Không có đơn khớp bộ lọc" · "Bỏ lọc".
-- **Lỗi:** chuyện gì + làm gì. "Không tải được đơn hàng. Kiểm tra mạng rồi thử lại." · "Thử lại". Không mã lỗi thô, không "Đã có lỗi xảy ra".
+- **Lỗi:** chuyện gì + làm gì, nói thẳng, không xin lỗi sáo ("Rất tiếc…"). "Không tải được đơn hàng. Kiểm tra mạng rồi thử lại." · "Thử lại". Không mã lỗi thô, không "Đã có lỗi xảy ra".
 - **Xác nhận** (hệ quả vừa / cao): tiêu đề là câu hỏi nêu đối tượng, thân là hệ quả cụ thể + số tiền: "Xoá vĩnh viễn khoản này?" · "Khoản 3.200.000đ trong thùng rác sẽ mất hẳn, không khôi phục được." Không "Bạn chắc chứ?", không "Cảnh báo!". Hệ quả thấp (xoá thường, hoàn tác được) → không hỏi, toast "Hoàn tác". Mức hệ quả: `16-mau.md` §1.
 - **Hoàn tác** ghi rõ việc khi có chỗ: "Hoàn tác xoá đơn".
 - **Thành công:** không báo nếu kết quả đã hiện trước mắt; báo bằng toast khi kết quả ở chỗ khác, kèm "Hoàn tác" nếu được. Luồng ≥ 3 bước (thanh toán, onboarding, nộp hồ sơ) kết bằng màn xong có tóm tắt + bước tiếp theo, không kết bằng toast.

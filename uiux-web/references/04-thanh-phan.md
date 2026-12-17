@@ -17,7 +17,7 @@ Luật chung cho mọi thành phần web + bảng tóm chọn thành phần. Th�
 | Thành phần mới phải khai đủ: 8 trạng thái (§3), 3 mật độ, sáng / tối, chữ dài / ngắn / rỗng, vùng bấm (§6) | — | [chung] | Chuẩn | Carbon, Atlassian · D |
 | Một mẫu lặp ≥ 3 nơi cùng hành vi → tách thành phần; dưới 3 → dùng thành phần có sẵn + slot | ≥ 3 | [chung] | Hoàn thiện | Atomic · E |
 | Sửa lỗi ở thành phần (cả sản phẩm theo), không vá từng màn | — | [chung] | Chuẩn | Atomic · E |
-| Control cùng hàng cao bằng nhau (ô nhập = nút bên cạnh) | — | [chung] | Chuẩn | Carbon · C |
+| Control cùng hàng cao bằng nhau (ô nhập = nút bên cạnh); với hàng form có ô mang dòng gợi ý khiến ô bên cạnh bị kéo giãn cao hơn → đặt `align-items: start` trên hàng và `block-size` tường minh từ thang `control-*` (không chỉ `min-block-size`); thẻ cùng hàng vẫn dùng `align-items: stretch` (`03 §7`) | — | [chung] | Chuẩn | Carbon · C; XIAS · C |
 | Icon: một bộ, một độ nét, `currentColor`, cỡ 16 / 20 / 24; không emoji; icon trang trí `aria-hidden="true"` → 17 | 16·20·24 | [chung] | Chuẩn | → 17 |
 | Icon mang nghĩa và viền control ≥ 3:1 với nền kề | 3:1 | [chung] | Sàn | WCAG 1.4.11 · A |
 
@@ -57,7 +57,7 @@ Tám trạng thái mọi control tương tác phải vẽ khi áp dụng. Chỉ 
 | Focus-visible | vòng `focus` 2px, cách 2px, ngoài viền | Dùng `:focus-visible`, không `outline: none` trơn; thấy được + ≥ 3:1 = Sàn; dày 2px = Chuẩn (→ 09 §6); không animate; không bị header / panel dính che | Sàn / Chuẩn (2px) | WCAG 2.4.7, 2.4.11, 1.4.11 · A |
 | Active / nhấn | đậm hơn hover một bậc hoặc `scale(0.98)` | Hiện ≤ 100 ms sau thao tác (Chuẩn, → 07 §3); kích khi nhả, trượt ra ngoài = huỷ (Sàn) | Sàn / Chuẩn | WCAG 2.5.2 · A · NN/g 0,1 s · B |
 | Đang chọn | nền `selected` + ≥ 1 tín hiệu nữa (đậm, vạch, ✓) | Khác hover và khác focus; ≥ 2 tín hiệu thị giác; kèm `aria-selected` / `aria-pressed` / `aria-checked` / `aria-current` đúng loại | Sàn | WCAG 1.4.1, 4.1.2 · A · NN/g · B |
-| Đang tải | spinner thay icon / đặt cạnh nhãn | **Khoá bề rộng** (không nhảy bố cục); `aria-busy="true"` + chữ sr "Đang lưu…"; chặn bấm lần hai; chỉ hiện sau ~400 ms (→ 08 §2) | Chuẩn | Polaris, Carbon · D · qđ 23 |
+| Đang tải | spinner thay icon / đặt cạnh nhãn | **Khoá bề rộng** (không nhảy bố cục); **Loading ≠ Disabled**: giữ nguyên độ đậm màu của control (không mượn độ mờ `opacity` của trạng thái vô hiệu); `aria-busy="true"` + chữ sr "Đang lưu…"; chặn bấm lần hai; chỉ hiện sau ~400 ms (→ 08 §2) | Chuẩn | Polaris, Carbon · D · qđ 23; XIAS · C |
 | Không dùng được | xem qđ 4 dưới bảng | Luôn có lý do đọc được; không chỉ bằng màu | Sàn | qđ 4 · WCAG 1.4.1 |
 | Lỗi | viền `danger` + icon + chữ lỗi dưới ô | `aria-invalid="true"` + `aria-describedby` → chữ lỗi; không chỉ đổi màu viền | Sàn | WCAG 3.3.1, 1.4.1 · A |
 

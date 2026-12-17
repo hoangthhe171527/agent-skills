@@ -45,17 +45,25 @@ Soát cùng lượt heuristic. Mức theo cột; lỗi Cao ở tiêu chí nào t
 | Việc chỉ có qua **nhấn giữ**, không có lối hiện (nút, "…") | Vừa | 5 · 8 |
 | Sai sự thật dữ liệu: lỗi tải hiện thành màn trống, tổng tính từ 1 trang phân trang, báo "Thành công" giả, bịa số liệu | Cao (mức 4) | 6 · 7 |
 | AI / popup / quảng cáo chen ngang hoặc chiếm chỗ tác vụ chính không tắt được | Cao | 1 · 5 |
+| Control có trạng thái bấm không đổi gì / đổi ARIA mà hình không đổi; nút tải mờ như khoá | Cao / Vừa | 7 · 8 |
 
 Nhấn giữ một điểm không phạm WCAG 2.5.1 (không phải cử chỉ đường đi) nhưng không thấy được → vẫn cần lối hiện.
 
-## Tự kiểm bản sắc & mục "Chưa kiểm" (trước khi giao)
+## Mục bắt buộc trong báo cáo (trước khi giao)
 
-1. **Che logo (Cover the logo)**: che tên app và logo — màn này có thể thuộc về bất kỳ app ngân hàng, thể thao hay ghi chú nào khác không? Nếu có → đang rơi vào mẫu mặc định mới (`14-tham-chieu.md`).
-2. **Kiểm đối thủ (Neighbor test)**: đối thủ cùng ngành đưa cùng yêu cầu có ra đúng màn này không? Nếu có, đổi ít nhất **một** quyết định thiết kế (nhịp nội dung, điểm sáng, hoặc chi tiết đặc trưng) và ghi rõ.
-3. **Đếm khung & màu**: số thẻ / viền / nền tint có giảm xuống so với bản cũ không? Mọi màu trên màn có mang nghĩa không?
-4. **Hiệu năng cảm nhận & mục "Chưa kiểm"**: mọi báo cáo chấm điểm / nghiệm thu **bắt buộc** ghi 2 dòng:
-   - `Hiệu năng cảm nhận: <Chưa đo + đầu mối tĩnh (danh sách chưa ảo hoá, ảnh nặng, blur khi cuộn…), hoặc kết quả đo thật>`
-   - `Chưa kiểm: <liệt kê mọi mục chưa chạy (thiết bị thật, chữ 200%, mất mạng…) — mục chưa chạy không bao giờ tính là đạt>`
+Mọi báo cáo chấm điểm / nghiệm thu **bắt buộc** ghi thêm:
+
+- `Luận điểm màn hình: <1 câu: việc chính + điểm nhận diện / sự tĩnh lặng chính xác>`
+- `Điểm tốt cần giữ: <mẫu tốt cụ thể để vòng sửa sau không làm mất>`
+- `Hiệu năng cảm nhận: <Chưa đo + đầu mối tĩnh (list chưa ảo hoá, ảnh nặng, blur khi cuộn…), hoặc kết quả đo thật>`
+- `Chưa kiểm: <liệt kê mọi mục chưa chạy (máy thật, chữ 200%, mất mạng…) — chưa chạy không tính đạt>`
+
+Kỷ luật: **số đo thay tính từ** · **ghi hạng nguồn** (gốc / tính / đề xuất / giới hạn ảnh) · **nêu đánh đổi** · **không chấm thừa / phẳng hoá cá tính** · sửa file sau đo làm hết hạn kết quả; exit 2 không tính đạt.
+
+## Nguyên lý lọc gốc & 4 phép thử di sản HIG
+
+- **8 nguyên lý HIG 2026**: Mục đích · Chủ động · Trách nhiệm · Quen thuộc · Linh hoạt · Đơn giản · Tinh xảo · Hứng khởi (*đừng nhầm Delight với trang trí*).
+- **4 phép thử phân xử**: (1) *4 câu Nhất quán* (nền tảng · nội bộ · bản cũ · kỳ vọng); (2) *Phi chế độ* (mode đổi nghĩa chạm phải rõ tại chỗ + thoát 1 bước); (3) *Nhiều cảnh báo = lỗi luồng* (thay bằng Hoàn tác); (4) *Lột trần* (gỡ hết trang trí — chỉ giữ thứ chứng minh được vai trò).
 
 ## Thang mức lỗi (0–4)
 

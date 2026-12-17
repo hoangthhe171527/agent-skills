@@ -138,12 +138,16 @@ Mỗi mẫu: khi nào · công thức · thành phần · sai hay gặp · ngu�
 4. Đóng sheet không áp: giữ lựa chọn dở khi mở lại trong phiên.
 5. Đang lọc: viên lọc dưới SearchBar cho từng điều kiện, ✕ xoá từng cái; danh sách trống do lọc → "Không có … khớp bộ lọc" + "Bỏ lọc".
 6. > 4 nhóm → dòng › mở màn lọc chi tiết.
+7. **Một hàng điều khiển dưới ô tìm.** Trạng thái là chip có số, cuộn ngang. Mặt lọc phụ (người làm, loại, nguồn, kho) nằm trong nút Lọc đầu hàng hoặc trong ô tìm, không chiếm hàng riêng. Kiểu xem ít đổi (Bảng · Lịch · Tổng quan) là một viên "Bảng ⌄" mở menu, không phải một phân đoạn chiếm cả hàng. Sai: phân đoạn kiểu xem + hàng "Lọc, nhóm" + hàng "Người làm: Tất cả". Đúng: [Bảng ⌄][≡] │ [chip…][⋮].
+8. **Số không lặp.** Số đã nằm trên chip (Chưa xong 4, Quá hạn 1) thì không lặp ở ô số đầu màn; các số còn lại (tiền, số tháng này) gộp thành **một dải một hàng**, không lưới 2 × 2. Sai: ô "Chưa xong 4" trên chip "Chưa xong 4". Đúng: dải "Xong tháng này 2 việc │ Chi phí 450.000đ".
+9. **Kỳ ở đầu thẻ tổng.** Lọc theo tháng là PeriodPicker "Tháng 12/2026 ⌄ ‹ ›" ở đầu thẻ tổng (không thẻ tổng thì đầu danh sách); chạm tên kỳ → khoảng ngày tuỳ chọn. Sai: hàng chip "Tháng 12 · Tháng 11 · Tuỳ chọn".
+10. **Tối đa 2 hàng lọc; thao tác của màn ở cuối hàng.** Hàng 1 = ô tìm hoặc phân đoạn; hàng 2 = chip. Tầng thêm (thư mục, nhóm theo, loại) thành chip "Tên ⌄" mở menu (chuỗi "Hợp đồng ⌄ › Chung ⌄") hoặc thành đầu nhóm "Theo người ⌄". Thao tác của cả màn là icon trơn 44 (không nền, không viên) ở cuối hàng điều khiển đầu tiên; một thao tác = một icon, từ hai = ⋮. Sai: phân đoạn + hàng tab + hàng thư mục + nút ⋮ trong ô xám. Đúng: [Tài liệu │ Tệp] [⋮] / [Hợp đồng ⌄] › [Chung ⌄].
 
 **Thành phần:** SearchBar · FilterSheet · Chip · SegmentedControl (đổi cách xem, hoặc chia PHẠM VI loại trừ nhau của cùng danh sách, ≤ 4: "Chờ tôi · Đã duyệt · Tất cả", "Của tôi · Chưa gán · Tất cả"; lọc nhiều chiều → chip / FilterSheet) · PeriodPicker · EmptyState.
 
-**Sai hay gặp:** lọc áp từng chạm làm danh sách nhảy · nút "Áp dụng" không có số · chạm ngoài mất hết lựa chọn · không thấy đang lọc gì sau khi đóng · mỗi màn một kiểu lọc · chip màu nhấn.
+**Sai hay gặp:** hai ba hàng lọc chồng nhau đẩy danh sách xuống nửa màn · lọc áp từng chạm làm danh sách nhảy · nút "Áp dụng" không có số · chạm ngoài mất hết lựa chọn · không thấy đang lọc gì sau khi đóng · mỗi màn một kiểu lọc · chip màu nhấn.
 
-**Nguồn:** Carbon filtering; Baymard (lọc mobile); NN/g accidental-overlay-dismissal; app thật: LUDEX, Invoice Fly.
+**Nguồn:** Carbon filtering; Baymard (lọc mobile); NN/g accidental-overlay-dismissal; app thật: LUDEX, Invoice Fly. Mục 7–9: artifact "Lọc gọn" Viomni, người dùng duyệt 09/12/2026.
 
 ## 7. Danh sách dày + chọn nhiều
 

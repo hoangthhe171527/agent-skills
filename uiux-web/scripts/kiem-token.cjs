@@ -27,6 +27,7 @@
  *   oklch-neutral-mix color-mix(in oklch, ...) pha với trắng / đen / trung tính / transparent (lỗi ánh hồng Chromium → dùng in oklab)
  *   break-all      word-break: break-all / Tailwind break-all cho văn xuôi (05 §6)
  *   reduced-motion-001ms (animation|transition)-duration: 0.01ms !important toàn cục (07 §8)
+ *   intent-pha-huy nút phá huỷ (Xoá, Gỡ, Thu hồi, Huỷ gói) gắn variant="primary" (06 §1)
  *
  * --allow <glob>   bỏ qua file khớp (lặp được, hoặc cách nhau dấu phẩy); glob theo đường dẫn tương đối, `**` / `*` / `?`;
  *                  glob không có "/" so với tên file.
@@ -150,6 +151,7 @@ const OKLCH_NEUTRAL_MIX = /color-mix\(\s*in\s+oklch\b(?:[^;()]|\([^()]*\))*(?:\b
 const CSS_BREAK_ALL = /word-break\s*:\s*break-all\b/g;
 const TW_BREAK_ALL = /(?:^|[\s"'`{:])(?:[\w-]+:)*break-all(?![\w-])/g;
 const REDUCED_001MS = /(?:animation|transition)-duration\s*:\s*0?\.01ms\s*!important/gi;
+const INTENT_DESTRUCTIVE = /<(?:Button|button)\b[^>]*\bvariant\s*=\s*["']primary["'][^>]*>\s*(?:Xoá|Xóa|Delete|Remove|Revoke|Huỷ\s+gói|Hủy\s+gói)(?=$|[\s<"'`!?.])/gi;
 
 const out = [];
 const fontDecls = [];
@@ -270,6 +272,10 @@ for (const f of scan) {
     }
     // reduced-motion-001ms (07 §8)
     for (const m of raw.matchAll(REDUCED_001MS)) add('reduced-motion-001ms', f, ln, m.index + 1, m[0]);
+    // intent-pha-huy (06 §1)
+    if (!isCss) {
+      for (const m of raw.matchAll(INTENT_DESTRUCTIVE)) add('intent-pha-huy', f, ln, m.index + 1, m[0]);
+    }
   }
 }
 
@@ -304,6 +310,7 @@ const LUAT = {
   'oklch-neutral-mix': 'color-mix(in oklch, ...) pha trung tính / alpha gây ánh hồng trên Chromium -> đổi sang color-mix(in oklab, ...) (06 §6)',
   'break-all': 'word-break: break-all bẻ giữa từ tiếng Việt -> dùng overflow-wrap: anywhere (05 §6)',
   'reduced-motion-001ms': 'animation/transition-duration: 0.01ms !important toàn cục phá sự kiện và gây giật -> bọc prefers-reduced-motion có chủ đích (07 §8)',
+  'intent-pha-huy': 'Nút phá huỷ gắn variant="primary" -> đổi sang variant="destructive" / danger nhất quán xuyên luồng (06 §1)',
 };
 const theoLuat = {};
 for (const k of Object.keys(LUAT)) theoLuat[k] = 0;

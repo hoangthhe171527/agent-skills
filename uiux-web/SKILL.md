@@ -5,7 +5,7 @@ description: "Chuẩn UI/UX web chung cho MỌI dự án — web application (Sa
 
 # Chuẩn UI/UX Web (`uiux-web`)
 
-Phiên bản 2.2.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
+Phiên bản 2.4.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
 
 ## Phạm vi & ba tầng
 
@@ -58,6 +58,7 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
    - Chấm điểm (`11`) do subagent ngữ cảnh mới chấm, hai đầu ra: **cổng** (mức 4 → CHẶN; mức 3 hoặc vi phạm Sàn → SỬA; còn lại ĐẠT) + **điểm chất lượng Q** 0–100 không kẹp. Giao = cổng ĐẠT **và** Q ≥ 80.
    - So trang thật với bản đã duyệt.
    - Chạy test trong phạm vi file vừa sửa.
+9. **Học có chọn lọc** (`references/hoc-chon-loc.md`): sau khi người dùng duyệt, từ chối hoặc sửa, hoặc khi bắt được lỗi lặp lại, chỉ ghi luật qua được cửa vào và không dính cửa loại; ghi đúng tầng (lõi / ngành / gói), ≤ 3 luật mỗi lượt, gỡ luật cũ bị thay, ghi CHANGELOG, đồng bộ bản chép, báo người dùng một dòng.
 
 ## Luật cứng
 
@@ -84,7 +85,7 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 | Chuyển động | Chỉ animate `transform` / `opacity`; cấm `transition: all`. [app] 150–250 ms, [mkt] 300–500 ms. Luôn có bản `prefers-reduced-motion`. | `07` |
 | Chỉ token | Không hex thô, không `text-[13px]` / `bg-[#..]` / `z-[..]` trong component. Màn chỉ ghép thành phần thư viện; thiếu thì thêm vào thư viện. | `06`, `14` |
 | Nội dung thật | Không bịa số liệu, lời chứng thực, logo khách hàng, JSON-LD. Lỗi tải không hiện thành màn trống; tổng không tính từ 1 trang phân trang; dữ liệu cache không gắn nhãn "Trực tiếp". | `14` |
-| Tránh mẫu mặc định mới | Không tráo slop tím sang thẻ trắng viền xám + icon ô tint + tiêu đề HOA giãn; qua kiểm *Che logo* & *Kiểm đối thủ* (`14` §2b, §6). Khi sửa code theo *Thang chi phí sửa*: Xoá → Phần tử gốc → Token sẵn → Sửa giá trị → Mới viết wrapper (`12`). | `14`, `12` |
+| Mức can thiệp & thang sửa | Làm lại màn có sẵn: gọi mức **Nặng / Nhẹ / Đạt sẵn** trước khi vẽ; màn đã đạt không sửa chỉ để trông khác. Sửa code theo *Thang chi phí sửa*: Xoá → Phần tử gốc → Token sẵn → Sửa giá trị → Mới viết wrapper. | `12` |
 | Responsive | Dùng được ở 320 CSS px (bảng được miễn, khung quanh bảng thì không). Kiểm 1440 · 1280 · 768 · 390. Dùng `dvh`; `overflow-x: clip`. | `03` |
 
 ## Số đo nhanh
@@ -112,12 +113,12 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 | Trang / màn mới | `12` → `02` (mục lục K-số → `02a-khuon-app.md` [app] hoặc `02b-khuon-mkt-nd.md` [mkt] / [nd]) → `nganh/<gói>` → `01` / `03` → `thanh-phan` → `08` |
 | Làm lại / đánh bóng trang có sẵn | `12` → `11` (chấm hiện trạng) → `14` → `15` |
 | Thành phần (bảng, form, modal…) | `04` → `thanh-phan.md` (mục lục → `thanh-phan-1…4-*.md`) → `09` |
-| Màu, phông, token, nền tối, tương phản cao | `06` → `token.md` → `05` → `phu-luc-he-mau.md` (đối chiếu M3 / Ant / Carbon / HIG, dựng từ seed) → `phu-luc-token-dtcg.md` (file token) → `phu-luc-shadcn-tailwind.md` |
+| Màu, phông, token, nền tối, tương phản cao, Liquid Glass | `06` → `token.md` → `05` → `phu-luc-he-mau.md` (đối chiếu M3 / Ant / Carbon / HIG, dựng từ seed) → `phu-luc-token-dtcg.md` (file token) → `phu-luc-shadcn-tailwind.md` |
 | Icon (chọn bộ, cỡ, trợ năng, tên icon theo nghiệp vụ) | `17` → `icon-nghiep-vu.md` |
 | Thương hiệu mới / DESIGN.md | `13` (+ skill `brandkit` cho logo) |
 | Rà soát / chấm điểm | `11` → `09` → `14` |
 | Hiệu năng, SEO, metadata | `10` → `07` |
-| API Web hiện đại, Baseline, bẫy trình duyệt, React/SSR, WebMCP | `phu-luc-nen-tang-web-hien-dai.md` |
+| API Web hiện đại, Baseline, bẫy trình duyệt, React/SSR, WebMCP, Tauri/Electron, Apple Pay WebView | `phu-luc-nen-tang-web-hien-dai.md` |
 | Luồng nhiều trang (xác nhận, lọc, nhập / xuất, quyền) | `16` |
 | Dự án shadcn / Tailwind | `phu-luc-shadcn-tailwind.md` |
 
@@ -127,7 +128,7 @@ Dùng cho mọi dự án web. Viomni chỉ là một gói thương hiệu mẫu.
 |---|---|
 | `detect-context.mjs` | đọc stack, `DESIGN.md`, logo, `components.json`, Tailwind v3/v4; báo nếu là mobile |
 | `do-tinh.ps1` | bộ dò tĩnh (luật sàn kỹ thuật + chống slop) theo nhánh `-Nhanh app\|mkt\|nd`; `-Phien` quét trang đã render (trên `.tsx` gần như mù) |
-| `kiem-token.cjs` | bắt hex thô, giá trị Tailwind tuỳ tiện, `transition-all`, `outline-none` trơn, alpha trên chữ (`chu-alpha`), phông khai báo mà không tải (`phong-khong-tai`) |
+| `kiem-token.cjs` | bắt hex thô, giá trị Tailwind tuỳ tiện, `transition-all`, `outline-none` trơn, alpha trên chữ (`chu-alpha`), phông khai báo mà không tải (`phong-khong-tai`), nút phá huỷ gắn `primary` (`intent-pha-huy`) |
 | `do-tuong-phan.mjs` | tương phản mọi cặp token × 4 theme (Sáng / Tối / Sáng-hc / Tối-hc) theo ngưỡng vai 06 §4; `data-*` qua mô phỏng mù màu (ΔE00); đọc `token.md` / `DESIGN.md` / CSS |
 | `chup-do.ps1` | chụp + đo trên Chrome thật ở nhiều khổ, Sáng / Tối; `-Phien` (trang đăng nhập), `-JsToi`, `-TrangThai` (ảnh tải / trống / lỗi / không quyền) |
 | `chup-do/dang-nhap.mjs` · `chup-do/ban-phim.mjs` · `chup-do/mo-trang.mjs` | lưu phiên đăng nhập một lần · đi Tab thật (lượt C bằng máy) · giữ trang đã đăng nhập cho `do-tinh -Phien` |

@@ -67,6 +67,10 @@ Mỗi tab có nhãn và trạng thái "đã chọn"; thứ tự đọc trái →
 - Không: 6 tab
 - Không: hành động trong thanh tab — nút + nằm ngoài thanh (Fab phía trên, hoặc nút tròn riêng cạnh viên thuốc); kiểu "2 tab + nút giữa" lệch HIG
 - Không: đổi tab có hiệu ứng trượt
+- Không: menu nhiều mục (ngăn kéo, danh mục tính năng) dạng **2 tầng** trên điện thoại — cột nhóm hẹp + cột mục cạnh nhau. Bề ngang 390 không đủ cho hai cột, người dùng phải nhớ đang ở nhóm nào → dễ loạn.
+  - Sai: cột nhóm 84 bên trái, chạm nhóm mới hiện mục ở cột phải.
+  - Đúng: **một cột** — mọi mục hiện sẵn, tên nhóm thành tiêu đề mục (chữ HOA nhỏ), ô tìm khi danh sách dài; đổi ứng dụng / không gian bằng ContextSwitcher ở đầu ngăn.
+  - Nguồn: người dùng Viomni chê ngăn 2 cột "khó dùng, dễ loạn" và chọn ngăn một cột (09/12/2026, `hoc-chon-loc.md` cửa "thay cách làm bị chê"). Ngưỡng hiện ô tìm: chưa chốt.
 
 ### Học từ app thật
 MobiPDF, Sydney Morning Herald (viên thuốc nổi); LooseLoop (thanh phẳng); Phantom, pump.fun (viên thuốc + nút tròn riêng).

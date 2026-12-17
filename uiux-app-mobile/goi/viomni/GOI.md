@@ -8,7 +8,7 @@ Thứ tự khi nói ngược (lõi #33): WCAG + luật store > **quyết định
 
 ## Quyết định đã duyệt (tóm — đủ ngày, phạm vi: `references/he-thong.md`)
 
-D1 hội thoại kiểu iMessage · D2 bỏ ghi chú nội bộ Hộp thư · D3 mặc định Tối nền đen · D4 huy hiệu chấm đỏ không số · D5 tab iOS mực navy không viên · D6 nút + 52 trên thanh tab, khe 20 · D7 Phosphor chỉ ở thanh tab · (D8 ô Ứng dụng màu đặc — chưa duyệt) · D9 logo chỉ đăng nhập / khởi động · D10 menu / popover / khay nền đặc · D11 app theo web về nội dung · D12 mực = chọn, xanh = hành động · D13 bong bóng 19 / đuôi 5 · D14 tiền đủ số · D15 nút + Cobalt 3D.
+D1 hội thoại kiểu iMessage · D2 bỏ ghi chú nội bộ Hộp thư · D3 mặc định Tối nền đen · D4 huy hiệu chấm đỏ không số · D5 tab iOS mực navy không viên · D6 nút + 52 trên thanh tab, khe 20 · D7 Phosphor chỉ ở thanh tab · (D8 ô Ứng dụng màu đặc — chưa duyệt) · D9 logo chỉ đăng nhập / khởi động · D10 menu / popover / khay nền đặc · D11 app theo web về nội dung · D12 mực = chọn, xanh = hành động · D13 bong bóng 19 / đuôi 5 · D14 tiền đủ số · D15 nút + kính, dấu + xanh (14/12).
 
 ## Cổng: artifact trước, code sau
 

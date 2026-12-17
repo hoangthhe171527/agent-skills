@@ -3,6 +3,9 @@
  * do-tinh-mobile.mjs — Bộ quét tĩnh 0-dependency cho code mobile UI
  * Hỗ trợ: Flutter (.dart), SwiftUI/UIKit (.swift), Jetpack Compose (.kt), React Native (.tsx, .jsx)
  *
+ * 21 luật kỹ thuật (Sàn / Chuẩn / Cảnh báo). Không có luật gu thẩm mỹ: hướng unslop đã bị
+ * người dùng từ chối 01/12/2026 (qđ 39) — không thêm lại sparkle / gradient / copy sáo.
+ *
  * Cách dùng:
  *   node scripts/do-tinh-mobile.mjs <thư_mục_hoặc_file> [--json] [--ignore-dir=build,generated]
  */
@@ -69,22 +72,6 @@ const RULES = [
     fix: 'Kiểm tra lại: nếu nằm trên thẻ/danh sách/sheet nội dung thì đổi sang bề mặt đặc'
   },
   {
-    id: 'sparkle-icon',
-    severity: 'CHUAN',
-    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /\b(Icons\.auto_awesome|Icons\.auto_fix_high|sparkles|Sparkles|Wand2)\b/,
-    message: 'Icon tia sáng (sparkle) kiểu AI slop — hay chiếm chỗ tác vụ chính',
-    fix: 'Đổi sang icon mô tả đúng hành động hoặc bỏ nếu chỉ trang trí'
-  },
-  {
-    id: 'slop-gradient',
-    severity: 'CHUAN',
-    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /(LinearGradient|linear-gradient|Brush\.linearGradient)[\s\S]{0,160}(purple|indigo|pink|violet|0xFF[6789A-F][0-9A-F][0-5][0-9A-F][C-F][0-9A-F]|#(?:6366f1|8b5cf6|a855f7|ec4899))/i,
-    message: 'Gradient tím/indigo/hồng kiểu AI slop',
-    fix: 'Dùng bề mặt đặc từ token; nhấn bằng phân cấp chữ và một màu nhấn'
-  },
-  {
     id: 'drawer-nav',
     severity: 'CHUAN',
     langs: ['.dart', '.kt', '.tsx', '.jsx'],
@@ -107,22 +94,6 @@ const RULES = [
     regex: /['"`][^'"`]*(Oops|Something went wrong|Request failed|Đã xảy ra lỗi(?![^'"`]{10,}))[^'"`]*['"`]/i,
     message: 'Thông báo lỗi chung chung không nêu nguyên nhân và bước xử lý',
     fix: 'Nêu rõ chuyện gì xảy ra + nút "Thử lại" hoặc bước khắc phục cụ thể'
-  },
-  {
-    id: 'welcome-back',
-    severity: 'CHUAN',
-    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /['"`][^'"`]*(Welcome back|Chào mừng trở lại|Xin chào trở lại)[^'"`]*['"`]/i,
-    message: 'Lời chào "Chào mừng trở lại" chiếm vùng tiêu đề chính',
-    fix: 'Dùng tiêu đề danh từ của màn hoặc thông tin hữu ích nhất của người dùng'
-  },
-  {
-    id: 'buzzword-copy',
-    severity: 'CHUAN',
-    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /['"`][^'"`]*\b(seamless|supercharge|unlock your potential|effortless|all in one place|liền mạch|nâng tầm|đột phá)\b[^'"`]*['"`]/i,
-    message: 'Câu chữ sáo rỗng kiểu marketing AI',
-    fix: 'Viết thẳng bằng danh từ và động từ nghiệp vụ của sản phẩm'
   },
   {
     id: 'vague-button',
@@ -188,6 +159,38 @@ const RULES = [
     regex: /\bAutovalidateMode\.always\b/,
     message: 'AutovalidateMode.always báo lỗi trên ô bắt buộc ngay khi người dùng chưa chạm',
     fix: 'Đổi sang kiểm khi rời ô / AutovalidateMode.onUserInteraction (co-ban/form-trang-thai.md, 16-mau.md §5)'
+  },
+  {
+    id: 'apple-pay-custom',
+    severity: 'SAN',
+    langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
+    regex: /(?:(?:\uF8FF|\\u\{?[fF]8[fF]{2}\}?)\s*Pay\b|\b(?:fa-apple-pay|fa-cc-apple-pay|faApplePay|faCcApplePay|siApplepay)\b)/,
+    message: 'Tự vẽ nút/biểu tượng Apple Pay hoặc dùng glyph  / icon bên thứ 3 — vi phạm App Store Guideline 4.9',
+    fix: 'Dùng thành phần gốc (PayWithApplePayButton / PKPaymentButton / ApplePayButton / PlatformPayButton) và artwork gốc của Apple (chương 10)'
+  },
+  {
+    id: 'liquid-glass-api',
+    severity: 'CHUAN',
+    langs: ['.swift'],
+    regex: /\.glassEffect\s*\(|\b(?:UIGlassEffect|NSGlassEffectView|UIDesignRequiresCompatibility)\b/,
+    message: 'Dùng API Liquid Glass hoặc cờ tạm UIDesignRequiresCompatibility — kiểm tra kỷ luật 2 lớp, GlassEffectContainer và Reduce Transparency',
+    fix: 'Kính chỉ ở lớp nổi (không trên thẻ/dòng), nhóm kính kề nhau bằng GlassEffectContainer/UIGlassContainerEffect, có nhánh accessibilityReduceTransparency; gỡ UIDesignRequiresCompatibility trước SDK 27+ (chương 09, 10)'
+  },
+  {
+    id: 'fixed-screen-bounds',
+    severity: 'CHUAN',
+    langs: ['.swift', '.tsx', '.jsx'],
+    regex: /\bUIScreen\.main\.bounds\b|\bDimensions\.get\s*\(\s*['"]screen['"]\s*\)/,
+    message: "Đọc kích thước màn hình vật lý (UIScreen.main.bounds / Dimensions.get('screen')) thay vì cửa sổ — vỡ trên màn gập / iPhone Duo / Split View",
+    fix: 'Dùng kích thước cửa sổ / size class: horizontalSizeClass / GeometryReader (SwiftUI), useWindowDimensions (RN), LayoutBuilder / MediaQuery.sizeOf (Flutter) (chương 10)'
+  },
+  {
+    id: 'destructive-primary-intent',
+    severity: 'CHUAN',
+    langs: ['.tsx', '.jsx'],
+    regex: /<(?:Button|Pressable|TouchableOpacity)\b[^>]*\bvariant\s*=\s*["']primary["'][^>]*>\s*(?:Xoá|Xóa|Delete|Remove|Revoke|Huỷ\s+gói|Hủy\s+gói)(?=$|[\s<"'`!?.])/i,
+    message: 'Nút phá huỷ gắn variant="primary" — vi phạm quy tắc màu theo ý định (Token by Intent)',
+    fix: 'Đổi sang variant="destructive" / danger (hoặc nút phụ trung tính) và giữ nhất quán từ nút kích tới hộp thoại xác nhận (chương 04)'
   }
 ];
 

@@ -247,50 +247,16 @@ def _grad(angle: str, cols: list[str], stops: list[float]) -> str:
 
 
 def parse_fab(t: str) -> dict:
-    """Nút + "Cobalt 3D" (D15, PR #125): lõi gradient 3 màu + viền sáng (rim) + vệt sáng đỉnh + 2 lớp bóng."""
+    """Nút + kính (D15 đổi 14/12/2026): nền trắng mờ + nhoè, viền sáng 1, dấu + màu chính, một lớp bóng xám."""
     ex = {}
-    # Cả lõi lẫn viền đều topLeft → bottomRight = 135deg trên hình vuông.
-    if len(re.findall(r'begin: Alignment\.topLeft,\s*end: Alignment\.bottomRight', t)) < 2:
-        raise SyncError(f'{F_FAB}: gradient lõi/viền nút + không còn topLeft→bottomRight — sửa script')
-    m = need(r'colors: \[\s*((?:Color\(0x\w{8}\),?\s*){2,})\],\s*stops: \[([\d.,\s]+)\]', t, F_FAB, 'gradient lõi nút +')
-    core = [css_color(int(h, 16)) for h in re.findall(r'Color\(0x(\w{8})\)', m.group(1))]
-    ex['fabCore'] = _grad('135deg', core, _stops(m.group(2)))
-    m = need(r'colors: \[\s*(Colors\.white\.withValues\(alpha: [\d.]+\),\s*'
-             r'(?:const Color\(0x\w{8}\)\.withValues\(alpha: [\d.]+\),?\s*)+)\],\s*stops: const \[([\d.,\s]+)\]',
-             t, F_FAB, 'gradient viền sáng nút +')
-    rim = []
-    for c in re.finditer(r'(?:Colors\.white|Color\(0x(\w{8})\))\.withValues\(alpha: ([\d.]+)\)', m.group(1)):
-        rim.append(css_color(int(c.group(1), 16) if c.group(1) else 0xFFFFFFFF, float(c.group(2))))
-    ex['fabRim'] = _grad('135deg', rim, _stops(m.group(2)))
-    ex['fabRimW'] = float(need(r'padding: const EdgeInsets\.all\(([\d.]+)\),\s*child: ClipOval', t, F_FAB,
-                               'độ dày viền sáng').group(1))
-    m = need(r'EdgeInsets\.only\(top: ([\d.]+), left: ([\d.]+), right: ([\d.]+)\),\s*height: ([\d.]+),', t, F_FAB,
-             'khung vệt sáng đỉnh')
-    ex['fabSpecBox'] = tuple(float(m.group(i)) for i in range(1, 5))  # top, left, right, height
-    m = need(r'Colors\.white\.withValues\(alpha: ([\d.]+)\),\s*Colors\.white\.withValues\(alpha: ([\d.]+)\),\s*\]',
-             t, F_FAB, 'màu vệt sáng đỉnh')
-    ex['fabSpec'] = f'linear-gradient(180deg,{css_color(0xFFFFFFFF, float(m.group(1)))},{css_color(0xFFFFFFFF, float(m.group(2)))})'
-    # Bóng: mỗi BoxShadow trong boxShadow: [...] → (màu sáng, màu tối, alpha sáng, alpha tối, blur, x, y).
-    box = need(r'boxShadow: \[(.*?)\n\s*\],', t, F_FAB, 'boxShadow nút +').group(1)
-    sh = []
-    for chunk in re.split(r'BoxShadow\(', box)[1:]:
-        cd = re.search(r'dark \? Colors\.(black|white) : const Color\(0x(\w{8})\)', chunk)
-        if cd:
-            light_c, dark_c = int(cd.group(2), 16), 0xFF000000 if cd.group(1) == 'black' else 0xFFFFFFFF
-        else:
-            c1 = re.search(r'Color\(\s*0x(\w{8}),?\s*\)', chunk)
-            if not c1:
-                raise SyncError(f'{F_FAB}: lớp bóng nút + không có màu đọc được')
-            light_c = dark_c = int(c1.group(1), 16)
-        a = re.search(r'alpha: dark \? ([\d.]+) : ([\d.]+)', chunk)
-        b = re.search(r'blurRadius: ([\d.]+)', chunk)
-        o = re.search(r'Offset\((-?[\d.]+), (-?[\d.]+)\)', chunk)
-        if not (a and b and o):
-            raise SyncError(f'{F_FAB}: lớp bóng nút + thiếu alpha/blurRadius/offset')
-        sh.append((light_c, dark_c, float(a.group(2)), float(a.group(1)), b.group(1), o.group(1), o.group(2)))
-    if len(sh) < 2:
-        raise SyncError(f'{F_FAB}: không đọc được 2 lớp bóng nút + (đọc được {len(sh)})')
-    ex['fabShadow'] = sh
+    ex['fabBg'] = css_color(0xFFFFFFFF, float(need(
+        r'color: Colors\.white\.withValues\(alpha: noBlur \? [\d.]+ : ([\d.]+)\)', t, F_FAB, 'nền kính nút +').group(1)))
+    ex['fabEdge'] = css_color(0xFFFFFFFF, float(need(
+        r'Border\.all\(color: Colors\.white\.withValues\(alpha: ([\d.]+)\)\)', t, F_FAB, 'viền kính nút +').group(1)))
+    need(r'color: solid \? scheme\.primary : OmniColors\.primary', t, F_FAB, 'màu dấu +')
+    m = need(r'color: Colors\.black\.withValues\(alpha: ([\d.]+)\),\s*blurRadius: ([\d.]+),\s*'
+             r'offset: const Offset\((-?[\d.]+), (-?[\d.]+)\)', t, F_FAB, 'bóng nút +')
+    ex['fabShadow'] = f'{m.group(3)} {m.group(4)}px {m.group(2)}px {css_color(0xFF000000, float(m.group(1)))}'
     return ex
 
 
@@ -359,12 +325,10 @@ def build_block(src: Source) -> str:
 
     # Kit token → (Sáng, Tối). Tên bên phải là tên trong code.
     gs = ex['glassShadow']
-    fab = ex['fabShadow']
     def px(v):
         return f'{_num(v)}px' if float(v) else '0'
 
-    fab_l = ','.join(f'{px(x)} {px(y)} {px(b)} {css_color(lc, al)}' for lc, dc, al, ad, b, x, y in fab)
-    fab_d = ','.join(f'{px(x)} {px(y)} {px(b)} {css_color(dc, ad)}' for lc, dc, al, ad, b, x, y in fab)
+    fab = ex['fabShadow']
     sem = [
         ('canvas', c('background'), c('darkBackground'), 'nền trang'),
         ('card', c('card'), c('darkCard'), 'thẻ, nhóm, sheet (scheme.surface)'),
@@ -415,7 +379,7 @@ def build_block(src: Source) -> str:
         ('shadow-sheet', shadows['sheet'], shadows['sheet'], 'sheet'),
         ('shadow-glass', f'0 {gs["yGlass"]}px {gs["blurGlass"]}px rgba(0,0,0,{_num(gs["glass"])})',
          f'0 {gs["yGlass"]}px {gs["blurGlass"]}px rgba(0,0,0,{_num(gs["dark"])})', 'bóng viên kính'),
-        ('shadow-fab', fab_l, fab_d, 'nút + Cobalt 3D: bóng xanh loang + bóng tối sát (D15)'),
+        ('shadow-fab', fab, fab, 'nút + kính: một lớp bóng xám (D15)'),
     ]
     tone_names = {'blue': 'blue', 'red': 'red', 'orange': 'orange', 'violet': 'violet', 'teal': 'teal',
                   'sky': 'sky', 'neutral': 'neutral'}
@@ -440,9 +404,7 @@ def build_block(src: Source) -> str:
             fixed.append(f'--t-{k}-ls:{_num(round(t["ls"] / t["size"], 4))}em')
     fixed += [
         f'--fab-size:{_num(ex["fabSize"])}px',
-        f'--fab-core:{ex["fabCore"]}', f'--fab-rim:{ex["fabRim"]}', f'--fab-rim-w:{_num(ex["fabRimW"])}px',
-        f'--fab-spec:{ex["fabSpec"]}', f'--fab-spec-top:{_num(ex["fabSpecBox"][0])}px',
-        f'--fab-spec-x:{_num(ex["fabSpecBox"][1])}px', f'--fab-spec-h:{_num(ex["fabSpecBox"][3])}px',
+        f'--fab-bg:{ex["fabBg"]}', f'--fab-edge:{ex["fabEdge"]}', f'--fab-ink:{c("primary")}',
         f'--bubble-r:{_num(ex["bubbleRound"])}px', f'--bubble-tail:{_num(ex["bubbleTail"])}px',
         f'--bubble-tail-mid:{_num(ex["bubbleTailMid"])}px', f'--bubble-max:{_num(ex["bubbleMax"] * 100)}%',
         f'--bubble-pad:{_num(ex["bubblePad"][1])}px {_num(ex["bubblePad"][0])}px',
