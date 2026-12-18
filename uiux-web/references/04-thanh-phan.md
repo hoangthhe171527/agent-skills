@@ -19,6 +19,7 @@ Luật chung cho mọi thành phần web + bảng tóm chọn thành phần. Th�
 | Sửa lỗi ở thành phần (cả sản phẩm theo), không vá từng màn | — | [chung] | Chuẩn | Atomic · E |
 | Control cùng hàng cao bằng nhau (ô nhập = nút bên cạnh); với hàng form có ô mang dòng gợi ý khiến ô bên cạnh bị kéo giãn cao hơn → đặt `align-items: start` trên hàng và `block-size` tường minh từ thang `control-*` (không chỉ `min-block-size`); thẻ cùng hàng vẫn dùng `align-items: stretch` (`03 §7`) | — | [chung] | Chuẩn | Carbon · C; XIAS · C |
 | Icon: một bộ, một độ nét, `currentColor`, cỡ 16 / 20 / 24; không emoji; icon trang trí `aria-hidden="true"` → 17 | 16·20·24 | [chung] | Chuẩn | → 17 |
+| **1 phông sans thống nhất & thanh cuộn mảnh `4px` chuẩn Chromium**: dùng duy nhất 1 họ phông sans có subset `vietnamese` (`--font-mono: var(--font-sans)`) kèm `tabular-nums` cho mã và số liệu. Thanh cuộn mảnh `4px` qua `::-webkit-scrollbar`, bọc `scrollbar-width: thin` trong `@supports not selector(::-webkit-scrollbar)` (vì từ Chromium 121+, `scrollbar-width` ghi đè làm tắt `::-webkit-scrollbar` khiến hiện thanh cuộn dày). *(Sai: đặt `scrollbar-width: thin` trực tiếp ở `*`; Đúng: bọc `@supports not` + `::-webkit-scrollbar { width: 4px; height: 4px }`)*. | 1 phông · 4px | [app] | Chuẩn | Evovi ERP v2.6.0, góp ý người dùng · E |
 | Icon mang nghĩa và viền control ≥ 3:1 với nền kề | 3:1 | [chung] | Sàn | WCAG 1.4.11 · A |
 
 ## 2. Cấp bậc nút (qđ 5–7)
@@ -33,7 +34,7 @@ Luật chung cho mọi thành phần web + bảng tóm chọn thành phần. Th�
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Một nút chính mỗi vùng (trang, thẻ, modal, panel). Tối đa 2 nổi bật khi hai lựa chọn ngang hàng: khác KIỂU, cùng cỡ | 1 (≤ 2) | [chung] | Chuẩn | Atlassian, Fluent, Polaris · D · qđ 5 |
+| Một nút chính mỗi vùng (trang, thẻ, modal, panel). **Chỉ 1 nút `primary` tô màu nhấn xanh (`action`) mỗi màn**; nút chuyển đoạn (segmented) / tab đang chọn phải dùng nền trung tính nâng nhẹ (`surface-1` + `elev-1` + `ink`), tuyệt đối không tô đặc `action` tranh với nút CTA chính | 1 `primary` | [chung] | Chuẩn | Atlassian, Fluent, Polaris · D · qđ 5; Evovi ERP v2.5.1 |
 | Nút phá huỷ không là nút chính, trừ màn mà việc chính là huỷ / xoá | — | [chung] | Chuẩn | qđ 5 |
 | Vị trí nút theo kiểu thanh: chân modal / panel / wizard và **thanh nút dính dưới chân** (form dài, chứng từ đang sửa — qđ 22a) căn phải, nút chính ngoài cùng bên phải. Form ngắn **không dính** trên trang: căn trái theo mép ô, nút chính bên trái. Gói được đảo (kiểu Fluent) nhưng nhất quán toàn sản phẩm | — | [chung] | Chuẩn | Carbon, Atlassian, M3 · D · qđ 6, 6a |
 | Thang cỡ 24 / 32 / 40 / 48 (`control-xs` → `control-lg`); mặc định là quyết định gói trong {32, 36, 40} | 24·32·40·48 | [chung] | Chuẩn | Carbon, Atlassian, Fluent · D · qđ 7 |
@@ -54,7 +55,7 @@ Tám trạng thái mọi control tương tác phải vẽ khi áp dụng. Chỉ 
 |---|---|---|---|---|
 | Mặc định | viền `line-strong` (≥ 3:1), chữ `ink` | Nhận ra là bấm / nhập được mà không cần hover | Sàn | WCAG 1.4.11 · A |
 | Hover | nền / viền đậm một bậc (`action-hover`, `surface-2`) | Bọc trong `@media (hover: hover)`; không mang thông tin duy nhất; phần tử không tương tác thì không đổi khi hover | Chuẩn | D |
-| Focus-visible | vòng `focus` 2px, cách 2px, ngoài viền | Dùng `:focus-visible`, không `outline: none` trơn; thấy được + ≥ 3:1 = Sàn; dày 2px = Chuẩn (→ 09 §6); không animate; không bị header / panel dính che | Sàn / Chuẩn (2px) | WCAG 2.4.7, 2.4.11, 1.4.11 · A |
+| Focus-visible & focus ô nhập | vòng `focus` 2px (hoặc viền trung tính mảnh trên khung ô nhập) | Nút/link dùng `:focus-visible`, không `outline: none` trơn. Ô nhập / ô tìm có khung bọc ngoài (`.search-field`) đặt `outline: 2px solid transparent` trên `<input>` và nhấn viền trung tính đơn (`border-color: var(--ink)`) trên khung ngoài `:focus-within` — tránh vòng xanh kép khi click chuột mà vẫn đạt WCAG và qua `kiem-token`. *(Sai: hai vòng xanh lồng nhau ở `.search-field`; Đúng: viền đơn trung tính ở khung ngoài)*. | Sàn / Chuẩn | WCAG 2.4.7, 2.4.11, 1.4.11 · A; Evovi ERP v2.6.0 |
 | Active / nhấn | đậm hơn hover một bậc hoặc `scale(0.98)` | Hiện ≤ 100 ms sau thao tác (Chuẩn, → 07 §3); kích khi nhả, trượt ra ngoài = huỷ (Sàn) | Sàn / Chuẩn | WCAG 2.5.2 · A · NN/g 0,1 s · B |
 | Đang chọn | nền `selected` + ≥ 1 tín hiệu nữa (đậm, vạch, ✓) | Khác hover và khác focus; ≥ 2 tín hiệu thị giác; kèm `aria-selected` / `aria-pressed` / `aria-checked` / `aria-current` đúng loại | Sàn | WCAG 1.4.1, 4.1.2 · A · NN/g · B |
 | Đang tải | spinner thay icon / đặt cạnh nhãn | **Khoá bề rộng** (không nhảy bố cục); **Loading ≠ Disabled**: giữ nguyên độ đậm màu của control (không mượn độ mờ `opacity` của trạng thái vô hiệu); `aria-busy="true"` + chữ sr "Đang lưu…"; chặn bấm lần hai; chỉ hiện sau ~400 ms (→ 08 §2) | Chuẩn | Polaris, Carbon · D · qđ 23; XIAS · C |
@@ -88,6 +89,8 @@ Tám trạng thái mọi control tương tác phải vẽ khi áp dụng. Chỉ 
 | Tiêu đề lớp phủ là cụm động từ khớp nút chính ("Tạo khách hàng" → "Tạo") | — | [chung] | Chuẩn | Carbon, Atlassian, Fluent · D |
 | Bề rộng modal S / M / L | ≈ 400 / 600 / 800 | [app] | Chuẩn | Atlassian [nhớ] · qđ 20 |
 | Lớp phủ có dữ liệu đang nhập không đóng khi bấm nền; đóng bằng Esc / ✕ khi có thay đổi → hỏi (→ 16), cảnh báo tại chỗ **không** làm xô lệch vị trí nút dưới con trỏ | — | [chung] | Sàn | Carbon · C (mất dữ liệu); modern-web-guidance · C |
+| **Thanh Tìm kiếm (trái) + Lọc (phải) gắn đầu bảng & phân trang chân bảng**: đặt ô tìm bên trái và toàn bộ `<select>` lọc bên phải ngay trong `.table-card-toolbar` phía trên `<thead>` của thẻ bảng (không tách rời lên trên KPI/biểu đồ); mỗi bảng danh sách có `.table-pagination` ở chân thẻ; nâng cấp `<select>` thô của OS thành **Custom Popover (`position: fixed` tính từ `getBoundingClientRect()`)** để không bị cắt mép trong thẻ hay panel. *(Sai: lọc tách trên KPI, `<select>` OS thô; Đúng: thanh tìm/lọc gắn đầu thẻ bảng + popover nổi)* | gắn đầu thẻ bảng | [app] | Chuẩn | Evovi ERP v2.6.0, góp ý người dùng · E |
+| **SidePanel click-to-edit mượt + click ra ngoài để đóng**: mọi trường trong SidePanel mặc định hiển thị như chữ thường, hover nổi nhẹ để bấm sửa trực tiếp tại chỗ (lưu khi `blur`/`Enter`, `Esc` huỷ); bấm ra ngoài vùng panel (backdrop) đóng SidePanel ngay khi không có thay đổi dở dang | click-to-edit | [app] | Chuẩn | Evovi ERP v2.5.1 · E |
 
 ## 5. Thang lớp phủ (z)
 

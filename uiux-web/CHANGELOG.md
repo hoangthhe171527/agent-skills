@@ -7,6 +7,42 @@ Quy ước phiên bản (semver):
 
 Nguồn sự thật là `references/*.md`. Trước khi đảo một quyết định, đọc `nghien-cuu/_quyet-dinh-gop.md`. Mỗi mục ghi rõ việc cần làm cho gói hoặc dự án, nếu có.
 
+## 2.6.0 — 2026-12-18
+
+MINOR: Tinh lọc bộ luật thực chiến từ hoàn thiện prototype Evovi ERP (gộp gọn vào luật sẵn có, giữ skill gọn).
+
+### Thêm & Sửa
+- **`references/01-dieu-huong.md` §3 & §4**: bổ sung **menu 3 tầng dọc (`208px` + Breadcrumb 3 tầng)** cho toàn bộ khu `Cài đặt` (thay tab ngang rớt dòng); khoá **3 vùng đầu Header cùng `--header-h` (`56px`)** liền đường đáy (`0px` lệch bậc), bỏ tiền tố tên app thừa trên Breadcrumb; thu gọn popover Avatar (`≤ 300px`, không cuộn) chứa Không gian làm việc (`Tổ chức + Chi nhánh`), Vai trò, Giao diện và Đăng xuất.
+- **`references/04-thanh-phan.md` §1, §3 & §4**: gắn Tìm kiếm (trái) + Lọc (phải) trực tiếp vào `.table-card-toolbar` trên đầu thẻ bảng kèm phân trang chân bảng; thay `<select>` thô bằng Custom Popover (`position: fixed`); sửa bẫy Chromium 121+ bằng `@supports not selector(::-webkit-scrollbar)` để giữ thanh cuộn `4px`; dùng viền trung tính đơn ở khung ngoài ô nhập/tìm khi focus (tránh 2 vòng xanh lồng nhau).
+- **`references/02a-khuon-app.md` §K4 & §K11**: `Tổng quan` thuần xem không đặt nút `+ Tạo`/CRUD; màn nhiều bảng nghiệp vụ dùng tab ngang thay vì xếp dọc; màn Đăng nhập tối giản (Logo + 2 ô + 1 nút chính trên nền chuyển động nhẹ).
+- **`references/nganh/erp-b2b.md` §5**: thêm 2 luật **Danh mục tùy biến động (Dynamic Picklists)** (cấm fix cứng mảng dropdown/lọc trong code) và **Phiếu phê duyệt dạng báo cáo chuẩn mực** (bảng phẳng + SidePanel phiếu có lưới 2 cột, bảng dòng hàng kèm Tổng cộng, 2 ô chữ ký song song).
+- **`SKILL.md`**: nâng phiên bản lên `2.6.0`.
+
+Việc cho gói / dự án: chạy `dong-bo-skill-web.ps1 -Apply` đồng bộ bản chép; rà các dropdown nghiệp vụ để chuyển sang đọc từ Danh mục tùy biến động và kiểm tra thanh cuộn `4px` trên Chromium mới.
+
+## 2.5.1 — 2026-12-18
+
+PATCH/MINOR: Chuẩn hoá Dual-Rail 2 cột liên tục, thanh lọc 1 hàng, SidePanel click-to-edit và 1 phông thống nhất từ prototype Evovi ERP.
+
+### Sửa & Thêm
+- **`references/01-dieu-huong.md` §3 & §4**: chuyển chuẩn Sidebar sang **2 cấp dạng 2 cột liên tục (Dual-Rail)** (Cột 1 `72px` icon + nhãn cấp 1 + `Cài đặt` ghim đáy; Cột 2 `204px` mục cấp 2 của phân hệ đang chọn kể cả `Cài đặt`; nút thu gọn trên Topbar thay `☰` ở desktop; không cuộn dọc ở cả 2 cột; tiêu đề `h1` duy nhất nằm trong Breadcrumb Topbar, không lặp `h1` dưới `<main>`).
+- **`references/04-thanh-phan.md` §1, §2 & §4**: bổ sung **1 hàng lọc chuẩn ERP** (ô tìm + `<select>` gộp 1 dòng, không rải chip 2 hàng), **SidePanel click-to-edit mượt + click ra ngoài để đóng**, **1 phông sans thống nhất `tabular-nums` + thanh cuộn mảnh `6px`**, và quy tắc **chỉ 1 nút `primary` tô xanh mỗi màn** (segmented/tab chọn dùng nền trung tính nâng nhẹ).
+- **`SKILL.md`**: nâng phiên bản lên `2.5.1`.
+
+Việc cho gói / dự án: chạy `dong-bo-skill-web.ps1 -Apply` để đồng bộ sang mọi agent; kiểm tra không còn lặp `h1`, mọi màn chỉ có 1 nút `.btn-primary` và 1 phông sans duy nhất.
+
+## 2.5.0 — 2026-12-18
+
+MINOR: Đúc kết bài học bố cục từ prototype Evovi ERP (2026-12-18, góp ý người dùng qua `hoc-chon-loc.md`).
+
+### Thêm
+- **`references/01-dieu-huong.md` §3**: thêm luật **Sidebar không cuộn dọc** (mặc định nằm gọn trong viewport desktop `<= ~640px`, tối đa 2 cấp, chỉ mở 1 nhóm cấp 1 đang chọn; các mục cài đặt/danh mục gom vào 1 mục `Cài đặt` tổng ghim đáy).
+- **`references/01-dieu-huong.md` §4**: thêm luật **Tiện ích góc phải Topbar gọn vào Chuông + Avatar** (không bày công tắc Sáng/Tối, đổi vai trò hay chế độ xem thành nhiều nút rời; gom Sáng/Tối/Hệ thống, đổi vai trò/tổ chức và Đăng xuất vào dropdown Avatar, Chuông sát bên).
+- **`references/02a-khuon-app.md` §K4**: thêm luật **Ít chữ & Biểu đồ trực quan trên Tổng quan / Báo cáo** (bỏ mô tả dài/banner giải thích thừa, tối đa 1 nhãn trạng thái mỗi dòng bảng; Tổng quan và Báo cáo bắt buộc có biểu đồ cột hoặc tròn kèm số liệu và chú giải rõ).
+- **`SKILL.md`**: nâng phiên bản lên `2.5.0`.
+
+Việc cho gói / dự án: kiểm tra chiều cao sidebar (`scrollHeight <= clientHeight` ở desktop 1440/1280), gom tiện ích Topbar vào Chuông + Avatar, và đảm bảo mọi màn Tổng quan/Báo cáo có biểu đồ SVG kèm chú giải.
+
 ## 2.4.0 — 2026-12-17
 
 MINOR: Chắt lọc tinh hoa từ `plugin87/ux-ui-agent-skills` (XIAS v3.1.1) vào bản gốc `~/.claude/skills/uiux-web` (qđ 42).

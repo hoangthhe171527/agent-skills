@@ -5,7 +5,7 @@ description: "Chuẩn UI/UX web chung cho MỌI dự án — web application (Sa
 
 # Chuẩn UI/UX Web (`uiux-web`)
 
-Phiên bản 2.4.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
+Phiên bản 2.6.0 — xem `CHANGELOG.md`. Nguồn sự thật: `references/*.md`. Hồ sơ quyết định: `nghien-cuu/_quyet-dinh-gop.md` (đọc trước khi đảo một luật).
 
 ## Phạm vi & ba tầng
 
