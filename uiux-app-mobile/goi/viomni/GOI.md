@@ -12,7 +12,7 @@ D1 hội thoại kiểu iMessage · D2 bỏ ghi chú nội bộ Hộp thư · D3
 
 ## Cổng: artifact trước, code sau
 
-Như lõi. Viomni: kiểm token `sync-kit-tokens.py --check`, dựng từ `~/.claude/skills/uiux-app-mobile/goi/viomni/kit/` (mẫu `mau-da-duyet` · `mau-premium` · `mau-chat`), chụp `shoot-artifact.ps1` (`references/artifact.md`).
+Như lõi. Viomni: kiểm token `sync-kit-tokens.py --check`, dựng từ `~/.claude/skills/uiux-app-mobile/goi/viomni/kit/` (mẫu `mau-da-duyet` · `mau-premium` · `mau-chat` để xem cách viết khối; bố cục màn mới chọn theo luật và việc của màn, không bắt buộc theo mẫu), chụp `shoot-artifact.ps1` (`references/artifact.md`).
 
 ## Luật chỉ Viomni
 
@@ -34,20 +34,11 @@ Code lệch luật lõi bắt buộc. Không biến thành luật gói; sửa co
 
 | Luật lõi | Chỗ lệch (`origin/main`) |
 |---|---|
-| Toast có nút ở lại (#5) | `FinanceLedgerNotifier.showToast`: Hoàn tác tự ẩn 4,5 s. `showOmniToast`, `_MyTasksPageState._tick`: `duration` thừa (Flutter 3.47 tự giữ) |
-| iOS: ✕ sheet trái (#8) | `OmniSheetHeader`: ✕ ở `trailing` |
-| Dấu không chữ ≥ 3:1 (#19) | `OmniColors.warning` #F59E0B (2,15:1) ở `_StrengthMeter`, `RevenueChart` → thêm token `warning-mark` (giá trị lõi #c27803 Sáng / #f5b544 Tối, `references/he-thong.md` § Màu → code) |
-| Vùng chạm nút + 56 (#11) | `OmniLiquidFab.size` 52: giữ hình (D6), nới vùng chạm 56 |
 | Nút đáy 50–56 | `_solidPrimaryButtonStyle` 48 → khay đáy (`OmniBottomDock`, `OmniSheetBody` footer) thiếu 2–8 |
 | Xin quyền đúng lúc | `PushNotifications.start`: xin ngay khi khởi tạo |
-| Chữ ≥ 4.5:1 | C1 `_DaySeparator` Sáng #8A95A8 / trắng 3,02:1 · C2 `_QuotedMessage` trong tin gửi 3,0–3,5:1 |
 | Thao tác cử chỉ có lối hiện (#20, #35) | C3 trả lời / cảm xúc / sao chép chỉ qua vuốt, nhấn giữ, chạm đúp (`_ReplySwipe`, `_BubbleDoubleTap`) |
-| Một màu nhấn | C4 `OmniColors.chatPrimary` #0068FF: `references/he-thong.md` cuối; `_ReplyPreview` (`message_composer_parts.dart`): vạch trích + tên `chatPrimary` → `accent` |
-| Mất dữ liệu đang nhập (#35) | V1 `MessageComposer`: nháp mất khi rời hội thoại |
-| Cụm 5 phút, mốc > 60 phút (#36) | `_MessageList`: cụm theo bên gửi, mốc chỉ khi đổi ngày; `_inboundLight` hex trong module |
-| MessageCard nền `card` (V11) | `MessageFileAttachments`: trong tin gửi nền trắng 16%, tên 1 dòng, không cỡ tệp, icon `chatPrimary` (kit `.th-file`: `card`, tên ≤ 2 dòng, "PDF · 290 KB") |
-| Khối tách nền | `_NoComposerBar` (`thread_page.dart`): nền `card` trên nền hội thoại trắng ở Sáng → mất khối |
-| Thanh chọn nhiều (S16) | `InboxBulkBar`: thiếu "Huỷ" trái, ✕ ở phải |
+| Một màu nhấn | `_ReplyPreview` (`message_composer_parts.dart`): kiểm tra dùng `accent` (đã gỡ `OmniColors.chatPrimary`, `chatOutbound`, `chatOutboundDark` khỏi `omni_colors.dart` và `message_attachments.dart`) |
+| MessageCard nền `card` (V11) | `MessageFileAttachments`: đã chuyển nền `surfaceContainerLow` + viền + `maxLines: 2`; còn thiếu dòng cỡ tệp nếu API trả `size` |
 
 **Cần chốt** C5: gán người + đóng hội thoại chỉ trong ⓘ (≥ 3 chạm); web có ngay đầu khung. D1 (iMessage) va D11 (theo web) → hỏi người dùng.
 

@@ -1,9 +1,9 @@
 # Đường đọc theo việc
 
-Chọn một đường, đọc đúng file + mục theo thứ tự, dừng ở đó. Không đọc cả `references/`. Mỗi đường ≤ ~125KB (đường g ≤ ~130KB).
+Đọc phần đầu này + đúng một mục đường, không đọc cả file. Rồi đọc đúng file + mục theo thứ tự, dừng ở đó. Mỗi đường ≤ ~125 KB. Câu hỏi lẻ: § Tra cứu ở cuối.
 
 - **Mục** = từ dòng `## <mục>` tới `## ` kế (tìm bằng `grep -n "^## "`, đọc bằng offset). **Thẻ** = từ `## <Tên thẻ>` tới thẻ kế.
-- Tổng KB đã gồm SKILL.md + file này. Chưa gồm gói thương hiệu: đọc `goi/<tên>/GOI.md` (gốc skill) ngay sau SKILL.md, rồi đúng file gói mà GOI.md chỉ cho đường đang đi. App Viomni (omni-flow-app): `goi/viomni/GOI.md` § Đường đọc → file gói.
+- Tổng KB đã gồm SKILL.md + phần đầu và một mục đường của file này. Chưa gồm gói thương hiệu: đọc `goi/<tên>/GOI.md` (gốc skill) ngay sau SKILL.md, rồi đúng file gói mà GOI.md chỉ cho đường đang đi. App Viomni (omni-flow-app): `goi/viomni/GOI.md` § Đường đọc → file gói.
 - Gói ngành: chọn ở `nganh/README.md` § Chọn gói; đọc gói của **đối tượng chính trên màn**.
 - Màn thuộc nhiều đường (vd chat có thẻ báo giá): đọc đường chính, thêm đúng thẻ / mục của đường kia.
 - Ký hiệu qđ n / #n / S# / V#: tra `nghien-cuu/_quyet-dinh-gop.md`, `nghien-cuu/_sua-2-1.md`, `CHANGELOG.md`.
@@ -29,7 +29,7 @@ Chọn một đường, đọc đúng file + mục theo thứ tự, dừng ở �
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 111 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`, `18`, `16-mau.md` (trừ mẫu dính tới lỗi), `mo-rong/` (trừ thẻ có trên màn), `nghien-cuu/` (trừ tra ký hiệu).
+Tổng ≈ 98 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`, `18`, `16-mau.md` (trừ mẫu dính tới lỗi), `mo-rong/` (trừ thẻ có trên màn), `nghien-cuu/` (trừ tra ký hiệu).
 
 ## b. Màn mới
 
@@ -50,11 +50,11 @@ Tổng ≈ 111 KB. Không cần đọc: `01`, `06`, `09`, `10`, `13`, `14`, `17`
 | 13 | `08-tro-nang.md` | Bắt buộc | 1.8 |
 | 14 | `15-lop-premium.md` | Công thức từng phần · Đề xuất theo loại màn | 4.6 |
 | 15 | `token.md` | Chữ · Khoảng cách · Bo góc · Kích thước (§ Màu chỉ khi đổi màu: +10.2) | 6.4 |
-| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact | 10.3 |
+| 16 | `../uiux-web/references/so-do-may.md` (skill cạnh bên) | khung điện thoại cuộn được, kính | 4.0 |
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 124 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghiệm thu), `13` (trừ khi lập gói), `14`, `17`, `18`, `nghien-cuu/`.
+Tổng ≈ 106 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghiệm thu), `13` (trừ khi lập gói), `14`, `17`, `18`, `nghien-cuu/`.
 
 ## c. Form / sheet
 
@@ -78,7 +78,7 @@ Tổng ≈ 124 KB. Không cần đọc: `06`, `09`, `10`, `11` (chấm khi nghi�
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 115 KB. Không cần đọc: khuôn khác ở `02`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, `co-ban/du-lieu.md`, `co-ban/luong.md`, nhóm khác ở `mo-rong/`.
+Tổng ≈ 102 KB. Không cần đọc: khuôn khác ở `02`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, `co-ban/du-lieu.md`, `co-ban/luong.md`, nhóm khác ở `mo-rong/`.
 
 ## d. Màn chat / hộp thư
 
@@ -102,7 +102,7 @@ Tổng ≈ 115 KB. Không cần đọc: khuôn khác ở `02`, `06`, `09`, `10`,
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 116 KB. Rà soát màn chat: thêm `11-cham-diem.md` cả file (+9.8). Không cần đọc: `01`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, gói ngành khác (trừ đơn / báo giá mở từ hội thoại → `erp-b2b` §3 màn đó).
+Tổng ≈ 103 KB. Rà soát màn chat: thêm `11-cham-diem.md` cả file (+9.8). Không cần đọc: `01`, `06`, `09`, `10`, `14`, `15`, `17`, `18`, gói ngành khác (trừ đơn / báo giá mở từ hội thoại → `erp-b2b` §3 màn đó).
 
 ## e. Danh sách / chi tiết nghiệp vụ (ERP, kho, đơn)
 
@@ -125,7 +125,7 @@ Tổng ≈ 116 KB. Rà soát màn chat: thêm `11-cham-diem.md` cả file (+9.8)
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 124 KB. Sổ quỹ / thu chi trong app ERP → thêm `nganh/fintech.md` §3 màn đó. Không cần đọc: `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md` (trừ ScanView khi quét mã: +5.5).
+Tổng ≈ 112 KB. Sổ quỹ / thu chi trong app ERP → thêm `nganh/fintech.md` §3 màn đó. Không cần đọc: `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md` (trừ ScanView khi quét mã: +5.5).
 
 ## f. Màn tiền / thanh toán
 
@@ -147,7 +147,7 @@ Tổng ≈ 124 KB. Sổ quỹ / thu chi trong app ERP → thêm `nganh/fintech.m
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 119 KB. Màu tăng / giảm, tiền vào / ra: đo bằng `scripts/do-tuong-phan.py`, không cần đọc `token.md`. Không cần đọc: `01`, `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md`, `mo-rong/giao-tiep.md`.
+Tổng ≈ 106 KB. Màu tăng / giảm, tiền vào / ra: đo bằng `scripts/do-tuong-phan.py`, không cần đọc `token.md`. Không cần đọc: `01`, `06`, `09`, `10`, `14`, `17`, `18`, `co-ban/luong.md`, `mo-rong/media.md`, `mo-rong/giao-tiep.md`.
 
 ## g. Làm lại / redesign màn đang có
 
@@ -170,8 +170,40 @@ Giữ thứ tự khối, dữ liệu, thao tác của màn; đổi phong cách v
 | 13 | `08-tro-nang.md` | Bắt buộc · Lối thay cho cử chỉ | 2.4 |
 | 14 | `15-lop-premium.md` | Công thức từng phần · Đề xuất theo loại màn | 4.9 |
 | 15 | `token.md` | Chữ · Khoảng cách · Bo góc · Kích thước | 6.4 |
-| 16 | `templates/mobile-frame.html` (ngoài `references/`) | khung artifact (gốc + đề xuất) | 10.3 |
+| 16 | `../uiux-web/references/so-do-may.md` (skill cạnh bên) | khung điện thoại (đang chạy + đề xuất), kính | 4.0 |
 
 Gói thương hiệu: đọc `goi/<tên>/GOI.md` + file gói mà GOI.md chỉ cho đường này.
 
-Tổng ≈ 130 KB. Màn chat / tiền / form: thay mục 5–9 bằng thẻ của đường d / f / c. Rà nhiều màn: thêm `12-quy-trinh.md` §6 + `11-cham-diem.md` Mức lỗi khi rà nhiều màn (+3.1). Không cần đọc: `01` (trừ khi đổi điều hướng), `06`, `09`, `10`, `13`, `14`, `17`, `18`, `nghien-cuu/` (trừ tra ký hiệu).
+Tổng ≈ 111 KB. Màn chat / tiền / form: thay mục 5–9 bằng thẻ của đường d / f / c. Rà nhiều màn: thêm `12-quy-trinh.md` §6 + `11-cham-diem.md` Mức lỗi khi rà nhiều màn (+3.1). Không cần đọc: `01` (trừ khi đổi điều hướng), `06`, `09`, `10`, `13`, `14`, `17`, `18`, `nghien-cuu/` (trừ tra ký hiệu).
+
+## Tra cứu
+
+Một câu hỏi lẻ, không thuộc đường nào.
+
+| Cần | Đọc |
+|---|---|
+| Gói Viomni (omni-flow-app): quyết định, ánh xạ widget | `goi/viomni/GOI.md` |
+| Tab, đẩy hay sheet, ✕ ở đâu, ô tìm đặt đâu, kiểu thanh đáy | `01-dieu-huong.md` |
+| Khung từng loại màn (16 khuôn) | `02-khuon-man.md` |
+| Lưới, vùng ngón cái, khoảng cách theo quan hệ, lớp, bàn phím | `03-bo-cuc.md` |
+| Luật thành phần + chọn đúng thành phần | `04-thanh-phan.md` |
+| Thẻ 37 thành phần cơ bản (số đo, trạng thái, 4 nền tảng) | `thanh-phan-37.md` (mục lục → `co-ban/*.md`) |
+| Chữ, nút, số tiền, ngày, câu trống / lỗi | `05-noi-dung.md` |
+| Chuyển động, rung | `06-chuyen-dong.md` |
+| 5 trạng thái, phản hồi, ngoại tuyến, quyền | `07-trang-thai.md` |
+| Trợ năng | `08-tro-nang.md` |
+| Ngân sách làm mờ, tốc độ cảm nhận | `09-hieu-nang.md` |
+| iOS vs Android, Flutter / SwiftUI / Compose / RN, Apple Pay 4.9, Liquid Glass, iPhone Duo | `10-nen-tang.md` |
+| Chấm điểm 100 | `11-cham-diem.md` |
+| Quy trình, Appllama, artifact, nghiệm thu, rà nhiều màn, giao việc agent | `12-quy-trinh.md` |
+| Lập gói thương hiệu (9 quyết định, quyết định đã duyệt) | `13-goi-thuong-hieu.md` |
+| App thật đã học, mẫu xấu, mã màn Appllama | `14-tham-chieu.md` |
+| Lớp premium: bóng, số có hình, ô đầu dòng, đề xuất theo loại màn | `15-lop-premium.md` |
+| Mẫu cấp trên thành phần (xác nhận, nháp, lọc, chọn nhiều, nhập tiền…) | `16-mau.md` |
+| 32 thẻ lõi mở rộng: media, quét, bản đồ, ngày giờ, nhập tiền, chat… | `thanh-phan-mo-rong.md` (mục lục → `mo-rong/*.md`, 32 thẻ) |
+| Gói ngành (10): LMS, ERP/B2B, ecom, fintech, giao đồ / đặt chỗ, sức khoẻ, xã hội / chat, năng suất, nội dung, trợ lý AI | `nganh/README.md` |
+| Tên + giá trị token (Sáng / Tối / hc / Tối-hc) | `token.md` |
+| Hệ màu: vai ↔ iOS / M3 / Flutter, `fromSeed` Fidelity, ngưỡng theo vai, tương phản cao, mù màu | `17-he-mau.md` |
+| Icon: bộ theo nền tảng, cỡ, thanh tab, icon nghiệp vụ | `18-icon.md` |
+| Khung điện thoại cho artifact, kính, đo chữ trên kính | `../uiux-web/references/so-do-may.md` (không có skill `uiux-web` cạnh bên: `templates/mobile-frame.html`) |
+| Quét tĩnh code mobile (Flutter / SwiftUI / Compose / RN) | `scripts/do-tinh-mobile.mjs` (`node scripts/do-tinh-mobile.mjs <path>`) |

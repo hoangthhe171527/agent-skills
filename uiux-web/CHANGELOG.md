@@ -7,6 +7,110 @@ Quy ước phiên bản (semver):
 
 Nguồn sự thật là `references/*.md`. Trước khi đảo một quyết định, đọc `nghien-cuu/_quyet-dinh-gop.md`. Mỗi mục ghi rõ việc cần làm cho gói hoặc dự án, nếu có.
 
+## 2.13.0 — 2026-12-23
+
+MINOR: khung điện thoại cuộn được và cách làm kính, dùng chung cho web lẫn app. Người dùng: "Đưa vào skill", sau khi xem hai màn thử Liquid Glass. Chỉ nhận cách làm; bố cục hai màn thử không thành mẫu. Không đổi token, tên thẻ, K-số.
+
+### Thêm
+- **`dung-artifact.mjs --may=web|app`** + `templates/kit/khung-may.html`, `app.css`: máy 390 × 844 cuộn thật, lớp nổi `noi`, tấm `tam`, `data-cuon` / `data-xuong`, đủ trạng thái, cỡ chữ 200%, giảm trong suốt; `?sach=1` = màn trần để đo. Bảng tra: `references/so-do-may.md` (3,3 KB).
+- **`chup-do/do-kinh.mjs`**: đo chữ và icon trên kính ở mọi vị trí cuộn.
+
+### Đổi
+- **Số của kính (06 §8c)**: nền 60–80%, mờ 20–40px → nền 50–60%, mờ 12–20px. Đo được: trên 65% không còn thấy nội dung trôi bên dưới, dưới 45% chữ tụt khỏi 4.5:1.
+
+### Sửa
+- `chup-do` báo nhầm `chu-chong` khi chữ trôi dưới thanh kính, và `covered-text` khi lớp phủ đang ẩn (`opacity: 0`). Có kính thì nhắc chạy `do-kinh`.
+- Trang trắng mà bộ đo vẫn báo sạch (hai agent thử cùng gặp): `chup-do` FAIL `trang-trong`; `do-kinh` exit 1 khi mọi lớp kính đang ẩn.
+- `ban-phim` nhận file `.html` như các lệnh khác; vùng có tên (`region`, `group`, `dialog`) không còn bị báo "tên khác chữ thấy", vòng focus vẽ vào trong không còn bị báo cắt.
+
+## 2.12.0 — 2026-12-23
+
+MINOR: bố cục linh hoạt theo từng dự án. Người dùng: "đây chỉ là của VIOMNI… không dùng mẫu cho mọi trang, dự án khác được, cần linh hoạt"; "kể cả viomni cũng không nhất quyết theo màn có sẵn, theo chuẩn rule là được". Không đổi token, tên thẻ, K-số, luật Sàn.
+
+### Đổi
+- **Bỏ bước "chép màn mẫu gần nhất"** ở `SKILL.md`, `12`, `so-do-kit.md`. Thay bằng §Chọn bố cục: việc chính → khối cần có → chất riêng của sản phẩm → một câu lý do.
+- **`dung-artifact.mjs`** bắt buộc ô `bo-cuc:` (lý do chọn bố cục), hiện cạnh tên bản đề xuất; nhận `<template id="css">` để màn có lớp riêng.
+- **Dự án có kiểu nhất quán → theo dự án** (qđ 40). Gói thương hiệu được quyết vỏ và cách xếp quen thuộc (trước đây bị cấm); khuôn K là dàn gợi ý, đổi thứ tự được.
+- **Luật rút từ một dự án về đúng gói**: "6 tầng" danh sách, thanh lọc phải tách khung, biểu đồ bắt buộc ở Tổng quan, nền lưới chấm ở đăng nhập, cụm Chuông + Avatar → `goi/viomni.md`, `goi/evovi.md`. Chương chung chỉ còn nguyên tắc.
+- **Kit không khoá hình**: `strip` / `bon` mấy ô cũng được, `cot` chia cột bằng `--cot`, vỏ không sidebar, menu ngang (`brand` + `nav` trong `top`). Gói không có khối dark = dự án chỉ có chế độ sáng: không vẽ nút Tối, lệnh đo chỉ chạy Sáng.
+- **`doc-muc.mjs`**: thiếu khuôn, ngành hoặc thẻ thì chỉ in lựa chọn (trước đây in 27 KB rồi phải chạy lại); `=khong` khi không cái nào hợp; sai `--the` thì kể tên thẻ.
+
+### Sửa (thử thật: trung tâm dạy nhạc, menu ngang, chỉ có chế độ sáng)
+- Màn đặt lớp `.so` trùng ô đếm của kit → khối bẹp, chữ đè nhau, khối `hidden` cũng hiện. Giờ `dung-artifact.mjs` chặn CSS riêng trùng tên lớp kit (trừ vỏ và khung lớn), kit có `[hidden] { display: none !important }`.
+- **Cờ mới `chu-chong` (Sàn, FAIL)** trong `chup-do`: chữ đè lên chữ, đo ở từng màn cuộn. Trước đây màn vỡ như trên vẫn "0 FAIL".
+- Artifact mở ở 390 / 768 tự vẽ đúng khổ; lệnh chụp in ra mở thẳng bản đề xuất. Trước đây đo trên bản 1440 thu nhỏ nên báo lỗi oan.
+
+### Chuyển chỗ
+- `templates/kit/mau-*.html` → `templates/kit/tham-khao-viomni/`: chỉ để xem lại điều từng duyệt, không phải khuôn.
+
+### Việc cho gói / dự án
+- Thân màn viết từ 2.11.0 phải thêm `bo-cuc:` ở dòng đầu mới ghép lại được.
+
+## 2.11.0 — 2026-12-23
+
+MINOR: kit màn mẫu rút từ 4 artifact người dùng đã duyệt (20–22/12), để artifact đẹp đều mà agent đọc ít hơn. Không đổi token, tên thẻ, K-số.
+
+### Thêm
+- **`templates/kit/`**: `kit.css` (thành phần, sáng + tối), `khung.html` (khung so sánh), `icon.json` (49 icon), `goi/viomni.css`, `goi/evovi.css`, 4 màn mẫu `mau-danh-sach`, `mau-chi-tiet`, `mau-form`, `mau-dashboard`.
+- **`scripts/dung-artifact.mjs`**: ghép thân màn thành artifact so sánh. Dừng khi thiếu 3 điểm giữ, tiền rút gọn, emoji, quá 1 nút chính, quá 3 câu "Cần chốt", icon lạ.
+- **`references/so-do-kit.md`**: bảng tra lớp, thêm vào 8 đường có dựng artifact. Đường `man-app` bỏ `03` §1, §4 và `08` §1 vì kit đã mang sẵn.
+- **Bước "3 điểm bản cũ phải giữ"** ở `SKILL.md` bước 5 và `12` bước 5. Lý do: người dùng 3 lần nói bản cũ đẹp hơn hoặc đòi làm lại như cũ (01/12, 09/12, 14/12).
+- **`references/goi/evovi.md`**: số và quyết định riêng của Evovi ERP.
+- **`scripts/tests/kit.test.mjs`** (13 ca), nối vào `chay-kiem.ps1`.
+- **`templates/kit/goi/_mau.css`**: khuôn gói màu để chép cho dự án chưa có gói; `dung-artifact.mjs` tự đưa `@import` phông lên đầu trang. Lớp mới: `hoi` (hộp xác nhận), `btn xoa`, `nhom`, `details.xem`. Rút từ 3 lần thử với agent sạch: chỗ nào họ phải tự viết CSS thì kit có sẵn.
+
+### Sửa
+- **Thanh lọc còn một chuẩn**: tách khỏi khung bảng (`04` §bảng theo `nganh/erp-b2b.md`, người dùng duyệt 20/12), thay bản 18/12 đặt trong thẻ bảng.
+- **Luật chung hết số của một dự án**: sidebar 2 cột 64–80 + 200–240, header 48–56 một biến; `h1` một lần, vị trí theo loại màn.
+- **Mục đang chọn** không còn gợi ý vạch bên trái (khớp luật cấm vạch màu ở cạnh).
+- **`do-tuong-phan.mjs`** đọc được token trong artifact `.html`; **`chup-do`** tìm `h1` đang hiện, không lấy `h1` ẩn ở cột kia.
+- **`do-tuong-phan.mjs`** với artifact: token kit không dùng gộp một dòng, không tính là trượt; thiếu token gốc vẫn là lỗi.
+
+### Bỏ
+- **`templates/web-so-sanh.html`** (29 KB, có vạch trái 3px và nút chuyển đoạn tô đặc, trái góp ý người dùng) → dùng `dung-artifact.mjs`.
+
+Việc cho gói / dự án: Evovi: màn mới theo thanh lọc chuẩn chung, màn cũ sửa khi có dịp.
+
+## 2.10.0 — 2026-12-23
+
+MINOR: đường đọc theo việc, để agent đọc đúng chương mà không phải mở từng file. Lý do: trong 78 phiên dùng skill, các chương khuôn trang, trạng thái, icon có 0 lượt mở. Không đổi luật Sàn, token, tên thẻ, K-số.
+
+### Thêm
+- **`scripts/doc-muc.mjs`**: một lệnh in đúng các mục của một đường (`man-app`, `form`, `dashboard`…), chia phần ≤ 28 KB (tính theo byte, vì công cụ Bash cắt theo byte). `--them="16:4"` lấy mục lẻ, `--muc-luc=16` xem tiêu đề mục. File này giống hệt bản ở `backend-db-architecture`.
+- **`references/00-duong-doc.md`**: 15 đường, mỗi đường cộng `SKILL.md` ≤ 60 KB với mọi gói ngành và khuôn đã kiểm.
+- **`references/so-do-nhanh.md`**: bảng "Số đo nhanh" dời nguyên văn từ `SKILL.md`; các đường có vẽ màn tự in kèm.
+- **`scripts/tests/duong-doc.test.mjs`**: kiểm trần dung lượng, mục trỏ tới có thật, cổng và luật cứng còn đủ. Đã nối vào `chay-kiem.ps1`.
+
+### Sửa
+- **`SKILL.md`** 17,6 → 11,0 KB: gộp các luật cứng cùng chủ đề, bỏ bảng "Đọc gì khi nào" và "Công cụ" (đã có ở đường `nghiem-thu` và `scripts/README.md`), `description` còn ≤ 1024 ký tự.
+
+Đổi mục (`## `, `### `) của một chương thì chạy lại `duong-doc.test.mjs`.
+
+## 2.9.0 — 2026-12-22
+
+MINOR: `references/03-bo-cuc.md` thêm luật thanh công cụ thiếu chỗ thì tìm + lọc xuống hàng cùng một cụm, lọc sát phải (nguồn: người dùng góp ý nút đứng giữa, lặp ở 3 màn Viomni, PR #375).
+
+## 2.8.0 — 2026-12-22
+
+MINOR: Đúc kết 3 quy tắc tối giản & rõ nét cho màn `[app]` và hộp thư CSKH từ artifact Evo Helpdesk (góp ý người dùng qua `hoc-chon-loc.md`).
+
+### Thêm & Sửa
+- **`references/04-thanh-phan.md` §1**: thêm luật **Không dùng thanh màu dọc ở đầu/cạnh phần tử & chống lặp thông tin** (bỏ `border-left: 3–4px` / vạch dọc ở dòng chọn và ghi chú, dùng nền mềm + viền mảnh `1px`; không lặp tên dự án/kênh/trạng thái ở nhiều cột; ẩn thuật ngữ kỹ thuật thừa khỏi màn nghiệp vụ).
+- **`references/nganh/inbox-cskh.md` §5**: thêm luật **Bộ lọc hộp thư dạng tab gạch chân tối giản (`Tất cả` | `Chưa đọc`) & in đậm hội thoại chưa đọc** (bỏ khung hộp xám segmented và pill "N hội thoại mới"); cập nhật quy ước **Dòng hội thoại 2 dòng gọn + logo/icon kênh nhỏ (`28×28`)** thay cho dòng chữ kênh dài trên danh sách (đánh dấu Ngưng quy ước cũ).
+- **`SKILL.md`**: nâng phiên bản lên `2.8.0`.
+
+Việc cho gói / dự án: đồng bộ các bản chép bằng `dong-bo-skill-web.ps1 -Apply`.
+
+## 2.7.0 — 2026-12-20
+
+MINOR: Chuẩn hoá quy tắc danh sách & bộ lọc ERP 6 tầng (`K1`) từ đợt rà soát 48 màn hình Viomni (đã duyệt & triển khai PR #357–#360).
+
+### Thêm
+- **`references/nganh/erp-b2b.md` §5**: thêm luật **Chuẩn danh sách & bộ lọc ERP 6 tầng (`K1`)** — tách rõ tab cấp trên (0 cuộn ngang), `PageHeader` chứa mọi nút hành động (≤ 1 nút xanh chính), dải KPI đủ số `tabular-nums` (vạch trên 2px, không lặp thành tab), `ListToolbar` tách khỏi thẻ bảng (`tabs` → `search` → `FilterPopover`), `ActiveFilterChips`, và `TablePanel` phẳng.
+- **`SKILL.md`**: nâng phiên bản lên `2.7.0`.
+
+Việc cho gói / dự án: đồng bộ các bản chép bằng `dong-bo-skill-web.ps1 -Apply`.
+
 ## 2.6.0 — 2026-12-18
 
 MINOR: Tinh lọc bộ luật thực chiến từ hoàn thiện prototype Evovi ERP (gộp gọn vào luật sẵn có, giữ skill gọn).

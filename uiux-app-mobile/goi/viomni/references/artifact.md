@@ -21,13 +21,14 @@ python -I "$HOME/.claude/skills/uiux-app-mobile/goi/viomni/scripts/sync-kit-toke
    - `mau-da-duyet` — Ứng dụng, Đơn hàng, Ghi thu, Kho, Chi tiết đơn.
    - `mau-premium` — lớp premium (`.pr`, Dòng việc, Chi tiết việc; phone thêm class `pr`).
    - `mau-chat` — hội thoại (khối `.th-*`): màn Hội thoại, Nhóm · kênh chỉ đọc.
-   - Mỗi mẫu có nguồn `*.src.html`; sửa nguồn, không sửa `.html` đã dựng. Chép khối từ nguồn.
+   - Mỗi mẫu có nguồn `*.src.html`; sửa nguồn, không sửa `.html` đã dựng. Mẫu cho mượn **khối**, không cho mượn bố cục: thứ tự và loại khối chọn theo khuôn + việc của màn.
 3. Dựng (chạy trong thư mục kit, hoặc đưa đường dẫn đủ):
    ```powershell
    cd "$HOME/.claude/skills/uiux-app-mobile/goi/viomni/kit"
    & "C:/Program Files/nodejs/node.exe" build.mjs <src.html> <out.html>
    ```
    Thay `{{KIT}}`, `{{ICONS}}`, `{{KITJS}}`; nhúng `{{IMG:…}}` thành base64. Dựng lại 3 mẫu sau khi kit đổi: `build.mjs mau-chat.src.html mau-chat.html` (tương tự `mau-premium`, `mau-da-duyet`).
+   Kit này là ảnh tĩnh. Cần xem thanh kính, thanh tab thu gọn lúc cuộn: `uiux-web/references/so-do-may.md` (`--may=app`), gói màu chép giá trị `--a-canvas`, `--a-card`, `--a-ink`… sang tên không có `a-`.
 4. Kit đã có sẵn luật hình (khung 410 × 864, lớp, `nowrap`, mép mờ màn tab, icon `<symbol>` trong `kit/icons.svg`). Đừng phá; class mới đặt tên riêng (`.lead` từng trùng `.p .r .lead` → icon bị tô đỏ). Ghi chú ngoài khung qua `window.KIT_POINTS`.
 5. Dữ liệu: tên, mã đơn, số tiền lấy từ demo / code; tên công ty, người là mẫu — nói rõ.
 6. Kit vẽ theo luật + giá trị ở `he-thong.md`. Chỗ code chưa theo luật: kit vẽ theo luật, ghi lệch ở `dong-nhat.md` / `GOI.md` § Việc cho app.

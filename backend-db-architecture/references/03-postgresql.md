@@ -107,15 +107,22 @@
 PostgreSQL sẽ xin khoá `ACCESS EXCLUSIVE` khi chạy một số lệnh `ALTER TABLE` — trên bảng có traffic, lệnh đó chặn **toàn bộ đọc/ghi** nếu chờ 1 query chậm phía trước (Lock Queue Explosion).
 
 ### Luật bắt buộc khi viết Migration PostgreSQL:
-1. **Luôn đặt `lock_timeout` và `statement_timeout`** ở đầu migration:
+1. **Luôn đặt `lock_timeout` và `statement_timeout`** ở đầu migration (trừ migration tạo index, xem mục 2):
    ```sql
    SET lock_timeout = '3s';
    SET statement_timeout = '30s';
    ```
-2. **Tạo / xoá Index luôn dùng `CONCURRENTLY`** (chạy ngoài transaction block):
+2. **Tạo / xoá Index luôn dùng `CONCURRENTLY`**, để riêng một migration, chạy ngoài transaction block:
    ```sql
+   SET lock_timeout = '3s';
+   SET statement_timeout = 0; -- dựng index bảng lớn có thể mất hàng giờ; để 30s là bị huỷ giữa chừng
+   -- Lần chạy trước bị huỷ sẽ để lại index INVALID. Có dòng trả về thì DROP trước, rồi mới tạo lại:
+   SELECT c.relname FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid
+     WHERE c.relname = 'idx_submissions_learner' AND NOT i.indisvalid;
+   -- DROP INDEX CONCURRENTLY idx_submissions_learner;
    CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_submissions_learner ON quiz_submissions (learner_id, submitted_at DESC);
    ```
+   `IF NOT EXISTS` chỉ so tên: gặp index INVALID cùng tên nó bỏ qua và báo thành công, trong khi truy vấn không dùng được index đó mà mỗi lần ghi vẫn tốn công cập nhật. Chạy xong phải kiểm lại `indisvalid`.
 3. **Thêm `CHECK` / `FOREIGN KEY` trên bảng đang chạy dùng 2 bước `NOT VALID` → `VALIDATE`:**
    ```sql
    ALTER TABLE invoices ADD CONSTRAINT chk_positive CHECK (amount_minor >= 0) NOT VALID; -- khoá cực nhanh
@@ -127,3 +134,4 @@ PostgreSQL sẽ xin khoá `ACCESS EXCLUSIVE` khi chạy một số lệnh `ALTER
    - *Đợt 3 (Contract):* Thêm `CHECK (col IS NOT NULL) NOT VALID` → `VALIDATE CONSTRAINT` → `ALTER TABLE ... ALTER COLUMN col SET NOT NULL` (trên PG ≥ 12, Postgres tận dụng constraint đã validate để đặt `NOT NULL` mà không scan toàn bảng!).
 5. **Đổi tên hoặc xoá cột (KHÔNG làm trực tiếp trong 1 lần deploy):**
    - Thêm cột mới → Dual-write & backfill → Chuyển code đọc sang cột mới → Ngừng đọc/ghi cột cũ hoàn toàn (đợi hết các bản deploy cũ) → Mới `DROP COLUMN` ở đợt phát hành tiếp theo.
+6. **`down()` không `DROP TABLE`:** chỉ gỡ index, constraint hoặc cột vừa thêm. Muốn bỏ bảng thật thì viết một migration mới, sau khi đã sao lưu và không còn code nào đọc.

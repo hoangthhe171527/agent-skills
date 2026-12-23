@@ -30,6 +30,7 @@ Chạy **sau** mỗi lần gặp một trong các trường hợp sau, không ch
 |---|---|
 | Đúng cho mọi app | **Lõi:** đúng chương hay thẻ thành phần liên quan trong `references/` (`thanh-phan*.md`, `01…17`; sửa tại chỗ) |
 | Chỉ đúng cho một ngành | Gói ngành `references/nganh/<ngành>.md` |
+| Bố cục của một màn được duyệt | Gói của dự án đó, ghi là **tham khảo, không bắt buộc**; không đưa lên lõi, không thành khuôn cho màn sau, kể cả trong chính dự án đó |
 | Chỉ đúng cho một thương hiệu hay dự án (Viomni) | Gói thương hiệu `references/goi/<tên>.md` (Viomni: `references/goi/viomni.md`) |
 
 ## 4. Cách ghi một luật

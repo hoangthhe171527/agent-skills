@@ -42,10 +42,10 @@ Mô hình cấu trúc (chọn theo việc, ghi vào bản IA): **bệ phóng** (
 
 ## 3. Sidebar [app]
 
-Mô hình chuẩn cho app nghiệp vụ nhiều phân hệ (`ERP` / `SaaS`): **Sidebar 2 cấp dạng 2 cột liên tục (Dual-Rail)**.
+App nghiệp vụ **≥ 4 phân hệ, mỗi phân hệ ≥ 4 mục** (ERP, SaaS lớn): **sidebar 2 cấp dạng 2 cột liên tục (dual-rail)**. Ít hơn: một cột 200–240 có tiêu đề nhóm. Số cố định của từng dự án nằm ở gói thương hiệu (`goi/`), không chép số của dự án này sang dự án khác.
 
 ```
-┌─ Cột 1 (72px) ─┬─ Cột 2 (204px) ─────────────────────┐
+┌─ Cột 1 (64–80) ┬─ Cột 2 (200–240) ───────────────────┐
 │ [Logo 40×40]   │ Tên phân hệ · Tổ chức ▾             │
 │ [Icon + Cấp 1] │ ─────────────────────────────────── │
 │ [Icon + Cấp 1] │   Mục cấp 2 (chữ thường, không icon)│
@@ -58,7 +58,7 @@ Mô hình chuẩn cho app nghiệp vụ nhiều phân hệ (`ERP` / `SaaS`): **S
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| **Sidebar 2 cấp dạng 2 cột liên tục (Dual-Rail) & Cài đặt 3 tầng** — Cột 1 `72px` (icon 20px + nhãn cấp 1 dưới icon + `Cài đặt` ghim đáy) + Cột 2 `204px` (mục cấp 2 của phân hệ đang chọn, kể cả `Cài đặt`); nút thu gọn Cột 2 đặt ở góc trái Topbar (thay `☰` ở desktop `≥ 840px`). Khu vực `Cài đặt` có nhiều nhóm cấu hình dùng **menu 3 tầng dọc** (`208px` cột tầng 3 + Breadcrumb 3 tầng `Cài đặt › Cấp 2 › Cấp 3`), không dùng tab ngang dễ rớt dòng. *(Sai: 8 tab ngang rớt thành 2 hàng; Đúng: cột dọc 208px bên trái bảng)* | 72 + 204 (+ 208) | [app] | Chuẩn | 2026-12-18, Evovi ERP v2.6.0, góp ý người dùng · E |
+| **Dual-rail**: cột 1 icon 20 + nhãn cấp 1 dưới icon, `Cài đặt` ghim đáy; cột 2 là mục cấp 2 của phân hệ đang chọn; nút thu gọn cột 2 ở góc trái Topbar (`☰` chỉ khi hẹp). `Cài đặt` nhiều nhóm → thêm **cột dọc tầng 3** + breadcrumb 3 tầng, không dùng tab ngang dễ rớt dòng. *(Sai: 8 tab ngang rớt thành 2 hàng; Đúng: cột dọc bên trái bảng)* | 64–80 + 200–240 (+ 200–240) | [app] | Chuẩn | góp ý người dùng 18/12/2026 · E |
 | Dòng mục cao bằng `control-sm`–`control-md`; icon 16–20 cùng một bộ nét; nhãn `text-sm`; khoảng icon–nhãn `space-8` | 32–36 | [app] | Hoàn thiện | số đo 23 màn · B |
 | Mục hiện tại có ≥ 2 tín hiệu thị giác (nền `selected` + đậm / icon đặc…) và `aria-current="page"` | ≥ 2 | [chung] | Sàn | NN/g · B; WCAG 1.4.1 · A |
 | Nền mục đang chọn trung tính (`selected`); không sọc màu trái dày, không tô màu nhấn cả dòng | — | [app] | Hoàn thiện | số đo 23 màn (1/23 dùng sọc) · B |
@@ -71,7 +71,7 @@ Mô hình chuẩn cho app nghiệp vụ nhiều phân hệ (`ERP` / `SaaS`): **S
 | Dưới tablet sidebar thành drawer (không thành rail): topbar 48–56 + nút "Menu" → ngăn trái có nhốt focus, Esc / chạm nền / đổi route là đóng | < 840 · ngăn 280–320 | [app] | Chuẩn | qđ 17, 18; số đo 23 màn |
 | Ở 390 px sidebar không chiếm cố định > 30% bề rộng (thành drawer; drawer mở thì phủ, không đẩy nội dung) | ≤ 30% | [app] | Sàn | số đo 23 màn · B; WCAG 1.4.10 · A |
 | Không dùng `role="menu"` / `menubar` cho điều hướng site; dùng `nav` + danh sách link, nhóm con là disclosure | — | [chung] | Sàn | APG disclosure · A |
-| **Không cuộn dọc & không lặp tiêu đề trang** — cả Cột 1 lẫn Cột 2 nằm gọn trong viewport desktop (`scrollHeight <= clientHeight`, không thanh cuộn dọc); tiêu đề trang (`h1`) nằm một lần duy nhất trong Breadcrumb Topbar, không lặp `h1` thứ hai trong `<main>`. | ≤ 2 cấp · 0 cuộn dọc | [app] | Chuẩn | 2026-12-18, prototype Evovi ERP · E |
+| **Menu không cuộn, tiêu đề không lặp**: các cột menu nằm gọn trong viewport desktop (`scrollHeight <= clientHeight`). Một `h1` mỗi màn, đặt ở **PageHeader** khi màn có số đếm hoặc nút hành động (danh sách, tạo / sửa), ở tên bản ghi (chi tiết), ở mục cuối **Breadcrumb** khi màn không có PageHeader; chỗ còn lại không nhắc lại tên màn bằng chữ to. | 0 cuộn dọc · 1 `h1` | [app] | Chuẩn | góp ý người dùng 18/12/2026 · E; chuẩn danh sách đã duyệt 20/12/2026 |
 
 **Huy hiệu trên mục** (qđ 25): hàng đợi cần xử lý (Hộp thư, Chờ duyệt, Quá hạn) → **số** `text-xs` `ink-muted` căn phải, không nền đỏ; ≥ 1.000 → "999+". "Có mới" không cần đếm → chấm. Đỏ chỉ khi khẩn / lỗi. Không đếm tổng bản ghi ("Khách hàng 12.480" là sai). Ở rail: số → chấm. Số đổi → đọc qua `role="status"` kèm ngữ cảnh ("Hộp thư: 5 chưa đọc").
 
@@ -81,13 +81,13 @@ Mô hình chuẩn cho app nghiệp vụ nhiều phân hệ (`ERP` / `SaaS`): **S
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Topbar cao 48–56, dính; khoá **cùng một chiều cao `--header-h` (`56px`)** qua cả 3 vùng đầu (Cột 1 logo · Cột 2 tiêu đề phân hệ · Topbar chính) với đường viền đáy chạy thẳng liền mạch (`0px` lệch bậc). Góc trái đặt nút thu gọn Cột 2 (`≥ 840px`, `☰` chỉ hiện `< 840px`), Breadcrumb mang tiêu đề `h1` duy nhất của màn (không lặp tiền tố tên app khi đã có Logo bên trái, không lặp `h1` dưới `<main>`). | 56px đều 3 vùng | [app] | Chuẩn | Carbon shell · C; Evovi ERP v2.6.0, góp ý người dùng |
-| Ô tìm toàn cục **hiện sẵn** (không chỉ icon) kèm gợi ý phím `⌘K` / `Ctrl K` theo hệ điều hành; với app dày bảng nghiệp vụ đã có ô tìm gắn từng bảng, dùng phím tắt `⌘K`/`Ctrl K` ngầm để giữ Topbar thoáng | rộng ≥ 320 hoặc `⌘K` ngầm | [app] | Chuẩn | NN/g search-visible · B; Evovi ERP v2.6.0 |
+| Topbar cao 48–56, dính; **một biến `--header-h`** cho mọi vùng đầu (logo · tiêu đề phân hệ · Topbar) để đường viền đáy chạy thẳng, lệch 0. Góc trái: nút thu gọn menu + Breadcrumb; không lặp tên app khi đã có logo bên trái. | 48–56, đều các vùng | [app] | Chuẩn | Carbon shell · C; góp ý người dùng 18/12/2026 · E |
+| Ô tìm toàn cục **hiện sẵn** (không chỉ icon) kèm gợi ý phím `⌘K` / `Ctrl K` theo hệ điều hành; với app dày bảng nghiệp vụ đã có ô tìm gắn từng bảng, dùng phím tắt `⌘K`/`Ctrl K` ngầm để giữ Topbar thoáng | rộng ≥ 320 hoặc `⌘K` ngầm | [app] | Chuẩn | NN/g search-visible · B; góp ý người dùng 18/12/2026 · E |
 | Chuông mở bảng nổi neo vào chuông, không chuyển trang; "Xem tất cả" mới sang trang → 16 §14 | — | [app] | Chuẩn | quy ước Gmail/Jira/Linear · D |
 | Nút tài khoản: avatar + `aria-label` chứa đúng tên hiển thị; menu gồm hồ sơ, giao diện (sáng/tối/hệ thống), đổi tổ chức, đăng xuất (cuối) | — | [app] | Sàn (tên) / Chuẩn (menu) | WCAG 2.5.3 · A |
 | Nút icon trên topbar có tên + tooltip; vùng bấm theo qđ 1 | ≥ 24 | [chung] | Sàn | WCAG 2.5.8 · A |
 | Hai phần tử dính không chồng `top:0`; phần tử dính không che phần tử đang focus (`scroll-padding` → 09 §6) | — | [chung] | Sàn | WCAG 2.4.11 · A |
-| **Tiện ích góc phải Topbar gọn vào Chuông + Avatar (`≤ 300px`, không cuộn)**: không bày nút Sáng/Tối hay Vai trò rời trên Topbar; gom Không gian làm việc (`Tổ chức + Chi nhánh` 1 hàng 2 cột), Đổi vai trò (1 hàng select), Giao diện (`Sáng\|Tối\|Hệ thống`), Cài đặt và Đăng xuất vào popover Avatar gọn không có thanh cuộn. *(Sai: danh sách vai trò dài ~540px có thanh cuộn; Đúng: popover gọn `≤ 300px`, không cuộn)* | ≤ 300px · 2 nút | [app] | Chuẩn | 2026-12-18, Evovi ERP v2.6.0, góp ý người dùng · E |
+| **Góc phải Topbar chỉ giữ thứ dùng hằng ngày** (chuông, avatar, thêm 1–2 mục nếu dùng thật): việc hiếm (đổi vai trò, tổ chức, Sáng / Tối, đăng xuất) vào menu Avatar, menu không có thanh cuộn. *(Sai: danh sách vai trò dài ~540px có thanh cuộn)* | ≤ 4 mục | [app] | Chuẩn | góp ý người dùng 18/12/2026 · E |
 
 **Header [mkt]**: logo trái (link về trang chủ, `aria-label`) · 3–7 mục · 1 CTA nút riêng bên phải · đăng nhập là link phụ.
 

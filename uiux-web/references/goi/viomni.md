@@ -99,6 +99,17 @@ Màu thương hiệu cố định (không đổi theo theme): `--ink #0B1A33` ·
 4. **`DESIGN.md` lỗi thời** — đã sửa 27/11: bỏ luật `FittedBox(scaleDown)` cho tiền và màu app cũ; phần app trỏ `uiux-app-mobile/goi/viomni` (`GOI.md`, `references/he-thong.md`).
 5. **Phông**: giữ Inter (đang nạp) và bỏ "Be Vietnam Pro" khỏi đầu ngăn xếp, hay nạp thật Be Vietnam Pro?
 
+## Màn đã duyệt (tham khảo, không bắt buộc)
+
+Người dùng 23/12/2026: "kể cả viomni cũng không nhất quyết theo màn có sẵn, theo chuẩn rule là được". Bố cục màn Viomni chọn theo luật (`so-do-kit.md` §Chọn bố cục); 4 màn ở `templates/kit/tham-khao-viomni/` chỉ để xem khi cần nhớ lại điều từng duyệt, không bắt buộc và không chép làm khuôn.
+
+| Màn (duyệt) | Điều người dùng đã đồng ý ở màn đó |
+|---|---|
+| Danh sách đơn (20/12, PR #357–#360) | Tab cấp trên → đầu trang có số đếm + hành động → dải số bấm để lọc → một hàng lọc tách khỏi khung bảng, lọc phụ trong "Bộ lọc (N)" → chip → bảng phẳng |
+| Chi tiết khách (21/12) | Hồ sơ xem trước, bấm "Chỉnh sửa" mới mở ô nhập; việc đang chạy ở đầu; tab một hàng, thừa thì "Thêm" |
+| Tạo đơn (21/12) | Trái chọn hàng, phải là đơn đang soạn; tổng tiền và nút chính luôn thấy |
+| Tổng quan (22/12) | Chỉ xem, không nút tạo; việc cần làm bên trái, kết quả so chỉ tiêu bên phải |
+
 ## Soát nhanh
 
 - Dùng biến Viomni theo bảng ánh xạ, không hex trong component.

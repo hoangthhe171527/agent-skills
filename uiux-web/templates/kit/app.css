@@ -1,0 +1,11 @@
+/* Lớp app điện thoại, đứng sau kit.css khi ghép --may=app: tên token của uiux-app-mobile (references/token.md) nối vào token kit, cỡ chữ và vùng chạm theo ngón tay.
+   Gói của app chỉ cần ghi đè các tên ở hai khối đầu. Không quyết bố cục. */
+:root {
+  --canvas: #f2f2f7; --card: #ffffff; --sheet: #f2f2f7; --fill: #e9e9ee; --muted: #5c5c62; --sep: #dcdce1; --field-edge: #76767a; --accent: #0060cc; --accent-fill: #0052ae; --on-accent: #ffffff; --ink: #111113;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, sans-serif; --control: 44px; --row: 52px; --radius-m: 12px; --radius-l: 22px;
+}
+:root[data-theme="dark"] { --canvas: #000000; --card: #1c1c1e; --sheet: #1c1c1e; --fill: #2c2c2e; --muted: #aeaeb2; --sep: #38383a; --field-edge: #8e8e93; --accent: #6bb1ff; --accent-fill: #6bb1ff; --on-accent: #001a38; --ink: #f2f2f7; }
+:root { --bg: var(--canvas); --surface-1: var(--card); --surface-2: var(--card); --surface-3: var(--fill); --ink-muted: var(--muted); --line: var(--sep); --line-strong: var(--field-edge); --line-btn: var(--sep); --action: var(--accent-fill); --action-ink: var(--on-accent); --action-hover: var(--accent-fill); --link: var(--accent); --selected: var(--fill); --focus: var(--accent); --skeleton: var(--fill); }
+:root[data-theme="dark"] { --bg: var(--canvas); --surface-1: var(--card); --surface-2: var(--card); --surface-3: var(--fill); --ink-muted: var(--muted); --line: var(--sep); --line-strong: var(--field-edge); --line-btn: var(--sep); --action: var(--accent-fill); --action-ink: var(--on-accent); --action-hover: var(--accent-fill); --link: var(--accent); --selected: var(--fill); --focus: var(--accent); --skeleton: var(--fill); }
+.mh { font: 17px/22px var(--font); } .mh h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .mh h2 { font-size: 20px; line-height: 26px; } .mh :is(.phu, .mo.phu) { font-size: 13px; line-height: 18px; }
+.mh button:not([class]) { border: 0; background: none; padding: 0; } .mh .btn { min-height: 50px; border-radius: 14px; font-size: 17px; } .mh .panel { border: 0; border-radius: var(--radius-l); box-shadow: none; } .mh .ds li { min-height: 52px; } .mh svg.i { width: 22px; height: 22px; }

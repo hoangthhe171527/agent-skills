@@ -91,7 +91,7 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 **Dùng khi** việc cần xử lý lần lượt (hộp thư, chờ duyệt, phiếu hỗ trợ), thường đi với panel chi tiết (khuôn K7; khối hàng đợi ở K4).
 - **Giải phẫu**: dòng: [checkbox] · [avatar / kênh] · tiêu đề + đoạn trích 1 dòng · thời gian · trạng thái / người nhận · chấm chưa đọc. Đầu danh sách: bộ lọc nhanh (Của tôi · Chưa xử lý · Tất cả) + số đếm.
 - **Số đo**: dòng 56–72 (hai dòng); trích `text-sm` `ink-muted` cắt 1 dòng (có xem đủ ở chi tiết); thời gian căn phải `text-xs`; chưa đọc = chữ đậm + chấm (không chỉ màu).
-- **Trạng thái**: đang mở (nền `selected` + vạch); chưa đọc; đã gán; mục mới đến không chèn làm nhảy danh sách → "Có 3 mục mới" (nút). Xử lý xong mục → tự chọn mục kế (tuỳ chọn, nhất quán).
+- **Trạng thái**: đang mở (nền `selected` + tên đậm); chưa đọc; đã gán; mục mới đến không chèn làm nhảy danh sách → "Có 3 mục mới" (nút). Xử lý xong mục → tự chọn mục kế (tuỳ chọn, nhất quán).
 - **Phím & ARIA**: danh sách `ul` / `li` với link / nút; phím J / K (lên / xuống), E (xong) là lối phụ, tắt được (WCAG 2.1.4), hiện trong tooltip. Mục đang mở `aria-current="true"`. Số chưa đọc đổi → `role="status"`.
 - **Lỗi hay gặp**: danh sách tự nhảy khi tin mới đến; mất vị trí khi quay lại; chưa đọc chỉ khác màu.
 
@@ -99,7 +99,7 @@ Mục đích: thẻ thành phần cùng khuôn (Dùng khi / Không dùng khi · 
 **Dùng khi** khu vực có nhiều trang con (Cài đặt, Báo cáo, hồ sơ khách: Tổng quan · Đơn · Hoạt động). Luật vị trí / số tầng → 01.
 - **Giải phẫu**: ngang (dưới PageHeader / RecordHeader, kiểu tab) hoặc dọc (cột trái của khu vực Cài đặt, có tiêu đề nhóm).
 - **Số đo**: ngang cao `control-md`, nhãn 1–2 chữ; dọc mục `control-sm`–`control-md`, cột 200–240; nhẹ hơn điều hướng chính về thị giác.
-- **Trạng thái**: mục hiện tại ≥ 2 tín hiệu (vạch / nền + đậm); tràn ngang → cuộn có nút mũi tên.
+- **Trạng thái**: mục hiện tại ≥ 2 tín hiệu (dọc: nền + đậm; ngang: gạch chân + đậm); tràn ngang → cuộn có nút mũi tên.
 - **Phím & ARIA**: `<nav aria-label="Cài đặt">` + danh sách link; mục hiện tại `aria-current="page"`. **Không** dùng `tablist` cho LocalNav đổi URL.
 - **Lỗi hay gặp**: trông giống hệt tab trong trang; lặp lại mục của sidebar.
 

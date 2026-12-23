@@ -18,7 +18,7 @@ import { Browser, sleep } from './lib/cdp.mjs';
 import { probe, frame, layout, app, colourShare } from './lib/probe.mjs';
 import { judge, judgeLayout, judgeApp, APP_SKIP } from './lib/rules.mjs';
 import { viewportClass as vpName, screenshotLabel, isInspectionScreenshot } from './lib/inspection-files.mjs';
-import { doUiux } from './lib/do-uiux.mjs';
+import { doUiux, chuChong } from './lib/do-uiux.mjs';
 import { moTab, choXong } from './lib/phien.mjs';
 import { giaLap, TRANG_THAI } from './lib/gia-lap.mjs';
 
@@ -35,7 +35,7 @@ const GU = new Set([
 
 // Phát hiện được giữ mức FAIL (Sàn / ảnh hỏng); mọi FAIL khác hạ WARN.
 const SAN = new Set(['contrast', 'overflow', 'cat-mep', 'vung-bam-sat', 'broken-image', 'covered-text', 'clipped-text',
-  'anh-khong-hop-le', 'chu-tran-khung', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error',
+  'anh-khong-hop-le', 'trang-trong', 'chu-tran-khung', 'chu-chong', 'reduced-hidden', 'placeholder-data', 'sidebar-phone', 'script-error',
   'thieu-lang', 'viewport-khoa-zoom']);
 
 const args = process.argv.slice(2);
@@ -80,7 +80,8 @@ if (phienFile) {
 // File cục bộ được phục vụ qua http 127.0.0.1 để đường dẫn tương đối, fetch, module chạy như khi host thật.
 let url = target; let server = null;
 if (!/^https?:\/\//.test(target)) {
-  const file = resolve(target);
+  const [tep, truyVan] = target.split(/\?(.*)/s); // nhận "man.html?mode=de-xuat"
+  const file = resolve(tep);
   if (!existsSync(file)) { console.error('Không có file: ' + file); process.exit(2); }
   const cwd = resolve('.');
   const root = file.startsWith(cwd + sep) ? cwd : dirname(file);
@@ -95,7 +96,7 @@ if (!/^https?:\/\//.test(target)) {
     } catch { res.writeHead(404); res.end('not found'); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  url = `http://127.0.0.1:${server.address().port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}`;
+  url = `http://127.0.0.1:${server.address().port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}${truyVan ? '?' + truyVan : ''}`;
 }
 const HEIGHT = { 1440: 900, 1280: 800, 1024: 768, 768: 1024, 390: 844, 375: 812, 320: 640 };
 
@@ -159,11 +160,12 @@ try {
       bgSeen[`${theme}@${w}`] = nenTruoc || doM.nenTrang;
 
       const frames = [readFileSync(fold).toString('base64')];
-      const frameChecks = [await page.eval(frame).catch(() => null)];
+      const frameChecks = [await page.eval(frame).catch(() => null)], chong = [await page.eval(chuChong).catch(() => null)];
       // App shell: document không cuộn, nội dung cuộn trong <main> / khung lớn — cuộn khung đó (thử thật 27/11: chỉ có ảnh màn đầu).
       const innerRaw = await page.eval(`(() => { let best = null, area = 0; for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el); if (!/(auto|scroll)/.test(cs.overflowY) || el.scrollHeight <= el.clientHeight + 40) continue; const r = el.getBoundingClientRect(); const a = r.width * r.height; if (r.width >= innerWidth * 0.5 && a > area) { area = a; best = el; } } if (!best) return 0; best.setAttribute('data-uiux-cuon', ''); return best.scrollHeight; })()`).catch(() => 0);
       // khung trong dài hơn phần cuộn của document → cuộn khung trong (document cuộn thêm chỉ là phần thừa, báo riêng)
       const inner = innerRaw && innerRaw > metrics.page.height ? innerRaw : 0;
+      const coKinh = await page.eval(`[...document.querySelectorAll('body *')].filter((e) => /blur|url/.test(getComputedStyle(e).backdropFilter || '') && e.offsetWidth >= 24 && e.offsetHeight >= 24).length`).catch(() => 0);
       const docThua = innerRaw ? Math.round(metrics.page.height - h) : 0;
       const screens = Math.min(maxScreens, Math.max(0, Math.ceil((inner || metrics.page.height) / h) - 1));
       for (let i = 1; i <= screens; i++) {
@@ -171,7 +173,7 @@ try {
         await page.wheel(2);
         await sleep(450);
         frames.push(await page.screenshot({ quality: 78 }));
-        frameChecks.push(await page.eval(frame).catch(() => null));
+        frameChecks.push(await page.eval(frame).catch(() => null)); chong.push(await page.eval(chuChong).catch(() => null));
       }
       await page.eval(`window.scrollTo({ top: 0, behavior: 'instant' }); document.querySelector('[data-uiux-cuon]')?.scrollTo({ top: 0, behavior: 'instant' })`).catch(() => {});
       await sleep(250);
@@ -200,12 +202,17 @@ try {
         findings = findings.filter((f) => !APP_SKIP.has(f.id) && f.id !== 'no-title' && f.id !== 'small-title');
         if (appM) findings.push(...judgeApp(appM, m, { width: w, allow }));
       }
+      // khung điện thoại (dung-artifact --may): tiêu đề lớn kiểu iOS 28–34 là đúng chuẩn
+      if (await page.eval(`!!document.querySelector('.mh h1') && parseFloat(getComputedStyle(document.querySelector('.mh h1')).fontSize) <= 34`).catch(() => false)) findings = findings.filter((f) => f.id !== 'app-title-size');
       const add = (level, id, message, fix) => { if (!allow.includes(id)) findings.push({ level, id, width: w, message, fix }); };
       // Ảnh không hợp lệ (bước 0 của 11 §4b): bị đẩy về trang đăng nhập / chụp khi chưa tải xong.
       const pathOf = (u) => { try { return new URL(u).pathname.replace(/\/+$/, ''); } catch { return u; } };
       if (pathOf(finalUrl) !== pathOf(url) && /log-?in|sign-?in|dang-nhap|auth/i.test(pathOf(finalUrl))) add('FAIL', 'anh-khong-hop-le', `Trang bị chuyển về ${pathOf(finalUrl)} — ảnh chụp trang đăng nhập, không phải trang cần chấm.`, 'Chạy dang-nhap.mjs lấy phiên mới rồi truyền --phien (→ scripts/README.md).');
       else if (pathOf(finalUrl) !== pathOf(url)) add('WARN', 'chuyen-trang', `Trang chuyển từ ${pathOf(url)} sang ${pathOf(finalUrl)}.`, 'Kiểm ảnh có đúng trang cần chấm không.');
       if (waited === 'het-gio') add('WARN', 'chua-xong-tai', `Sau ${choMs} ms mạng chưa rảnh${choSel ? ' hoặc chưa thấy ' + choSel : ''}${choHet ? ' hoặc còn ' + choHet : ''} — ảnh có thể là khung xương.${page.treo && page.treo.length ? ' Còn treo: ' + page.treo.join(', ') : ''}`,'Mở ảnh kiểm; tăng --cho-ms hoặc chỉnh --cho / --cho-het.');
+      const trong = await page.eval(`!document.body.innerText.trim() && ![...document.querySelectorAll('img, canvas, video, svg, iframe')].some((e) => { const r = e.getBoundingClientRect(); return r.width >= 80 && r.height >= 80; })`).catch(() => false);
+      if (trong) add('FAIL', 'trang-trong', 'Trang không có chữ hay hình nào đang hiện.', 'Thường do CSS ẩn nhầm cả trang hoặc script lỗi lúc dựng: mở ảnh màn đầu và console. Các phép đo khác của lượt này không có giá trị.');
+      if (coKinh) add('WARN', 'co-kinh', `${coKinh} lớp kính (backdrop-filter) nằm trên nội dung.`, 'Nền sau chữ đổi theo vị trí cuộn, lượt chụp này không đo được: chạy scripts/chup-do/do-kinh.mjs với cùng địa chỉ.');
       if (docThua > 40) add('WARN', 'cuon-hai-lop', `Nội dung cuộn trong khung chính nhưng thân trang vẫn cuộn thêm ${docThua}px — cuộn thân trang để lộ khoảng trống dưới khung / thanh tab.`, 'Tìm phần tử tràn khỏi khung (position:absolute, phần tử đo chữ của thư viện biểu đồ…) hoặc đặt overflow:hidden / height:100dvh cho html, body.');
       if (devServer) add('WARN', 'dev-server', 'Trang chạy từ dev server (Vite / webpack / Next dev).', 'Kiểm lần cuối trên bản build: minify / bundle đổi CSS người dùng nhận.');
       if (!doM.loi) {
@@ -225,6 +232,8 @@ try {
         if (theme === 'dark' && (doM.lopToi || doM.colorScheme === 'light') && (doM.colorScheme === 'normal' || doM.colorScheme === 'light')) add('WARN', 'color-scheme-lech', `Theme tối đang bật nhưng computed color-scheme của :root là "${doM.colorScheme}" — thanh cuộn và control gốc sẽ vẫn vẽ sáng.`, 'Khai báo color-scheme: dark trên :root[data-theme="dark"] / .dark (→ 06 §8).');
         if (doM.lcpLazy && doM.lcpLazy.length) add('WARN', 'lcp-lazy', `Ảnh lớn trong màn đầu đang đặt loading="lazy": ${doM.lcpLazy.join('; ')}.`, 'Gỡ loading="lazy" và dùng fetchpriority="high" cho ảnh LCP màn đầu (→ 10 §2).');
       }
+      const chongMau = [...new Set(chong.filter(Boolean).flatMap((c) => c.mau))];
+      if (chongMau.length) add('FAIL', 'chu-chong', `Chữ đè lên chữ: ${chongMau.slice(0, 4).join('; ')}${chongMau.length > 4 ? '…' : ''}.`, 'Tìm khối có height cố định hoặc lớp trùng tên kéo kiểu lạ vào; dùng min-height và để nội dung đẩy khối cao lên.');
       const coveredText = [...new Map(frameChecks.filter(Boolean).flatMap((f, i) => f.covered.map((c) => [c.text, { ...c, screen: i + 1 }]))).values()];
       if (coveredText.length) add('FAIL', 'covered-text', 'Chữ lớn bị phần tử khác che khi cuộn: ' + coveredText.slice(0, 4).map((c) => `"${c.text}" (màn ${c.screen}, che ${Math.round(c.share * 100)}%)`).join('; '), 'Không để gì đè lên tiêu đề; đổi z-index hoặc bố cục.');
       const clippedText = [...new Map(frameChecks.filter(Boolean).flatMap((f, i) => (f.clipped || []).map((c) => [c.text, { ...c, screen: i + 1 }]))).values()];

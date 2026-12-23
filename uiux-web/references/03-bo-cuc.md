@@ -87,6 +87,7 @@ Shell = sidebar trái (→ 01) + header mảnh + vùng nội dung cuộn độc 
 | Vùng nội dung có `min-width: 0` để con flex / grid co được (bảng, chuỗi dài không đẩy tràn trang) | — | [app] | Sàn | CSS Grid / Flexbox spec · A (lỗi tràn ngang) |
 | Chỉ một vùng cuộn dọc chính mỗi màn; header trang và thanh công cụ dính (`position: sticky`) trong vùng đó | — | [app] | Chuẩn | Carbon UI shell + Atlassian · D |
 | Form, chi tiết, cài đặt không kéo dãn hết màn rộng | ≤ 720 (form) · ≤ 1200 (chi tiết) | [app] | Chuẩn | Refactoring UI + NN/g line length · E |
+| Thanh công cụ thiếu chỗ thì ô tìm + bộ lọc xuống hàng **cùng nhau**: tìm mép trái, lọc / nút mép phải. Sai: ô tìm ở lại cạnh tab, bộ lọc rớt một mình; nút đứng giữa hàng. Đúng: gom tìm + lọc vào một cụm, cụm xuống dòng nguyên khối | — | [app] | Chuẩn | Viomni PR #375, 22/12/2026: người dùng chê nút đứng giữa; lặp ở 3 màn · E |
 | Lề trái vùng nội dung = lề phải; tiêu đề trang, thanh công cụ, bảng chung một mép trái | — | [app] | Chuẩn | Carbon 2x grid · C |
 | Panel cạnh danh sách (master–detail) ở ≥ 840; < 840 panel thành trang / lớp phủ toàn màn | 840 | [app] | Chuẩn | M3 window class · C |
 | Phần tử dính (header, thanh chọn nhiều, chân form) không che trọn phần tử đang focus → 09 §6 | — | [chung] | Sàn | WCAG 2.4.11 · A |

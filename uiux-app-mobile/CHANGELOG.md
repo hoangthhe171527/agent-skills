@@ -7,6 +7,39 @@ Quy ước phiên bản (semver):
 
 Nguồn sự thật: `references/*.md`. Trước khi đảo một quyết định: đọc `nghien-cuu/_quyet-dinh-gop.md`. Thành phần ngưng dùng giữ ít nhất một bản MINOR với ghi "Ngưng — dùng X" rồi mới xoá ở bản MAJOR. Mỗi mục ghi rõ việc cho gói / app khi có.
 
+## 2.12.0 — 2026-12-23
+
+MINOR: khung điện thoại cuộn được, dùng chung với `uiux-web`. Người dùng: "Đưa vào skill", sau khi xem hai màn thử Liquid Glass. Chỉ nhận cách làm; bố cục hai màn thử không thành mẫu.
+
+- **Khung artifact**: `../uiux-web/references/so-do-may.md`, ghép bằng `--may=app`. `templates/mobile-frame.html` **ngưng, dùng `so-do-may.md`**; chỉ còn là dự phòng khi không có `uiux-web` cạnh bên. Đường `b` và `g` nhẹ đi khoảng 6 KB.
+- **Số của kính (09 § Liquid Glass)**: nền 60–80%, mờ 20–40 → nền 50–60%, mờ 12–20 cho kính tự vẽ; iOS 26 gốc để hệ điều hành lo. Đo lúc cuộn, không đo một ảnh.
+- Gói Viomni: kit giữ nguyên; cần xem thanh kính lúc cuộn thì dùng khung mới.
+
+## 2.11.2 — 2026-12-23
+
+PATCH: mẫu Viomni chỉ để tham khảo. Người dùng 23/12/2026: "kể cả viomni cũng không nhất quyết theo màn có sẵn, theo chuẩn rule là được".
+
+- `goi/viomni/GOI.md`, `goi/viomni/references/artifact.md`: mượn khối từ mẫu, bố cục chọn theo khuôn và việc của màn.
+- `references/hoc-chon-loc.md`: bố cục một màn được duyệt chỉ ghi vào gói của dự án đó, dạng tham khảo.
+
+## 2.11.1 — 2026-12-23
+
+PATCH: sửa bộ quét tĩnh báo nhầm emoji. Không đổi luật, token, tên thẻ.
+
+- **`scripts/do-tinh-mobile.mjs`**: tách chú thích, chuỗi, nội suy, RegExp trước khi xét luật. Trước đó mẫu chạy xuyên dòng nên trỏ sai dòng. Đo trên `omni-flow-app/lib` (1.036 file): `emoji-icon` 77 → 13 cảnh báo, cả 13 đúng dòng có emoji (đều là cảm xúc chat, bỏ qua được); 5 luật khác có phát hiện giữ nguyên từng dòng. Ký hiệu chữ (✓ ★ →) không còn tính là emoji. Thêm `soCho`: tổng số chỗ trong file khi quá 3.
+- **`scripts/tests/do-tinh-mobile.test.mjs`** (6 ca): mỗi luật trong 21 luật bắt đúng dòng; không báo nhầm chú thích, ký hiệu chữ, biểu thức.
+
+## 2.11.0 — 2026-12-23
+
+MINOR: giảm phần phải nạp trước khi bắt đầu việc. Không đổi luật cứng, token, tên thẻ.
+
+- **`SKILL.md`** 14,9 → 11,5 KB: bảng "Tra cứu" dời sang cuối `references/00-duong-doc.md`; thêm bảng 7 đường `a`–`g`; bỏ link bản trực quan 1.0 (đã lệch).
+- **`references/00-duong-doc.md`**: chỉ đọc phần đầu + đúng một mục đường, không đọc cả file. Dòng "Tổng" tính lại theo số cộng thật: 98–117 KB (trước 111–130 KB).
+- **`scripts/tests/duong-doc.test.mjs`**: kiểm trần dung lượng, dòng "Tổng", đường dẫn, cổng và luật cứng.
+- **`goi/viomni/GOI.md`**, **`kit/kit.css`**: nhận bản 21/12 đang nằm ở `D:\_omnicrm\.agents\skills` (mới hơn bản gốc).
+
+Việc cho gói / app: không có.
+
 ## 2.10.0 — 2026-12-17
 
 MINOR: Chắt lọc tinh hoa từ `plugin87/ux-ui-agent-skills` (XIAS v3.1.1) vào bản gốc `~/.claude/skills/uiux-app-mobile` (#41).

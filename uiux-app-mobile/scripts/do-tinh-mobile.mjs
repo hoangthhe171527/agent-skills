@@ -91,7 +91,8 @@ const RULES = [
     id: 'oops-error',
     severity: 'CHUAN',
     langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /['"`][^'"`]*(Oops|Something went wrong|Request failed|Đã xảy ra lỗi(?![^'"`]{10,}))[^'"`]*['"`]/i,
+    trongChuoi: true,
+    regex: /Oops|Something went wrong|Request failed|Đã xảy ra lỗi(?!.{10,})/i,
     message: 'Thông báo lỗi chung chung không nêu nguyên nhân và bước xử lý',
     fix: 'Nêu rõ chuyện gì xảy ra + nút "Thử lại" hoặc bước khắc phục cụ thể'
   },
@@ -107,7 +108,8 @@ const RULES = [
     id: 'invented-stat',
     severity: 'SAN',
     langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /['"`][^'"`]*(Lorem ipsum|Trusted by 10,?000|10x faster|123,456)[^'"`]*['"`]/i,
+    trongChuoi: true,
+    regex: /Lorem ipsum|Trusted by 10,?000|10x faster|123,456/i,
     message: 'Nội dung giữ chỗ hoặc số liệu/tuyên bố bịa đặt',
     fix: 'Dùng dữ liệu thật hoặc đánh dấu rõ [mẫu] trong bản nháp, xoá trước khi giao'
   },
@@ -115,9 +117,10 @@ const RULES = [
     id: 'emoji-icon',
     severity: 'CANH_BAO',
     langs: ['.dart', '.swift', '.kt', '.tsx', '.jsx'],
-    regex: /['"`][^'"`]*[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}][^'"`]*['"`]/u,
+    motDongMotCho: true, boBieuThuc: true, // ngoài chú thích và RegExp, emoji chỉ có thể nằm trong chuỗi hoặc chữ JSX; ✓ ★ → là ký hiệu chữ
+    regex: /\p{Emoji_Presentation}|\p{Emoji}\uFE0F|[\u{1F300}-\u{1FAFF}]/u,
     message: 'Dùng emoji trong chuỗi UI — tránh dùng emoji làm icon điều hướng/hàng danh sách',
-    fix: 'Thay bằng icon từ một bộ thống nhất của gói (chương 18)'
+    fix: 'Thay bằng icon từ một bộ thống nhất của gói (chương 18); bỏ qua khi emoji là dữ liệu (cảm xúc chat, bảng chọn emoji)'
   },
   {
     id: 'raw-hex',
@@ -232,12 +235,56 @@ function collectFiles(targetPath, ignoreDirs, out = []) {
   return out;
 }
 
-function lineNumberAt(content, index) {
-  let line = 1;
-  for (let i = 0; i < index; i++) {
-    if (content.charCodeAt(i) === 10) line++;
+/**
+ * Tách mã nguồn, giữ nguyên độ dài và xuống dòng để vị trí không lệch:
+ *   ma       = mã đã xoá trắng chú thích
+ *   chuoi    = [{ dau, chu }] từng dòng chữ nằm trong chuỗi
+ *   bieuThuc = [[dau, cuoi]] vùng RegExp
+ */
+function tach(src, ext) {
+  const js = ext === '.tsx' || ext === '.jsx', nhay = ext === '.swift' ? '"' : js ? '\'"`' : '\'"';
+  const ma = src.split(''), chuoi = [], bieuThuc = [];
+  const xoa = (a, b) => { for (let k = a; k < b; k++) if (ma[k] !== '\n' && ma[k] !== '\r') ma[k] = ' '; };
+  const truoc = (k) => { while (k > 0 && /\s/.test(src[k - 1])) k--; return k; };
+
+  /** Đọc mã từ i; khi ở trong nội suy thì dừng ở ngoặc đóng. Trả vị trí sau khi đọc. */
+  function docMa(i, dong) {
+    const mo = dong === ')' ? '(' : '{'; let sau = 0;
+    while (i < src.length) {
+      const c = src[i], d = src[i + 1];
+      if (c === '/' && d === '/' && src[i - 1] !== ':') { let e = src.indexOf('\n', i); if (e < 0) e = src.length; xoa(i, e); i = e; continue; }
+      if (c === '/' && d === '*') {
+        let e = i + 2, lop = 1;
+        while (e < src.length && lop) { if (src.startsWith('*/', e)) { lop--; e += 2; } else if (!js && src.startsWith('/*', e)) { lop++; e += 2; } else e++; }
+        xoa(i, e); i = e; continue;
+      }
+      if (js && c === '/') {
+        const t = truoc(i), m = (/[(,=:[!&|?{};]/.test(src[t - 1] ?? '(') || /\breturn$/.test(src.slice(Math.max(0, t - 7), t))) && /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\//.exec(src.slice(i, i + 500));
+        if (m) { bieuThuc.push([i, i + m[0].length]); i += m[0].length; continue; }
+      }
+      if (nhay.includes(c)) { i = docChuoi(i); continue; }
+      if (dong) { if (c === mo) sau++; else if (c === dong && !sau--) return i + 1; }
+      i++;
+    }
+    return i;
   }
-  return line;
+  function docChuoi(i) {
+    const c = src[i], ba = c !== '`' && src.startsWith(c.repeat(3), i), dau = ba ? c.repeat(3) : c, tho = ext === '.dart' && src[i - 1] === 'r' && !/\w/.test(src[i - 2] ?? ' ');
+    const laRe = /\bRegExp\s*\(\s*r?$|\bRegex\s*\(\s*(?:pattern\s*:\s*)?$/.test(src.slice(Math.max(0, i - 40), i)), batDau = i;
+    i += dau.length; let doan = i;
+    const chot = (k) => { if (k > doan) chuoi.push({ dau: doan, chu: src.slice(doan, k) }); };
+    while (i < src.length) {
+      if (src.startsWith(dau, i)) { chot(i); i += dau.length; break; }
+      if (src[i] === '\n') { chot(i); if (!ba && c !== '`') break; doan = ++i; continue; } // chuỗi một dòng không đóng (nháy đơn trong chữ JSX): dừng ở cuối dòng
+      if (!tho && ext === '.swift' && src.startsWith('\\(', i)) { chot(i); i = doan = docMa(i + 2, ')'); continue; }
+      if (!tho && ext !== '.swift' && src.startsWith('${', i) && (!js || c === '`')) { chot(i); i = doan = docMa(i + 2, '}'); continue; }
+      i += !tho && src[i] === '\\' ? 2 : 1;
+    }
+    if (laRe) bieuThuc.push([batDau, i]);
+    return i;
+  }
+  docMa(0, '');
+  return { ma: ma.join(''), chuoi, bieuThuc };
 }
 
 function scanFile(filePath, rootDir) {
@@ -246,35 +293,33 @@ function scanFile(filePath, rootDir) {
   const isThemeFile = THEME_PATH_RE.test(relPath);
   const content = fs.readFileSync(filePath, 'utf8');
   const lines = content.split(/\r?\n/);
+  const { ma, chuoi, bieuThuc } = tach(content, ext);
+  const moc = [0]; for (let k = content.indexOf('\n'); k >= 0; k = content.indexOf('\n', k + 1)) moc.push(k + 1);
+  const dongCua = (v) => { let a = 0, b = moc.length - 1; while (a < b) { const g = (a + b + 1) >> 1; if (moc[g] <= v) a = g; else b = g - 1; } return a + 1; };
   const findings = [];
 
   for (const rule of RULES) {
     if (!rule.langs.includes(ext)) continue;
     if (rule.skipThemeFiles && isThemeFile) continue;
 
-    const flags = rule.regex.flags.includes('g') ? rule.regex.flags : rule.regex.flags + 'g';
-    const re = new RegExp(rule.regex.source, flags);
-    let match;
-    let countInFile = 0;
-
-    while ((match = re.exec(content)) !== null) {
-      const line = lineNumberAt(content, match.index);
-      const lineText = lines[line - 1]?.trim() || '';
-      if (lineText.startsWith('//') || lineText.startsWith('*') || lineText.startsWith('/*')) {
-        continue;
-      }
-      countInFile++;
-      if (countInFile <= 3) {
-        findings.push({
-          rule: rule.id,
-          severity: rule.severity,
-          file: relPath,
-          line,
-          snippet: lineText.slice(0, 120),
-          message: rule.message,
-          fix: rule.fix
-        });
-      }
+    const re = new RegExp(rule.regex.source, rule.regex.flags.includes('g') ? rule.regex.flags : rule.regex.flags + 'g');
+    let viTri = rule.trongChuoi
+      ? chuoi.filter((x) => { re.lastIndex = 0; return re.test(x.chu); }).map((x) => { re.lastIndex = 0; return x.dau + re.exec(x.chu).index; })
+      : [...ma.matchAll(re)].map((m) => m.index);
+    if (rule.boBieuThuc) viTri = viTri.filter((v) => !bieuThuc.some(([a, b]) => v >= a && v < b));
+    let dong = viTri.map(dongCua);
+    if (rule.motDongMotCho) dong = [...new Set(dong)];
+    for (const line of dong.slice(0, 3)) {
+      findings.push({
+        rule: rule.id,
+        severity: rule.severity,
+        file: relPath,
+        line,
+        soCho: dong.length,
+        snippet: (lines[line - 1]?.trim() || '').slice(0, 120),
+        message: rule.message,
+        fix: rule.fix
+      });
     }
   }
   return findings;
@@ -322,7 +367,7 @@ function main() {
   allFindings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
 
   for (const item of allFindings) {
-    console.log(`[${item.severity}] ${item.rule} @ ${item.file}:${item.line}`);
+    console.log(`[${item.severity}] ${item.rule} @ ${item.file}:${item.line}${item.soCho > 3 ? ` (${item.soCho} cho trong file, hien 3)` : ''}`);
     console.log(`  Code: ${item.snippet}`);
     console.log(`  Sua : ${item.fix}`);
   }

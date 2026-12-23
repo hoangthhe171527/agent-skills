@@ -30,9 +30,10 @@ Tiết kiệm pin hạ một bậc. Phát hiện giật lúc chạy (p90 thời 
 
 - **2 lớp**: Lớp **Nội dung** (văn bản, danh sách, thẻ, media) luôn đặc; Lớp **Chức năng nổi** (tab bar, thanh trên khi cuộn, sidebar, popover, sheet) mới dùng kính. Ngoại lệ duy nhất ở lớp nội dung: control tương tác thoáng qua chỉ trong lúc đang kéo/chạm (núm slider, công tắc).
 - **2 biến thể**:
-  - `Regular` (mờ ~20–40, nền 60–80%, tăng bão hoà 1.2–1.5×): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar, nền phức tạp.
+  - `Regular` (kính tự vẽ: mờ 12–20, nền 50–60%, bão hoà 1.8× ở Sáng, 1.4× ở Tối; iOS 26 gốc để hệ điều hành lo): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar, nền phức tạp.
   - `Clear` (mờ ~8–16, nền 20–40%): **chỉ** dùng trên ảnh / video / bản đồ giàu hình ảnh; trên nền sáng kèm lớp làm tối (`dimming`) ~35% đen (HIG · C).
 - **Cấm chồng kính & màu trên kính**: không xếp hai lớp kính chồng nhau (gom bằng `GlassEffectContainer` / `UIGlassContainerEffect`); không sơn nền đặc/bán đục sau thanh kính làm mất hiệu ứng mép cuộn; chữ/icon trên kính mặc định đơn sắc tự đảo theo độ sáng nền (kiểm cả trạng thái nghỉ đầu trang); nhấn hành động chính bằng tô nền nút (≤ 1–2 nút, `.glassProminent`), không tô màu nhiều nút kính.
+- **Đo khi cuộn, không đo một ảnh**: nền trên 65% mất cảm giác kính, dưới 45% chữ tụt khỏi 4.5:1 (số đo 23/12/2026). Artifact: `uiux-web/scripts/chup-do/do-kinh.mjs`. App thật: chụp lúc khối tối và khối sáng nhất của màn trôi dưới thanh.
 - **Fallback trợ năng**: `Reduce Transparency` → nền đặc; `Increase Contrast` → nền đặc + viền rõ; `Reduce Motion` → tắt hiệu ứng biến hình/khúc xạ. (Flutter chưa lộ tín hiệu Reduce Transparency → dùng `MediaQuery.highContrastOf` hoặc tuỳ chọn trong app; React Native đọc `AccessibilityInfo.isReduceTransparencyEnabled()`, trên Android ưu tiên nền đặc/bán đục nhẹ thay vì giả kính iOS).
 
 ## Nhanh như cảm giác

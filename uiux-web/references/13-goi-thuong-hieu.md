@@ -13,7 +13,7 @@ Nguồn sự thật, theo thứ tự thắng: `DESIGN.md` trong repo dự án > 
 
 | Luật | Số | Nhánh | Mức | Căn cứ |
 |---|---|---|---|---|
-| Gói chỉ quyết các mục ở §Quyết định; không quyết bố cục, điều hướng, hành vi control | — | [app] | Chuẩn | quyết định gộp §Ba tầng · E |
+| Gói quyết các mục ở §Quyết định, cộng **vỏ và cách xếp quen thuộc của sản phẩm** (sidebar hay menu ngang, thanh lọc trong hay ngoài khung, kiểu tab). Không quyết hành vi control và nghĩa màu. Bố cục từng màn vẫn chọn theo việc của màn đó | — | [app] | Chuẩn | qđ 40 (người dùng 23/12/2026) |
 | Gói đổi **sắc**, không đổi **nghĩa** màu (bốn nghĩa → `06`) | — | [chung] | Sàn | qđ 12 · WCAG 1.4.1 |
 | Gói không được hạ ngưỡng trợ năng, luật bắt buộc, ngoại lệ có điều kiện của gói ngành | — | [chung] | Sàn | thứ tự áp dụng |
 | Phông của gói có subset `vietnamese` | — | [chung] | Sàn | qđ 2 |
@@ -63,7 +63,7 @@ Nguồn sự thật, theo thứ tự thắng: `DESIGN.md` trong repo dự án > 
 3. **Kiểm đụng màu ngữ nghĩa**: hue logo rơi vùng đỏ (~15–40°), xanh lá (~130–165°) hoặc vàng / cam (~60–95°) → hoặc đẩy hue của `danger` / `success` / `warning` cách hue logo ≥ 30°, hoặc dùng mực trung tính đậm làm `action` và giữ màu logo cho logo + dấu ấn. Không để nút chính trông như nút xoá / trạng thái. (Ngưỡng độ: E.)
 4. **Chạy tương phản** mọi cặp chữ / nền, viền control, vòng focus, `data-*` cạnh nhau — Sáng và Tối (→ `06`, `09`).
 5. **Điền 12 quyết định** (+ M1–M4 nếu có [mkt]).
-6. **Dựng 3 trang mẫu** trong `templates/web-so-sanh.html`: danh sách có bảng + thanh lọc, form trong panel, trang chủ [mkt] hoặc dashboard. Ba trang ổn → gói ổn.
+6. **Ghép 3 màn thật của dự án** với màu mới (một màn dày dữ liệu, một form, một màn mở đầu hoặc trang chủ [mkt]) bằng `dung-artifact.mjs`. Ba màn ổn → gói ổn.
 7. **Duyệt** (cổng bước 2, `12`) → ghi token vào file theme của dự án + viết `DESIGN.md`.
 
 ## Hướng màu theo ngành (quy ước, không bắt buộc)
@@ -189,7 +189,7 @@ Dịch vụ công / quy định / ưu tiên trợ năng: biến hoá 3 · chuy�
 - Gói có đủ 12 quyết định (+ M1–M4 cho [mkt]); mục giữ mặc định ghi "mặc định".
 - Phông có `vietnamese`; mọi cặp màu đạt tương phản ở Sáng và Tối.
 - Màu logo đã kiểm đụng đỏ / xanh lá / vàng; bảng ngành (nếu dùng) ghi "quy ước", mọi màu đã xếp loại bằng số đo; có dòng bộ icon.
-- Gói không đụng bố cục, điều hướng, hành vi control, nghĩa màu.
+- Gói không đụng hành vi control, nghĩa màu; không ghi một màn cụ thể thành khuôn bắt buộc.
 - `DESIGN.md`: frontmatter chuẩn, 8 mục đúng thứ tự, luật có tên, dựng từ code đã chạy, có dòng "Không canonize".
 - Không ghi đè `DESIGN.md` cũ khi chưa hỏi.
 - Biến thể phong cách chỉ ở [mkt] / [nd] hoặc theo yêu cầu.

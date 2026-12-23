@@ -80,10 +80,10 @@ Trải nghiệm được nhớ theo **đỉnh + cuối**; trải nghiệm xấu 
 Khi người dùng hỏi "làm đẹp hơn / premium hơn" cho một màn đã có:
 
 1. **Identity lock**: viết một câu ghi giá trị thật đang có: nền + token `action`, phông, topology (điều hướng ở đâu, khuôn nào), xử lý bề mặt (viền hay bóng, bo), giọng chữ. Ví dụ: "Nền sáng trung tính, `action` xanh, phông có dấu Việt, sidebar trái + bảng, viền mảnh không bóng, giọng ngắn". Ba biến thể đều giữ câu này.
-2. **3 biến thể theo 3 trục khác nhau**, chọn trong 6 trục: phân cấp · topology · hệ chữ · chiến lược màu · mật độ · phân rã cấu trúc. [app] chỉ đi các trục trong phần gói được quyết (→ 13): thường là phân cấp, mật độ, chi tiết số liệu; topology [app] là lõi, chỉ đổi khi người dùng yêu cầu.
+2. **3 biến thể theo 3 trục khác nhau**, chọn trong 6 trục: phân cấp · topology · hệ chữ · chiến lược màu · mật độ · phân rã cấu trúc. [app] chỉ đi các trục trong phần gói được quyết (→ 13): thường là phân cấp, mật độ, chi tiết số liệu; topology của màn đang chạy chỉ đổi khi người dùng yêu cầu.
 3. **Nheo mắt giữa các biến thể**: hai biến thể có mô tả một dòng "vần nhau" thì làm lại một cái. Khác màu phải khác chiến lược, không phải ba sắc độ của cùng một màu.
 4. **Chỉ phá identity lock khi người dùng yêu cầu làm lại từ đầu.** Lúc đó đi theo bước khám phá ở 12, không đi ở đây.
-5. Đặt ba biến thể cạnh bản đang chạy trong `templates/web-so-sanh.html`, ghi phần thêm khối / đổi bố cục vào "Cần chốt", **chờ duyệt** (→ 12).
+5. Đặt ba biến thể cạnh bản đang chạy (mỗi biến thể một file thân màn, ghép bằng `dung-artifact.mjs`), ghi phần thêm khối / đổi bố cục vào "Cần chốt", **chờ duyệt** (→ 12).
 6. **Ba phép tự kiểm giữ bản sắc (không rơi về mẫu chung)**:
    - *Dồn táo bạo vào một điểm chữ ký (Signature moment)*: hệ thống gánh điều hướng và control quen thuộc; bản sắc tập trung vào màu, chữ hiển thị, hình ảnh, giọng văn và **1 điểm nhớ duy nhất** thuộc về sản phẩm.
    - *Tự kiểm "có dán sang sản phẩm khác được không?"*: nếu bản đề xuất vẫn khớp nguyên xi cho một sản phẩm khác cùng ngành → quá chung chung, điều chỉnh lại.

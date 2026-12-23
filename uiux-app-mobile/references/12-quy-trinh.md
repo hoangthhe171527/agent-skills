@@ -39,7 +39,7 @@
 
 **Dựng chỉn chu**
 - Bản đề xuất **giữ bố cục gốc**: đổi phong cách, giữ thứ tự khối, dữ liệu, thao tác. Mục ✚ (thêm khối, đổi bố cục) ghi rõ "phần thêm", vào "Cần chốt", không tự áp; mục đổi phong cách thì áp thẳng.
-- Khởi đầu từ bộ khung có sẵn của gói (khung máy, CSS thành phần, icon) — không vẽ lại từ đầu mỗi lần.
+- Khởi đầu từ bộ khung có sẵn của gói (khung máy, CSS thành phần, icon) — không vẽ lại từ đầu mỗi lần. Gói chưa có khung, hoặc màn có thanh kính / thu gọn khi cuộn: `uiux-web/references/so-do-may.md`, ghép bằng `--may=app`.
 - Khung máy 410 × 864 (màn 390 × 844 + viền 10), tai thỏ / Dynamic Island, thanh home; co khung theo cột, trang không tràn ngang.
 - Icon: SVG `<symbol>` nhúng trong trang (không font icon — có thể không tải). Ảnh nhúng base64 (trang đăng không đọc được file kèm ở thư mục tạm).
 - Chữ + số cùng hàng (thanh chọn, chip): `display:flex; white-space:nowrap` — không `grid` cho ô có nhiều con nội tuyến. Tiền `nowrap`; tên dài `line-clamp: 2`.

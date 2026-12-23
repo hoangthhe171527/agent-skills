@@ -3,7 +3,7 @@
 Mục đích: mỗi trang thuộc một khuôn có số hiệu (K1…K22) để chương khác, gói ngành và artifact trỏ tới; chọn khuôn **trước** khi vẽ.
 Đọc khi: dựng trang / màn mới, chọn bố cục cho artifact, rà soát một trang có sẵn, gói ngành cần kế thừa khuôn — tra K-số ở bảng dưới rồi mở đúng file.
 
-Trang không khớp khuôn nào thường là hai trang dính nhau — tách ra. Gói ngành được thêm khối / đổi số đo qua "ngoại lệ có điều kiện", không đổi thứ tự khối.
+Khuôn là **dàn gợi ý**: khối `( )` bỏ được, thứ tự đổi được khi việc chính của màn khác (ghi lý do ở `bo-cuc:`). Trang không khớp khuôn nào: xem có phải hai trang dính nhau không; không phải thì dựng bố cục riêng theo việc chính, vẫn giữ 5 trạng thái và luật Sàn.
 
 Ký hiệu (dùng trong 02a, 02b): `[ ]` bắt buộc · `( )` tuỳ chọn · `▭` dính / cố định · `↓` cuộn. Số đo theo mật độ chuẩn (qđ 8). Tên thành phần → `thanh-phan.md`. Năm trạng thái nền (tải · trống · lỗi · không quyền · đủ) → `08-trang-thai.md`; khuôn chỉ ghi trạng thái **riêng**.
 

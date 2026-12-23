@@ -1,0 +1,32 @@
+<!-- man: Chi tiết khách hàng | muc: Mới | nguon: | bo-cuc: nắm tình hình một khách trước khi gọi → công nợ và việc đang làm đứng đầu, hồ sơ ở cột phụ -->
+<!-- Tham khảo Viomni, không phải khuôn: bố cục màn mới chọn theo luật (references/so-do-kit.md). -->
+<template id="chot">
+<li>Mở mặc định tab Tổng quan, hay nhớ tab lần trước?</li>
+</template>
+<template id="moi">
+<div class="app">
+<aside class="side"><div class="brand"><span class="logo">TS</span>Tên sản phẩm</div><nav class="nav" aria-label="Điều hướng chính"><a href="#">{{home}}Tổng quan</a><div class="ng">Bán hàng</div><a href="#">{{cart}}Đơn hàng</a><a href="#" aria-current="page">{{users}}Khách hàng</a></nav></aside>
+<div class="main">
+<header class="top"><button class="btn o tron ham" aria-label="Mở menu">{{menu}}</button><nav class="crumb" aria-label="Đường dẫn"><a href="#">Khách hàng</a>{{right}}<b>KH-0218</b></nav><span class="sp"></span><button class="btn o tron" aria-label="Thông báo">{{bell}}</button><span class="av">TN</span></header>
+<main class="body">
+<div class="st-ready">
+<div class="panel ten"><span class="av to">AP</span><div><div class="hang"><h1>Công ty An Phát</h1><span class="tag">Khách sỉ</span><span class="tag ok">{{check}}Đang mua</span></div><span class="phu">KH-0218 · Hà Nội · 024 3555 0188</span></div><span class="sp"></span><button class="btn o" aria-label="Thao tác khác">{{more}}</button><button class="btn pri">{{plus}}Tạo đơn</button></div>
+<div class="strip"><div><span class="phu">Doanh số 2026</span><b>494.300.000 ₫</b><span class="phu">18 đơn</span></div><div><span class="phu">Đang nợ</span><b class="canh">62.500.000 ₫</b><span class="phu">Hạn mức 100.000.000 ₫</span></div><div><span class="phu">Mua gần nhất</span><b>08/12/2026</b><span class="phu">15 ngày trước</span></div><div><span class="phu">Việc đang làm</span><b>3 việc</b><span class="tien"><i style="--v:25%"></i>1/4 xong</span></div></div>
+<div class="cot trai">
+<section class="panel hs"><div class="ph"><h2>Hồ sơ khách</h2><span class="sp"></span><button class="btn nho">Chỉnh sửa</button></div><div class="pb">
+<section><h3>Liên hệ</h3><dl><div><dt>Người liên hệ</dt><dd>Nguyễn Thu Hà</dd></div><div><dt>Điện thoại</dt><dd>024 3555 0188</dd></div><div><dt>Email</dt><dd>mua@anphat.example</dd></div><div><dt>Địa chỉ</dt><dd>12 Láng Hạ, Đống Đa, Hà Nội</dd></div></dl></section>
+<section><h3>Thanh toán</h3><dl><div><dt>Bảng giá</dt><dd>Sỉ cấp 1</dd></div><div><dt>Hạn thanh toán</dt><dd>30 ngày</dd></div><div><dt>Mã số thuế</dt><dd class="mo">Chưa có</dd></div></dl></section></div></section>
+<div class="xep">
+<div class="tabs" role="tablist" aria-label="Nội dung khách hàng"><button role="tab" aria-selected="true">Tổng quan</button><button role="tab" aria-selected="false">Đơn hàng <span class="dem">18</span></button><button role="tab" aria-selected="false">Báo giá <span class="dem">2</span></button><button role="tab" aria-selected="false" class="an-hep">Công nợ <span class="dem">3</span></button><button role="tab" aria-selected="false" class="an-hep">Lịch sử</button><button class="chi-hep" aria-haspopup="menu">Thêm{{down}}</button></div>
+<section class="panel"><div class="ph"><h2>Việc liên quan</h2><span class="dem">4</span><span class="sp"></span><button class="lk">Xem tất cả</button></div><ul class="ds">
+<li><input type="checkbox" aria-label="Xong: Giao đơn DH-1042"><div class="g"><b>Giao đơn DH-1042</b><span class="phu">Giao hàng · Kho Hà Nội</span></div><div class="p"><span class="tag tin">Đang làm</span><br><span class="phu">Hạn 24/12/2026</span></div><span class="av be" title="Quốc Bảo">QB</span></li>
+<li><input type="checkbox" aria-label="Xong: Thu công nợ tháng 11"><div class="g"><b>Thu công nợ tháng 11</b><span class="phu">Kế toán · 62.500.000 ₫</span></div><div class="p"><span class="tag loi">Quá hạn</span><br><span class="phu xau">Hạn 20/12/2026</span></div><span class="av be" title="Thu Hà">TH</span></li>
+<li><input type="checkbox" aria-label="Xong: Gửi báo giá quý 1"><div class="g"><b>Gửi báo giá quý 1</b><span class="phu">Bán hàng · BG-0077</span></div><div class="p"><span class="tag">Chưa làm</span><br><span class="phu">Hạn 28/12/2026</span></div><span class="av be" title="Thu Hà">TH</span></li></ul></section>
+<section class="panel"><div class="ph"><h2>Hoạt động</h2><span class="sp"></span><button class="btn nho">{{phone}}Gọi</button><button class="btn nho">{{edit}}Ghi chú</button></div><ul class="ds"><li><span class="so">{{phone}}</span><div class="g"><b>Thu Hà gọi điện, 4 phút</b><span class="phu">Khách hẹn thanh toán ngày 24/12</span></div><span class="phu">22/12/2026 09:14</span></li></ul></section>
+</div></div></div>
+<div class="st-loading" aria-busy="true"><span class="sr-only" role="status">Đang tải khách hàng</span><div class="panel ten"><i class="sk" style="width:48px;height:48px"></i><i class="sk" style="--w:240px"></i></div><div class="cot trai"><div class="panel pb"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="panel pb"><i class="sk"></i><i class="sk" style="--w:80%"></i><i class="sk"></i></div></div></div>
+<div class="st-empty"><div class="panel msg"><span class="ic">{{file}}</span><strong>Khách chưa có đơn hay việc nào</strong><p>Tạo đơn đầu tiên để theo dõi giao hàng và công nợ ở đây.</p><button class="btn">Tạo đơn</button></div></div>
+<div class="st-error"><div class="panel msg loi" role="alert"><span class="ic">{{alert}}</span><strong>Không tải được khách hàng</strong><p>Mất kết nối tới máy chủ.</p><button class="btn">{{retry}}Thử lại</button></div></div>
+<div class="st-denied"><div class="panel msg"><span class="ic">{{lock}}</span><strong>Bạn chưa có quyền xem khách này</strong><p>Người phụ trách: Thu Hà.</p><button class="btn">Gửi yêu cầu quyền</button></div></div>
+</main></div></div>
+</template>

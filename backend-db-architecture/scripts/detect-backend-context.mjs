@@ -1,67 +1,57 @@
 #!/usr/bin/env node
 /**
- * detect-backend-context.mjs — Read-only static scanner for `backend-db-architecture`.
- * Zero external dependencies. Safe on Windows / macOS / Linux.
+ * detect-backend-context.mjs — quét tĩnh, chỉ đọc, cho `backend-db-architecture`. Không cần package ngoài.
  *
- * Usage:
- *   node scripts/detect-backend-context.mjs [repo-path] [--pretty]
+ *   node scripts/detect-backend-context.mjs [repo] [--pretty]
+ *     --changed=<ref>     chỉ báo cảnh báo ở file khác với <ref> (vd origin/main) và file chưa commit
+ *     --only=CODE,CODE    chỉ in các mã này
+ *     --max-samples=N     số vị trí in ra cho mỗi mã (mặc định 5)
+ *     --max-code=N        trần số file code được soi (mặc định 40000)
  *
- * Output (JSON):
- *   - topology (single-service | multi-app-monorepo | unknown)
- *   - apps / services detected (runtime, frameworks, ORMs/ODMs, DB engines)
- *   - database artifacts (prisma, dbml, migrations, docker-compose services, env DB hints)
- *   - api & contract tooling (openapi, asyncapi, spectral, pact, schemathesis, newman, dredd)
- *   - static architectural smells (shared DB risks, float money, missing problem+json, etc.)
+ * Đọc `status` trước, rồi mới đọc `smells`:
+ *   CLEAN       đã soi hết, không khớp mẫu nào. KHÔNG có nghĩa là đạt chuẩn: 12 trục vẫn phải kiểm bằng mắt.
+ *   FINDINGS    có cảnh báo. `confirmed: false` là ỨNG VIÊN: mở code xác nhận trước khi đưa vào báo cáo.
+ *   INCOMPLETE  còn file chưa soi, hoặc phần lớn code viết bằng ngôn ngữ chưa có luật. Không được kết luận sạch.
  *
- * Exit codes: 0 on success, 1 if target directory does not exist.
+ * Exit: 0 CLEAN / FINDINGS · 1 sai tham số hoặc không có thư mục · 2 INCOMPLETE.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { listFiles, readText as readSource, maskComments, lineIndex, isTest, isGenerated } from "./lib/source.mjs";
+import { RULES, LANGS_WITH_RULES, buildContext } from "./lib/rules.mjs";
 
 const args = process.argv.slice(2);
+const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const fail = (message) => { process.stderr.write(`${message}\n`); process.exit(1); };
+const positive = (name, fallback) => {
+  const v = option(name);
+  if (v === undefined) return fallback;
+  if (!/^[1-9]\d*$/.test(v)) fail(`--${name} phải là số nguyên dương.`);
+  return Number(v);
+};
+const unknown = args.find((a) => a.startsWith("--") && !/^--(pretty$|(changed|only|max-samples|max-code)=.)/.test(a));
+if (unknown) fail(`Tham số không hợp lệ: ${unknown}`);
+
 const pretty = args.includes("--pretty");
-const targetArg = args.find((a) => !a.startsWith("--"));
-const root = path.resolve(targetArg || process.cwd());
+const root = path.resolve(args.find((a) => !a.startsWith("--")) || process.cwd());
+const maxSamples = positive("max-samples", 5);
+const maxCode = positive("max-code", 40000);
+const only = option("only")?.split(",");
+const changedRef = option("changed");
 
-if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
-  process.stderr.write(`Target directory not found: ${root}\n`);
-  process.exit(1);
-}
+if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) fail(`Target directory not found: ${root}`);
 
-const IGNORE_DIRS = new Set([
-  ".git", "node_modules", "dist", "build", ".next", ".nuxt", ".output",
-  "vendor", "coverage", ".turbo", ".cache", ".idea", ".vscode", "target",
-  "bin", "obj", "__pycache__", ".venv", "venv", ".dart_tool", "Pods",
-  ".gradle", "storage", "tmp", "temp", "out", ".angular",
-]);
-
-const MAX_FILES = 2500;
-const MAX_CODE_SCAN = 450;
-const CODE_EXT_RE = /\.(ts|tsx|js|mjs|cjs|php|py|java|kt|go|cs|sql|prisma)$/i;
+const CODE_EXT_RE = /\.(ts|tsx|js|jsx|mjs|cjs|php|py|java|kt|go|cs|rb|rs|sql|prisma)$/i;
+/** Soi trước nơi có nghiệp vụ, để nếu chạm trần thì phần bị bỏ là phần ít quan trọng nhất. */
+const AREA_ORDER = ["modules", "app", "src", "packages", "services", "apps", "database", "prisma", "routes", "config"];
 
 const rel = (p) => path.relative(root, p).replace(/\\/g, "/") || ".";
-const readText = (p, maxBytes = 65536) => {
-  try {
-    const fd = fs.openSync(p, "r");
-    const buf = Buffer.alloc(maxBytes);
-    const bytes = fs.readSync(fd, buf, 0, maxBytes, 0);
-    fs.closeSync(fd);
-    return buf.toString("utf8", 0, bytes);
-  } catch {
-    return "";
-  }
-};
-const readJson = (p) => {
-  try {
-    return JSON.parse(readText(p, 131072));
-  } catch {
-    return null;
-  }
-};
+const readText = (p) => readSource(p).text;
+const readJson = (p) => { try { return JSON.parse(readText(p)); } catch { return null; } };
 
 function findGitRoot(start) {
-  let cur = start;
-  for (;;) {
+  for (let cur = start; ;) {
     if (fs.existsSync(path.join(cur, ".git"))) return cur.replace(/\\/g, "/");
     const parent = path.dirname(cur);
     if (parent === cur) return null;
@@ -69,35 +59,27 @@ function findGitRoot(start) {
   }
 }
 
-const allFiles = [];
-const allDirs = [];
-function walk(dir, depth = 0) {
-  if (depth > 8 || allFiles.length >= MAX_FILES) return;
-  let entries;
-  try {
-    entries = fs.readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return;
-  }
-  for (const e of entries) {
-    if (IGNORE_DIRS.has(e.name)) continue;
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) {
-      allDirs.push(full);
-      walk(full, depth + 1);
-    } else if (e.isFile()) {
-      allFiles.push(full);
-      if (allFiles.length >= MAX_FILES) return;
-    }
+const listing = listFiles(root);
+const relFiles = listing.files.filter((r) => !isTest(r));
+if (listing.source === "git") {
+  // .env thường bị gitignore nhưng cần để biết app nào trỏ chung DB (chỉ in tên biến, không in giá trị).
+  for (const r of [...relFiles]) {
+    if (!/(^|\/)(package|composer)\.json$/.test(r)) continue;
+    const env = path.posix.join(path.posix.dirname(r), ".env");
+    if (fs.existsSync(path.join(root, env)) && !relFiles.includes(env)) relFiles.push(env);
   }
 }
-walk(root);
+const allFiles = relFiles.map((r) => path.join(root, r));
+const allDirs = [...new Set(relFiles.flatMap((r) => r.split("/").slice(0, -1).map((_, i, parts) => parts.slice(0, i + 1).join("/"))))].map((d) => path.join(root, d));
 
 const out = {
   root: root.replace(/\\/g, "/"),
   gitRoot: findGitRoot(root),
-  scannedFiles: allFiles.length,
-  truncated: allFiles.length >= MAX_FILES,
+  status: "INCOMPLETE",
+  note: "",
+  scannedFiles: 0,
+  truncated: false,
+  coverage: null,
   topology: "unknown",
   apps: [],
   dbEngines: [],
@@ -125,6 +107,7 @@ const out = {
     hasMongoJsonSchema: false,
     hasHealthEndpoints: false,
   },
+  signalEvidence: {},
   smells: [],
 };
 
@@ -192,6 +175,8 @@ for (const file of allFiles) {
     if (deps["symfony/framework-bundle"]) frameworks.push("Symfony");
     if (deps["mongodb/laravel-mongodb"] || deps["mongodb/mongodb"]) dbs.push("mongodb");
     if (deps["predis/predis"]) dbs.push("redis");
+    const generator = ["dedoc/scramble", "darkaonline/l5-swagger", "knuckleswtf/scribe"].find((d) => deps[d]);
+    if (generator) addUnique(out.apiAndContracts.otherTestingConfigs, `${rel(file)} (${generator})`);
     dbs.forEach((d) => addUnique(out.dbEngines, d));
     out.apps.push({ name: comp.name || relDir, path: relDir, runtime: "PHP", frameworks, orms, dbs });
   } else if (base === "go.mod") {
@@ -284,19 +269,19 @@ for (const file of allFiles) {
       const m = line.match(/^\s*([A-Z0-9_]*(?:DB|DATABASE|MONGO|POSTGRES|PG|MYSQL|REDIS)[A-Z0-9_]*)\s*=\s*(.*)$/);
       if (m) {
         const key = m[1];
-        // Redact credentials from URI while keeping scheme & db name
-        const val = m[2].replace(/\/\/[^/@\s]+@/g, "//***@").trim();
+        const val = m[2].trim().replace(/^(["'])(.*)\1$/, "$2"); // chỉ để so sánh, không bao giờ in ra
         addUnique(out.databaseArtifacts.envDbVars, `${r}: ${key}`);
         if (/postgres|pg/i.test(key) || /^postgres(ql)?:\/\//i.test(val)) addUnique(out.dbEngines, "postgresql");
         if (/mongo/i.test(key) || /^mongodb(\+srv)?:\/\//i.test(val)) addUnique(out.dbEngines, "mongodb");
         if (/(DATABASE_URL|MONGO_URI|MONGODB_URI|DB_DATABASE|DB_NAME)/i.test(key)) {
-          envDbAssignments.push({ file: r, key, redactedVal: val });
+          envDbAssignments.push({ app: path.posix.dirname(r), file: r, key, val });
         }
       }
     }
   }
-  if (/(openapi|swagger).*\.(ya?ml|json)$/i.test(base)) addUnique(out.apiAndContracts.openApiSpecs, r);
-  if (/asyncapi.*\.(ya?ml|json)$/i.test(base)) addUnique(out.apiAndContracts.asyncApiSpecs, r);
+  const inCi = /(^|\/)\.(github|gitlab|circleci)\//.test(r);
+  if (!inCi && /(openapi|swagger).*\.(ya?ml|json)$/i.test(base) && /^\s*["']?(openapi|swagger)["']?\s*:/m.test(readText(file))) addUnique(out.apiAndContracts.openApiSpecs, r);
+  if (!inCi && /asyncapi.*\.(ya?ml|json)$/i.test(base) && /^\s*["']?asyncapi["']?\s*:/m.test(readText(file))) addUnique(out.apiAndContracts.asyncApiSpecs, r);
   if (/^\.?spectral.*\.(ya?ml|json|js)$/i.test(base)) addUnique(out.apiAndContracts.spectralConfigs, r);
   if (/\.pact\.|pact/i.test(base) && /\.(ts|js|json|java|py|go)$/i.test(base)) addUnique(out.apiAndContracts.pactFiles, r);
   if (/postman_collection|dredd\.yml|schemathesis/i.test(base)) addUnique(out.apiAndContracts.otherTestingConfigs, r);
@@ -310,97 +295,140 @@ if (uniqueAppDirs.size > 1) {
   out.topology = "single-service";
 }
 
-// 3. Static Code & Schema Smell Heuristics (bounded for speed)
-const codeFiles = allFiles.filter((f) => CODE_EXT_RE.test(f)).slice(0, MAX_CODE_SCAN);
-const smellsByCode = new Map();
-const addSmell = (code, severity, rule, message, evidence) => {
-  if (!smellsByCode.has(code)) {
-    smellsByCode.set(code, { code, severity, rule, message, samples: [] });
+// 3. Đọc code, đo độ phủ
+const areaRank = (r) => { const i = AREA_ORDER.indexOf(r.split("/")[0]); return i < 0 ? AREA_ORDER.length : i; };
+const codeRels = relFiles.filter((r) => CODE_EXT_RE.test(r) && !isGenerated(r)).sort((a, b) => areaRank(a) - areaRank(b));
+const coverage = {
+  source: listing.source,
+  codeFiles: codeRels.length,
+  scanned: 0,
+  percent: 100,
+  complete: true,
+  byArea: {},
+  byLanguage: {},
+  languagesWithoutRules: [],
+  notScanned: [],
+};
+out.coverage = coverage;
+
+const files = [];
+codeRels.forEach((r, i) => {
+  const area = r.includes("/") ? r.split("/")[0] : ".";
+  const ext = path.extname(r).slice(1).toLowerCase();
+  const stat = (coverage.byArea[area] ??= { total: 0, scanned: 0 });
+  stat.total++;
+  coverage.byLanguage[ext] = (coverage.byLanguage[ext] ?? 0) + 1;
+  const read = i < maxCode ? readSource(path.join(root, r)) : { overLimit: true };
+  if (read.overLimit || read.tooLarge || read.missing) {
+    if (coverage.notScanned.length < 5) coverage.notScanned.push(`${r} (${read.tooLarge ? "quá lớn" : read.missing ? "không đọc được" : "vượt --max-code"})`);
+    return;
   }
-  const entry = smellsByCode.get(code);
-  if (evidence && entry.samples.length < 5 && !entry.samples.includes(evidence)) {
-    entry.samples.push(evidence);
-  }
+  stat.scanned++;
+  coverage.scanned++;
+  const code = ext === "sql" ? read.text.replace(/--[^\n]*/g, (m) => " ".repeat(m.length))
+    : ext === "py" || ext === "rb" ? read.text.replace(/^\s*#[^\n]*/gm, (m) => m.replace(/[^\n]/g, " "))
+    : maskComments(read.text, ext === "php");
+  files.push({ rel: r, ext, text: read.text, code });
+});
+coverage.percent = coverage.codeFiles ? Math.floor((100 * coverage.scanned) / coverage.codeFiles) : 100;
+coverage.languagesWithoutRules = Object.keys(coverage.byLanguage).filter((l) => !LANGS_WITH_RULES.has(l));
+const uncoveredFiles = coverage.languagesWithoutRules.reduce((n, l) => n + coverage.byLanguage[l], 0);
+out.scannedFiles = coverage.scanned;
+out.truncated = coverage.scanned < coverage.codeFiles;
+
+const SIGNALS = {
+  hasProblemJson: /problem\+json|ProblemDetails|problemJson/i,
+  hasOutboxPattern: /outbox_(events|messages)|outboxEvents|TransactionalOutbox|Outbox(Message|Writer|Relay|Event|Repository)/i,
+  hasIdempotencyKey: /Idempotency-Key|idempotency_key|idempotencyKey/i,
+  hasJwksOrAsymmetricJwt: /jwks|getSigningKey|\bRS256\b|\bEdDSA\b|\bES256\b/i,
+  hasPostgresRls: /ROW LEVEL SECURITY|CREATE POLICY/i,
+  hasMongoJsonSchema: /\$jsonSchema|validationLevel/i,
+  hasHealthEndpoints: /health\/(ready|live)|\b(readyz|livez)\b/i,
 };
 
-for (const file of codeFiles) {
-  const r = rel(file);
-  const txt = readText(file, 49152);
-  if (!txt) continue;
+// 4. Áp luật (định nghĩa ở lib/rules.mjs)
+const smells = new Map();
+const addSmell = ({ code, level, axis, rule, message, sure }, where, file) => {
+  if (only && !only.includes(code)) return;
+  if (!smells.has(code)) smells.set(code, { code, severity: `P${4 - level}`, axis, rule, confirmed: sure, message, count: 0, files: new Set(), samples: [] });
+  const entry = smells.get(code);
+  entry.count++;
+  if (file) entry.files.add(file);
+  if (where && entry.samples.length < maxSamples) entry.samples.push(where);
+};
 
-  if (/application\/problem\+json|ProblemDetails|problemJson/i.test(txt)) out.signals.hasProblemJson = true;
-  if (/outbox_events|outboxEvents|TransactionalOutbox|OutboxMessage/i.test(txt)) out.signals.hasOutboxPattern = true;
-  if (/Idempotency-Key|idempotency_key|idempotencyKey/i.test(txt)) out.signals.hasIdempotencyKey = true;
-  if (/jwks|getSigningKey|RS256|EdDSA|ES256/i.test(txt)) out.signals.hasJwksOrAsymmetricJwt = true;
-  if (/ROW LEVEL SECURITY|CREATE POLICY/i.test(txt)) out.signals.hasPostgresRls = true;
-  if (/\$jsonSchema|validator\s*:/i.test(txt)) out.signals.hasMongoJsonSchema = true;
-  if (/\/health\/ready|\/health\/live|healthcheck|liveness|readiness/i.test(txt)) out.signals.hasHealthEndpoints = true;
+let changed = null;
+if (changedRef) {
+  const git = (...a) => execFileSync("git", ["-C", root, ...a], { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] }).toString("utf8").split("\0").filter(Boolean);
+  try {
+    changed = new Set([
+      ...git("diff", "--name-only", "--relative", "-z", "--merge-base", changedRef, "--"),
+      ...git("ls-files", "-z", "-o", "--exclude-standard"),
+    ]);
+  } catch (err) {
+    fail(`Không so được với ${changedRef}: ${String(err.stderr || err.message).trim().split("\n")[0]}`);
+  }
+  out.changedFiles = files.filter((f) => changed.has(f.rel)).length;
+}
 
-  // Smell: Float/Double for Money in schema/migrations/models
-  if (/(schema\.prisma|migration|model|entity|\.sql$)/i.test(r)) {
-    const moneyFloatRe = /\b(price|amount|balance|fee|tuition|salary|cost|total|revenue|discount)[a-zA-Z0-9_]*\b[^\n]{0,40}\b(Float|FLOAT|DOUBLE|REAL|float8|float4)\b/;
-    if (moneyFloatRe.test(txt)) {
-      addSmell("FLOAT_FOR_MONEY", "P0/P1", "S4 / BD-DATA-02", "Có trường tiền tệ dùng kiểu FLOAT/DOUBLE (sai số làm tròn IEEE 754).", r);
+const ruleErrors = [];
+const ctx = buildContext(files, out.dbEngines);
+for (const f of files) {
+  for (const [name, re] of Object.entries(SIGNALS)) {
+    if (out.signals[name]) continue;
+    const m = re.exec(f.code);
+    if (m) { out.signals[name] = true; out.signalEvidence[name] = `${f.rel}:${lineIndex(f.code)(m.index)}`; }
+  }
+  if (changed && !changed.has(f.rel)) continue;
+  let lineOf;
+  for (const rule of RULES) {
+    if (!rule.langs.includes(f.ext)) continue;
+    try {
+      for (const at of rule.find(f, ctx)) addSmell(rule, `${f.rel}:${(lineOf ??= lineIndex(f.code))(at)}`, f.rel);
+    } catch (err) {
+      ruleErrors.push(`${rule.code} @ ${f.rel}: ${err.message}`);
     }
   }
-
-  // Smell: Unbounded MongoDB $push without $slice on log/event/history/activity arrays
-  if (/\$push\s*:\s*\{[^}]{0,120}(log|event|history|activity|attempt|comment|message|notification)/i.test(txt) && !/\$slice/.test(txt)) {
-    addSmell("POSSIBLE_UNBOUNDED_ARRAY_PUSH", "P1", "S4 / BD-MG-01", "Phát hiện MongoDB $push vào mảng tăng trưởng mà không thấy giới hạn $slice (nguy cơ chạm trần 16MB BSON).", r);
-  }
-
-  // Smell: Raw SQL template interpolation
-  if (/`\s*(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{/i.test(txt)) {
-    addSmell("POSSIBLE_RAW_SQL_INTERPOLATION", "P0", "S6 / OWASP Injection", "Phát hiện nội suy biến trực tiếp vào chuỗi SQL template literal — kiểm tra ngay nguy cơ SQL Injection.", r);
-  }
-
-  // Smell: JWT verify without algorithms allowlist
-  if (/jwt\.verify\s*\(/i.test(txt) && !/algorithms\s*:/.test(txt)) {
-    addSmell("JWT_VERIFY_NO_ALGORITHMS", "P1", "S6 / RFC 7519", "Gọi jwt.verify() không thấy khoá cứng tham số `algorithms` allowlist.", r);
-  }
-
-  // Smell: CORS wildcard with credentials
-  if (/origin\s*:\s*["']\*["'][\s\S]{0,120}credentials\s*:\s*true|Access-Control-Allow-Origin.*\*[\s\S]{0,120}Access-Control-Allow-Credentials.*true/i.test(txt)) {
-    addSmell("CORS_WILDCARD_CREDENTIALS", "P1", "S6 / OWASP API8", "Cấu hình CORS wildcard '*' kết hợp credentials: true.", r);
-  }
 }
+if (ruleErrors.length) coverage.ruleErrors = ruleErrors.slice(0, 5);
 
-// Cross-app & Project-level Smells
-if (out.apps.length > 0 && out.apiAndContracts.openApiSpecs.length === 0) {
-  addSmell("MISSING_OPENAPI_SPEC", "P2", "S5 / BD-API-01", "Chưa phát hiện file đặc tả OpenAPI/Swagger trong repo.", null);
-}
-if (out.apps.length > 0 && !out.signals.hasProblemJson) {
-  addSmell("MISSING_PROBLEM_JSON", "P1", "S5 / RFC 9457", "Chưa phát hiện xử lý lỗi chuẩn RFC 9457 (application/problem+json).", null);
-}
-if (out.dbEngines.includes("postgresql") && out.databaseArtifacts.migrationDirs.length === 0 && out.databaseArtifacts.prismaSchemas.length === 0) {
-  addSmell("MISSING_SQL_MIGRATIONS", "P1", "S7 / BD-PG-07", "Dự án có PostgreSQL nhưng chưa thấy thư mục migrations hoặc Prisma schema.", null);
-}
-if (out.dbEngines.includes("mongodb") && !out.signals.hasMongoJsonSchema) {
-  addSmell("MISSING_MONGO_JSON_SCHEMA", "P1", "S4 / BD-MG-03", "Dự án có MongoDB nhưng chưa phát hiện $jsonSchema validation ở tầng DB.", null);
-}
+// 5. Cảnh báo cấp dự án (thiếu hẳn một thứ). Bỏ qua khi chỉ xét file vừa sửa.
+const project = (code, level, axis, rule, sure, message, where) => { if (!changed) addSmell({ code, level, axis, rule, message, sure }, where, null); };
+if (out.apps.length && !out.apiAndContracts.openApiSpecs.length) project("MISSING_OPENAPI_SPEC", 2, "A5", "BD-API-01", false, (() => {
+  const generator = out.apiAndContracts.otherTestingConfigs.find((c) => /scramble|swagger|scribe|springdoc/.test(c));
+  return generator ? `Có bộ sinh OpenAPI từ code (${generator}) nhưng chưa xuất file đặc tả vào Git để so breaking change.` : "Chưa thấy file đặc tả OpenAPI / Swagger trong repo.";
+})());
+if (out.apps.length && !out.signals.hasHealthEndpoints) project("MISSING_HEALTH_PROBES", 3, "A12", "S8", false, "Chưa thấy /health/live và /health/ready tách riêng.");
+if (out.apps.length && !out.signals.hasProblemJson) project("MISSING_PROBLEM_JSON", 3, "A6", "S5 / RFC 9457", false, "Chưa thấy xử lý lỗi theo RFC 9457 (application/problem+json).");
+if (out.dbEngines.includes("postgresql") && !out.databaseArtifacts.migrationDirs.length && !out.databaseArtifacts.prismaSchemas.length) project("MISSING_SQL_MIGRATIONS", 3, "A4", "S7 / BD-PG-07", false, "Có PostgreSQL nhưng chưa thấy thư mục migrations hoặc Prisma schema.");
+if (out.dbEngines.includes("mongodb") && !out.signals.hasMongoJsonSchema) project("MISSING_MONGO_JSON_SCHEMA", 3, "A2", "S4 / BD-MG-03", false, "Có MongoDB nhưng chưa thấy $jsonSchema ở tầng DB.");
 if (out.topology === "multi-app-monorepo") {
-  // Check if multiple apps share the same DB URI/name in env files
-  const byVal = new Map();
-  for (const item of envDbAssignments) {
-    if (!item.redactedVal) continue;
-    if (!byVal.has(item.redactedVal)) byVal.set(item.redactedVal, []);
-    byVal.get(item.redactedVal).push(`${item.file}:${item.key}`);
+  const byValue = new Map();
+  for (const e of envDbAssignments) if (e.val) byValue.set(e.val, [...(byValue.get(e.val) ?? []), e]);
+  for (const refs of byValue.values()) {
+    if (new Set(refs.map((e) => e.app)).size > 1) project("MULTI_APP_SHARED_DB_URL", 4, "A1", "S1 / Wipe-Test", false, "Nhiều app khai cùng một kết nối / tên DB: xoá dữ liệu app này có thể kéo theo app kia.", refs.map((e) => `${e.file}:${e.key}`).join(", "));
   }
-  for (const [val, refs] of byVal.entries()) {
-    if (refs.length > 1) {
-      addSmell(
-        "MULTI_APP_SHARED_DB_URL",
-        "P0",
-        "S1 / Wipe-Test",
-        `Nhiều ứng dụng/env trỏ chung một kết nối DB (${val}) — nguy cơ vi phạm chủ quyền dữ liệu và chết chùm khi xoá dữ liệu 1 app.`,
-        refs.join(", ")
-      );
-    }
-  }
-  if (!out.signals.hasOutboxPattern) {
-    addSmell("NO_OUTBOX_IN_MULTI_APP", "P1", "S3 / BD-DIST-03", "Hệ thống đa ứng dụng nhưng chưa phát hiện mẫu Transactional Outbox.", null);
-  }
+  if (!out.signals.hasOutboxPattern) project("NO_OUTBOX_IN_MULTI_APP", 3, "A9", "S3 / BD-DIST-03", false, "Nhiều app nhưng chưa thấy Transactional Outbox.");
 }
 
-out.smells = Array.from(smellsByCode.values());
+out.smells = [...smells.values()]
+  .map((s) => ({ ...s, files: s.files.size }))
+  .sort((a, b) => a.severity.localeCompare(b.severity) || b.confirmed - a.confirmed || b.count - a.count);
+
+const uncovered = coverage.codeFiles > 0 && uncoveredFiles / coverage.codeFiles > 0.1;
+coverage.complete = !out.truncated && !uncovered && !ruleErrors.length;
+if (!coverage.complete) {
+  out.status = "INCOMPLETE";
+  out.note = uncovered
+    ? `${uncoveredFiles}/${coverage.codeFiles} file viết bằng ngôn ngữ chưa có luật (${coverage.languagesWithoutRules.join(", ")}): phải đọc tay phần này.`
+    : ruleErrors.length ? "Có luật chạy lỗi, xem coverage.ruleErrors." : `Mới soi ${coverage.scanned}/${coverage.codeFiles} file: tăng --max-code hoặc chạy theo từng thư mục.`;
+} else if (out.smells.length) {
+  out.status = "FINDINGS";
+  out.note = "confirmed: false là ứng viên, mở code xác nhận trước khi báo cáo.";
+} else {
+  out.status = "CLEAN";
+  out.note = "Không khớp mẫu nào đã biết. Chưa đủ để kết luận đạt chuẩn: vẫn phải kiểm 12 trục.";
+}
+
 process.stdout.write(JSON.stringify(out, null, pretty ? 2 : 0) + "\n");
+process.exitCode = out.status === "INCOMPLETE" ? 2 : 0;

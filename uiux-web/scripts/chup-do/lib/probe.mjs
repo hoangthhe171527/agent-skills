@@ -163,7 +163,7 @@ export function probe() {
   const inHero = headings.filter((h) => h.top < H * 0.95);
   let hero = inHero.slice().sort((a, b) => b.size - a.size || b.chars - a.chars)[0] || null;
   if (hero) hero.kind = 'heading'; // the main line of the first screen is a headline whatever its tag
-  const h1el = document.querySelector('h1');
+  const h1el = [...document.querySelectorAll('h1')].find((e) => e.getClientRects().length) ?? document.querySelector('h1'); // artifact so sánh có h1 ẩn ở cột kia
   if (!hero) {
     // quiet pages: fall back to the h1, then to the largest text in the first viewport
     const h1r = h1el && h1el.getBoundingClientRect();
@@ -487,6 +487,8 @@ export function frame() {
   const pinnedLow = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) { const pcs = getComputedStyle(p); if (pcs.position === 'fixed' || pcs.position === 'sticky') return !pinnedTop(el); } return false; };
   // Does the element found on top actually paint anything there? A transparent layout box does not hide text.
   const paints = (hit, el) => {
+    for (let p = hit; p && p !== document.body; p = p.parentElement) if (+getComputedStyle(p).opacity < 0.05) return false; // uiux-web 23/12: lớp phủ đang ẩn (mép mờ chưa cuộn tới, tấm đang đóng) không che gì
+    for (let p = hit; p && p !== document.body && !p.contains(el); p = p.parentElement) if (/blur|url/.test(getComputedStyle(p).backdropFilter || '')) return false; // trôi dưới thanh kính là chủ ý, đọc được hay không do do-kinh.mjs đo
     for (let p = hit; p && p !== document.body && !p.contains(el); p = p.parentElement) {
       if (/^(IMG|VIDEO|CANVAS|PICTURE|IFRAME|svg)$/.test(p.tagName) || p.closest('svg')) return true;
       const pcs = getComputedStyle(p);
@@ -863,7 +865,7 @@ export function app() {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) { const t = n.nodeValue.trim(); if (t.length < 2 || !n.parentElement) continue; const cs = getComputedStyle(n.parentElement); if (cs.visibility === 'hidden' || cs.display === 'none') continue; const s = Math.round(parseFloat(cs.fontSize)); sizes.set(s, (sizes.get(s) || 0) + t.length); if (s < 11 && t.length >= 3) { tiny++; if (tinySamples.length < 4) tinySamples.push(t.slice(0, 24) + ' ' + s + 'px'); } }
   const total = [...sizes.values()].reduce((a, b) => a + b, 0) || 1;
   const under13 = Math.round(([...sizes.entries()].filter(([s]) => s < 13).reduce((a, [, c]) => a + c, 0) / total) * 100) / 100;
-  const h1 = document.querySelector('h1'); const h1r = h1 && h1.getBoundingClientRect();
+  const h1 = [...document.querySelectorAll('h1')].find((e) => e.getClientRects().length) ?? document.querySelector('h1'); const h1r = h1 && h1.getBoundingClientRect();
   // the screen's hero: its h1 when that is on the first screen, else the largest text there. Text is read with a
   // space between element children, so a figure and its unit ("£55.94" and "at cost") do not run together.
   const spaced = (el) => { const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t && n.parentElement && !n.parentElement.closest('svg, script, style') && getComputedStyle(n.parentElement).display !== 'none') out.push(t); } return out.join(' ').replace(/\s+([,.;:!?%])/g, '$1').trim(); };

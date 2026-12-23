@@ -1,0 +1,44 @@
+<!-- man: Đơn hàng | muc: Nặng | nguon: src/pages/OrdersPage.tsx | bo-cuc: tìm và xử lý đơn chờ duyệt → dải số bấm để lọc rồi tới bảng, vì cần so nhiều đơn -->
+<!-- Tham khảo Viomni, không phải khuôn: bố cục màn mới chọn theo luật (references/so-do-kit.md). -->
+<template id="giu">
+<li>Mã đơn đứng cột đầu, bấm là mở đơn</li>
+<li>Thứ tự cột: khách, ngày, giá trị</li>
+<li>Ô tìm nằm ngay trên bảng</li>
+</template>
+<template id="chot">
+<li>Gom lọc "Nguồn đơn" và "Kho" vào Bộ lọc, chỉ để Phụ trách ở ngoài?</li>
+</template>
+<template id="cu">
+<div class="body"><h1>ĐƠN HÀNG</h1><div class="st-ready"><p><input aria-label="Tìm" placeholder="Tìm..."> <select aria-label="Trạng thái"><option>Tất cả</option></select> <select aria-label="Kho"><option>Kho</option></select> <button>Thêm</button></p>
+<table class="tb"><thead><tr><th>Mã</th><th>Khách</th><th>Ngày</th><th>Giá trị</th></tr></thead><tbody><tr><td>DH-1042</td><td>Công ty An Phát</td><td>22/12</td><td>12,5tr</td></tr><tr><td>DH-1041</td><td>Cửa hàng Minh Châu</td><td>22/12</td><td>3,2tr</td></tr></tbody></table></div></div>
+</template>
+<template id="moi">
+<div class="app">
+<aside class="side"><div class="brand"><span class="logo">TS</span>Tên sản phẩm</div>
+<nav class="nav" aria-label="Điều hướng chính"><a href="#">{{home}}Tổng quan</a>
+<div class="ng">Bán hàng</div><a href="#" aria-current="page">{{cart}}Đơn hàng<span class="dem">86</span></a><a href="#">{{file}}Báo giá</a><a href="#">{{users}}Khách hàng</a>
+<div class="ng">Kho</div><a href="#">{{box}}Tồn kho</a><a href="#">{{truck}}Giao hàng</a></nav></aside>
+<div class="main">
+<header class="top"><button class="btn o tron ham" aria-label="Mở menu">{{menu}}</button><nav class="crumb" aria-label="Đường dẫn"><a href="#">Bán hàng</a>{{right}}<b>Đơn hàng</b></nav><span class="sp"></span><button class="btn o tron" aria-label="Thông báo">{{bell}}</button><span class="av">TN</span></header>
+<main class="body">
+<div class="phead"><h1>Đơn hàng <span class="dem">86</span></h1><span class="sp"></span><button class="btn an-hep">{{columns}}Cột hiển thị</button><button class="btn o" aria-label="Thao tác khác: xuất, in">{{more}}</button><button class="btn pri">{{plus}}Tạo đơn</button></div>
+<div class="st-ready">
+<div class="strip" role="group" aria-label="Lọc nhanh theo số liệu"><button aria-pressed="false"><span class="phu">Doanh thu tháng 12</span><b>245.800.000 ₫</b><span class="phu tot">Tăng 12% so với tháng 11</span></button><button aria-pressed="true"><span class="phu">Chờ duyệt</span><b>4 đơn</b><span class="phu">31.140.000 ₫</span></button><button aria-pressed="false"><span class="phu">Chưa thu đủ</span><b class="canh">18.200.000 ₫</b><span class="phu">3 khách</span></button><button aria-pressed="false"><span class="phu">Quá hạn giao</span><b class="xau">2 đơn</b><span class="phu">Lâu nhất 3 ngày</span></button></div>
+<div class="loc" data-giu="3"><div class="seg" role="group" aria-label="Loại đơn"><button aria-pressed="true">Tất cả</button><button aria-pressed="false">Bán sỉ</button><button aria-pressed="false">Bán lẻ</button></div>
+<div class="cum"><label class="tim">{{search}}<span class="sr-only">Tìm đơn hàng</span><input type="search" placeholder="Mã đơn, tên khách, số điện thoại"></label><button class="btn">Phụ trách: Tất cả{{down}}</button>
+<details class="pop"><summary class="btn">{{filter}}Bộ lọc (1)</summary><div><div class="f"><label for="l1">Nguồn đơn</label><select id="l1" class="o-nhap"><option>Tất cả nguồn</option></select></div><div class="f"><label for="l2">Kho xuất</label><select id="l2" class="o-nhap"><option>Kho Hà Nội</option></select></div><button class="btn">Xem 4 đơn</button></div></details></div></div>
+<div class="chips"><span class="chip">Chờ duyệt<button aria-label="Bỏ lọc Chờ duyệt">{{x}}</button></span><span class="chip">Kho Hà Nội<button aria-label="Bỏ lọc Kho Hà Nội">{{x}}</button></span><button class="lk">Xoá tất cả</button></div>
+<div class="panel kin"><div class="tbw"><table class="tb co-the"><thead><tr><th data-giu="1">Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th>Phụ trách</th><th>Trạng thái</th><th class="num" data-giu="2">Giá trị (₫)</th></tr></thead><tbody>
+<tr><td><a href="#">DH-1042</a></td><td>Công ty An Phát</td><td class="ngay">22/12/2026</td><td>Thu Hà</td><td><span class="tag cho">{{clock}}Chờ duyệt</span></td><td class="num">12.500.000</td></tr>
+<tr><td><a href="#">DH-1041</a></td><td>Cửa hàng Minh Châu</td><td class="ngay">22/12/2026</td><td>Quốc Bảo</td><td><span class="tag cho">{{clock}}Chờ duyệt</span></td><td class="num">3.200.000</td></tr>
+<tr><td><a href="#">DH-1038</a></td><td>Nhà sách Hoà Bình</td><td class="ngay">21/12/2026</td><td>Thu Hà</td><td><span class="tag cho">{{clock}}Chờ duyệt</span></td><td class="num">7.940.000</td></tr>
+<tr><td><a href="#">DH-1035</a></td><td>Công ty Sao Việt</td><td class="ngay">20/12/2026</td><td>Quốc Bảo</td><td><span class="tag cho">{{clock}}Chờ duyệt</span></td><td class="num">7.500.000</td></tr></tbody></table></div>
+<ul class="ds cards"><li><div class="g"><b>Công ty An Phát</b><span class="phu">DH-1042 · 22/12/2026</span></div><div class="p"><b class="num">12.500.000 ₫</b><br><span class="tag cho">Chờ duyệt</span></div></li><li><div class="g"><b>Cửa hàng Minh Châu</b><span class="phu">DH-1041 · 22/12/2026</span></div><div class="p"><b class="num">3.200.000 ₫</b><br><span class="tag cho">Chờ duyệt</span></div></li><li><div class="g"><b>Nhà sách Hoà Bình</b><span class="phu">DH-1038 · 21/12/2026</span></div><div class="p"><b class="num">7.940.000 ₫</b><br><span class="tag cho">Chờ duyệt</span></div></li><li><div class="g"><b>Công ty Sao Việt</b><span class="phu">DH-1035 · 20/12/2026</span></div><div class="p"><b class="num">7.500.000 ₫</b><br><span class="tag cho">Chờ duyệt</span></div></li></ul>
+<div class="pf"><span>1–4 trong 4 đơn</span><span class="sp"></span><button class="btn o nho" aria-label="Trang trước" disabled>{{left}}</button><button class="btn o nho" aria-label="Trang sau" disabled>{{right}}</button></div></div>
+</div>
+<div class="st-loading" aria-busy="true"><span class="sr-only" role="status">Đang tải đơn hàng</span><div class="strip"><div><i class="sk" style="--w:60%"></i><b><i class="sk cao"></i></b></div><div><i class="sk" style="--w:50%"></i><b><i class="sk cao"></i></b></div><div><i class="sk" style="--w:60%"></i><b><i class="sk cao"></i></b></div><div><i class="sk" style="--w:50%"></i><b><i class="sk cao"></i></b></div></div><div class="panel pb"><i class="sk"></i><i class="sk"></i><i class="sk" style="--w:85%"></i><i class="sk"></i></div></div>
+<div class="st-empty"><div class="panel msg"><span class="ic">{{cart}}</span><strong>Chưa có đơn hàng</strong><p>Đơn tạo ở đây hoặc từ Báo giá sẽ hiện trong danh sách này.</p><button class="btn">Tạo đơn đầu tiên</button></div></div>
+<div class="st-error"><div class="panel msg loi" role="alert"><span class="ic">{{alert}}</span><strong>Không tải được đơn hàng</strong><p>Mất kết nối tới máy chủ. Bộ lọc của bạn vẫn được giữ.</p><button class="btn">{{retry}}Thử lại</button></div></div>
+<div class="st-denied"><div class="panel msg"><span class="ic">{{lock}}</span><strong>Bạn chưa có quyền xem Đơn hàng</strong><p>Quản trị viên có thể cấp quyền này.</p><button class="btn">Gửi yêu cầu quyền</button></div></div>
+</main></div></div>
+</template>

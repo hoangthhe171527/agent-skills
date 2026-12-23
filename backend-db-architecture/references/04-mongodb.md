@@ -50,7 +50,7 @@ Sai lầm chí mạng số 1 khi dùng MongoDB: **thiết kế MongoDB giống h
 ## 4. Chiến lược Index MongoDB & Quy tắc ESR `[BD-MG-02 | Sàn]`
 
 ### 4.1 Quy tắc **ESR (Equality → Sort → Range)** cho Compound Index
-Thứ tự trường trong compound index quyết định truy vấn có tránh được `SORT` trong RAM (`32MB` limit) và giảm `totalKeysExamined` hay không:
+Thứ tự trường trong compound index quyết định truy vấn có tránh được `SORT` trong RAM và giảm `totalKeysExamined` hay không. Sort trong RAM có trần **100 MB**: vượt trần thì MongoDB ghi file tạm ra đĩa (chậm), hoặc báo lỗi nếu `allowDiskUse: false`:
 1. **E — Equality (So khớp bằng `=`):** Đặt đầu tiên (`tenantId`, `learnerId`, `status`).
 2. **S — Sort (`sort()`):** Đặt tiếp theo để MongoDB đọc đúng thứ tự từ index không cần sort trong bộ nhớ (`updatedAt: -1`).
 3. **R — Range (`$gt`, `$gte`, `$lt`, `$lte`, `$in` nhiều giá trị, `$ne`):** Đặt cuối cùng (`score: { $gte: 80 }`).
@@ -68,7 +68,7 @@ db.quiz_attempts.createIndex(
 - **Partial Index (`partialFilterExpression`):** Giảm kích thước index RAM rõ rệt (VD: chỉ index bản ghi `deletedAt: null` hoặc `outbox` có `publishedAt: null`).
 - **TTL Index (`expireAfterSeconds`):** Tự động dọn session, OTP, token thu hồi, outbox cũ đã gửi xong (tránh chạy cron `deleteMany` nặng).
 - **Multikey Index Pitfall:** Cấm tạo 1 compound index chứa **2 trường mảng cùng lúc** (MongoDB báo lỗi `cannot index parallel arrays`).
-- **Tránh Regex không neo đầu (`/$abc/`):** Luôn dùng `^prefix` để tận dụng index, hoặc dùng Atlas Search / Text Index cho tìm kiếm tự do.
+- **Tránh regex không neo đầu (`/abc/`):** chỉ regex có tiền tố (`/^abc/`) mới thu hẹp được khoảng quét của index. `/abc/` phải so từng giá trị; cờ `i` cũng mất lợi thế này, kể cả khi có index không phân biệt hoa thường. Tìm tự do thì lưu thêm trường đã chuẩn hoá (chữ thường, bỏ dấu) rồi tìm theo tiền tố, hoặc dùng Text Index / Atlas Search.
 - **Kiểm chứng bắt buộc bằng `explain("executionStats")`:**
   - Cảnh báo đỏ: `stage: "COLLSCAN"` trên collection lớn; `stage: "SORT"` (in-memory sort); tỷ lệ `totalDocsExamined / nReturned` cao (lý tưởng gần `1:1`; Covered Query có `totalDocsExamined === 0`).
 
@@ -106,8 +106,9 @@ db.quiz_attempts.createIndex(
 4. **Chống NoSQL Injection:**
    - Không bao giờ truyền trực tiếp `req.body` / `req.query` vào filter (`find({ email: req.body.email })` có thể bị chèn `{ "$ne": null }`!). Luôn ép kiểu & validate bằng schema DTO chặt (Zod / Joi / class-validator / Pydantic) trước khi tạo query filter.
 5. **Migration Zero-Downtime trên MongoDB:**
-   - Dùng **Schema Versioning (`schemaVersion`)**:
+   - Dùng **Schema Versioning** (trường `schema_version`; ví dụ dưới viết `schemaVersion` vì cả DB mẫu dùng camelCase, không trộn hai kiểu):
      1. Deploy code mới hiểu cả `schemaVersion: 1` và `2`, luôn ghi `schemaVersion: 2`.
      2. Chạy script backfill theo lô nhỏ (bulkWrite 500–1.000 docs/lô, giới hạn tốc độ để không gây replication lag) nâng cấp doc cũ lên `2`.
      3. Cập nhật `$jsonSchema` validator sang yêu cầu mới khi backfill đạt 100%.
      4. Xoá nhánh tương thích `v1` ở đợt phát hành sau.
+   - **`down()` không `drop()` collection**: chỉ gỡ index, validator hoặc trường vừa thêm. Rollback nhầm một lần là mất dữ liệu thật.

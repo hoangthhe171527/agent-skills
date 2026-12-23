@@ -1,0 +1,16 @@
+/* Gói Viomni (web omni-flow) — nguồn: references/goi/viomni.md. */
+:root {
+  --bg: #F5F7FA; --surface-1: #FFFFFF; --surface-2: #F8FAFC; --surface-3: #EEF1F5; --ink: #0B1A33; --ink-muted: #56637A; --line: #E3E8EF; --line-strong: #8592A6; --line-btn: #C9D2DE;
+  --action: #0159DB; --action-ink: #FFFFFF; --action-hover: #0545B6; --link: #0159DB; --selected: #EEF1F5; --focus: #0159DB;
+  --danger: #C8322A; --danger-tint: #FDECEA; --danger-ink: #A32720; --success: #008650; --success-tint: #E3F9EE; --success-ink: #065F3C;
+  --warning: #7A4F00; --warning-tint: #FFF4D6; --warning-ink: #7A4F00; --info: #0159DB; --info-tint: #E6F0FF; --info-ink: #0147B3;
+  --data-1: #0159DB; --data-2: #007D73; --data-3: #EB6834; --data-4: #5B4BC4; --data-muc: #7A4F00; --skeleton: #E3E8EF;
+  --font: "Be Vietnam Pro", "Inter Variable", "Inter", "Segoe UI", Roboto, system-ui, sans-serif; --radius-m: 6px; --radius-l: 8px;
+}
+:root[data-theme="dark"] {
+  --bg: #0B1422; --surface-1: #121E30; --surface-2: #16233A; --surface-3: #1A2740; --ink: #E8EDF4; --ink-muted: #9AA8BD; --line: #24314A; --line-strong: #6B7B96; --line-btn: #34435F;
+  --action: #5AAEFF; --action-ink: #0A1931; --action-hover: #74BDFF; --link: #5AAEFF; --selected: #202E47; --focus: #5AAEFF;
+  --danger: #F0625A; --danger-tint: #35252F; --danger-ink: #FF8A80; --success: #41DA9D; --success-tint: #183840; --success-ink: #41DA9D;
+  --warning: #FFC43D; --warning-tint: #333532; --warning-ink: #FFC43D; --info: #5AAEFF; --info-tint: #1D3551; --info-ink: #74BDFF;
+  --data-1: #5AAEFF; --data-2: #0FA89C; --data-3: #D95926; --data-4: #8A7CF0; --data-muc: #FFC43D; --skeleton: #1A2740;
+}

@@ -11,6 +11,7 @@
 //   • token.md của skill (hoặc DESIGN.md cùng khuôn): bảng "| Token | Sáng | Tối |…", bảng màu dữ liệu,
 //     bảng "| Token | Sáng-hc | Tối-hc |…". Ô nhiều token cách nhau " · "; `surface-1…3` = 3 token;
 //     một giá trị cho nhiều token = cùng giá trị, nếu không thì giá trị đi theo thứ tự token.
+//   • Artifact .html: đọc các khối <style> như file CSS.
 //   • File CSS: `:root {…}` = Sáng, `[data-theme="dark"]` = Tối, `[data-contrast="more"]` = Sáng-hc,
 //     `[data-theme="dark"][data-contrast="more"]` = Tối-hc. Nhận oklch() / #hex / rgb(); var() được giải.
 //     Token không có trong theme hc thì lấy theme gốc (như CSS cascade).
@@ -200,7 +201,8 @@ function readCss(text) {
   return t;
 }
 const text = readFileSync(file, 'utf8');
-const src = extname(file).toLowerCase() === '.css' ? readCss(text) : readMarkdown(text);
+const loai = extname(file).toLowerCase();
+const src = loai === '.css' ? readCss(text) : /^\.html?$/.test(loai) ? readCss([...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n')) : readMarkdown(text);
 const theme = {
   light: { ...src.light },
   dark: { ...src.dark },
@@ -352,7 +354,10 @@ for (const th of ['light', 'dark']) {
 }
 
 // ---------- in ----------
-const fails = rows.filter((r) => r.ok === false || r.thieu);
+// Artifact .html: token ngoài nhóm gốc là phần kit không dùng; thiếu token gốc vẫn là lỗi
+const GOC_TOKEN = /^(bg|surface-1|ink|ink-muted|action|action-ink|line-strong|focus|(danger|success|warning)-(ink|tint))$/;
+const boQua = /^\.html?$/.test(loai) ? rows.filter((r) => r.thieu && !GOC_TOKEN.test(r.thieu)) : [];
+const fails = rows.filter((r) => r.ok === false || r.thieu).filter((r) => !boQua.includes(r));
 const TEN = { light: 'Sáng', dark: 'Tối', 'light-hc': 'Sáng-hc', 'dark-hc': 'Tối-hc' };
 if (flag('--json')) {
   const colors = Object.fromEntries(Object.entries(resolved).map(([th, cs]) => [th, Object.fromEntries(Object.entries(cs).map(([n, c]) => [n, { raw: c.raw, hex: hex(c) }]))]));
@@ -367,8 +372,9 @@ if (flag('--json')) {
     console.log(`\nNgoài gam sRGB, trình duyệt sẽ ép chroma (CSS Color 4) — nên ghi lại giá trị trong gam:`);
     for (const m of ep) console.log(`  ${TEN[m.theme]}  ${m.token}  ${m.raw} → chroma ${m.C}  ${m.hex}`);
   }
+  if (boQua.length) console.log(`\nTHIẾU (artifact không dùng, không tính): ${[...new Set(boQua.map((r) => r.thieu))].join(', ')}.`);
   for (const th of THEMES) {
-    const list = rows.filter((r) => r.theme === th && (flag('--tat-ca') || !r.ok || r.sat));
+    const list = rows.filter((r) => r.theme === th && !boQua.includes(r) && (flag('--tat-ca') || !r.ok || r.sat));
     if (!list.length) continue;
     console.log(`\n${TEN[th]}`);
     for (const r of list) {
@@ -386,6 +392,6 @@ if (flag('--json')) {
       : `  → từ series thứ ${d.kPhanBiet + 1} bắt buộc thêm nét / ký hiệu / nhãn trực tiếp (hoặc đổi thứ tự / độ sáng).`);
   }
   const sat = rows.filter((r) => r.sat).length;
-  console.log(`\n${fails.length ? fails.length + ' cặp TRƯỢT' : '0 trượt'} · ${sat} cặp sát ngưỡng (< +${BIEN}) · ${rows.length} cặp.`);
+  console.log(`\n${fails.length ? fails.length + ' cặp TRƯỢT' + (fails.some((r) => r.thieu) ? ` (trong đó ${fails.filter((r) => r.thieu).length} do thiếu token)` : '') : '0 trượt'} · ${sat} cặp sát ngưỡng (< +${BIEN}) · ${rows.length - boQua.length} cặp.`);
 }
 process.exit(fails.length ? 1 : 0);

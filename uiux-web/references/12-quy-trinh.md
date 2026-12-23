@@ -105,17 +105,22 @@ Nhiệm vụ test viết như tình huống thật, không chứa chữ trên n�
 
 | | |
 |---|---|
-| **Đầu vào** | Bước 1–4; `templates/web-so-sanh.html` |
-| **Việc** | Dựng trên template (không vẽ khung từ đầu). Trang có sẵn → cột **đang chạy** vẽ trung thực từ code (đủ trường, hành động, trạng thái, chữ thật) + cột **đề xuất**. Trang mới → chỉ cột đề xuất. Khổ 1440 + 768 / 390; Sáng / Tối; công tắc trạng thái tải / trống / lỗi / không quyền (+ đủ dữ liệu, chữ dài). Lớp phủ (modal, panel, menu) mở được bằng JS thuần |
+| **Đầu vào** | Bước 1–4; `so-do-kit.md` |
+| **Việc** | **Chọn bố cục** (`so-do-kit.md` §Chọn bố cục): việc chính → khối đứng đầu → kiểu của sản phẩm, ghi vào `bo-cuc:`. Viết phần thân màn, ghép bằng `scripts/dung-artifact.mjs` (không vẽ khung từ đầu, không đọc `khung.html`). Trang có sẵn → cột **đang chạy** vẽ trung thực từ code (đủ trường, hành động, trạng thái, chữ thật) + **3 điểm bản cũ phải giữ** + cột **đề xuất**. Trang mới → chỉ cột đề xuất. Khổ 1440 + 768 / 390; Sáng / Tối; công tắc trạng thái tải / trống / lỗi / không quyền (+ đủ dữ liệu, chữ dài). Lớp phủ (modal, panel, menu) mở được bằng JS thuần |
 | **Đầu ra** | Artifact claude.ai (tiêu đề 2–4 chữ; sửa thì đăng lại cùng file để giữ URL) |
 | **Cổng** | Chụp kiểm trước khi gửi (soát dưới); sửa một lượt |
+
+**3 điểm bản cũ phải giữ** (làm trước khi vẽ cột đề xuất)
+- Dùng thử màn đang chạy trên code rồi ghi 3 điều người dùng đang quen hoặc đang làm nhanh nhờ nó: vị trí nút hay bấm, thứ tự cột / trường, số nhìn một cái là thấy, phím tắt, số cú bấm. Người dùng từng khen gì về màn này thì điều đó đứng đầu.
+- Ghi vào `<template id="giu">`, gắn `data-giu="1"`, `"2"`, `"3"` lên đúng chỗ trong bản đề xuất. Lệnh ghép không chạy khi thiếu.
+- Muốn bỏ một điểm mạnh → không tự bỏ, đưa vào "Cần chốt".
 
 **Dựng đúng**
 - Đề xuất **giữ bố cục gốc** khi việc là đổi lớp áo / đánh bóng: giữ thứ tự khối, dữ liệu, thao tác. Khối thêm / dời đánh dấu ✚ "phần thêm", đưa vào "Cần chốt", không tự áp.
 - Đề xuất nâng cấp (nhiều hướng) dùng **identity lock** + biến thể theo trục khác nhau (→ `15`).
 - "Cần chốt" ≤ 3 câu, mỗi câu một quyết định, đánh số.
 - Ghi chú ngoài khung ≤ 3 ý mỗi cột, mỗi ý ≤ 7 chữ; không chữ giải thích trong khung trang.
-- Token đúng gói (`:root` + `[data-theme=dark]` + `prefers-color-scheme`); icon SVG nét nhúng, không emoji / ký tự Unicode làm icon; ảnh nhúng base64.
+- Token đúng gói (`--goi=`); icon viết `{{ten-icon}}`, không emoji / ký tự Unicode làm icon; ảnh nhúng base64.
 - Dữ liệu: tên người Việt, tiền đủ số (`12.500.000 ₫`), ngày `DD/MM/YYYY`, trạng thái thật của ngành; tổng cộng phải đúng.
 - [mkt] trang mới: được dựng ảnh mẫu mỗi section trước khi dựng artifact (tuỳ chọn, E).
 

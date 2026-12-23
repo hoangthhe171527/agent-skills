@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kính</title>
+<!-- ?te: kính quá trong nên chữ trên kính không đọc được khi cuộn qua khối đen. Mặc định: đọc được ở mọi vị trí. -->
+<style>*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{font:16px/24px system-ui;color:#16181d;background:#f5f6f8}
+.cuon{height:100dvh;overflow-y:auto}.khoi{height:220px;padding:24px;margin:0 0 24px}.den{background:#16181d;color:#fff}h2{font-size:28px;line-height:36px}
+.thanh{position:fixed;left:16px;right:16px;bottom:16px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.86);backdrop-filter:blur(12px)}.te .thanh{background:rgba(255,255,255,.1)}
+.thanh a{color:#16181d;text-decoration:none;font-size:14px;min-height:44px;display:grid;place-items:center;min-width:64px}.phu{position:fixed;inset:0;background:linear-gradient(#fff,transparent);opacity:0;pointer-events:none}</style></head>
+<body><script>if(new URLSearchParams(location.search).has('te'))document.body.className='te'</script>
+<main class="cuon"><h1 style="font-size:28px;line-height:36px;padding:24px">Đơn hàng hôm nay</h1><section class="khoi">Dòng đầu</section><section class="khoi den"><h2>Khối đen</h2><p>Nội dung trên nền đen</p></section><section class="khoi">Dòng giữa có chữ để trôi dưới thanh</section><section class="khoi den"><h2>Khối đen hai</h2></section><section class="khoi">Dòng cuối</section></main>
+<div class="phu"></div><nav class="thanh" aria-label="Chính"><a href="#a">Trang chủ</a><a href="#b">Đơn hàng</a><a href="#c">Khách</a></nav></body></html>

@@ -1,0 +1,30 @@
+<!-- man: Tạo đơn hàng | muc: Mới | nguon: | bo-cuc: lên đơn nhanh khi khách đang chờ → chọn hàng bên trái, đơn và tổng tiền luôn thấy bên phải -->
+<!-- Tham khảo Viomni, không phải khuôn: bố cục màn mới chọn theo luật (references/so-do-kit.md). -->
+<template id="chot">
+<li>Thiếu tồn thì chặn tạo đơn, hay cho đặt trước?</li>
+</template>
+<template id="moi">
+<div class="app">
+<aside class="side"><div class="brand"><span class="logo">TS</span>Tên sản phẩm</div><nav class="nav" aria-label="Điều hướng chính"><a href="#">{{home}}Tổng quan</a><div class="ng">Bán hàng</div><a href="#" aria-current="page">{{cart}}Đơn hàng</a><a href="#">{{users}}Khách hàng</a></nav></aside>
+<div class="main">
+<header class="top"><button class="btn o tron ham" aria-label="Mở menu">{{menu}}</button><nav class="crumb" aria-label="Đường dẫn"><a href="#">Đơn hàng</a>{{right}}<h1>Tạo đơn</h1></nav><span class="sp"></span><span class="phu">Đã lưu nháp 09:41</span></header>
+<main class="body">
+<div class="st-ready"><div class="cot phai">
+<section class="panel kin" aria-label="Chọn hàng"><div class="pb"><div class="loc"><label class="tim">{{search}}<span class="sr-only">Tìm hàng</span><input type="search" placeholder="Tên hàng, mã SKU"></label><div class="seg" role="group" aria-label="Tình trạng tồn"><button aria-pressed="true">Còn hàng</button><button aria-pressed="false">Sắp về</button></div></div></div>
+<table class="tb"><thead><tr><th>Hàng</th><th class="num">Tồn</th><th class="num">Giá bán (₫)</th><th><span class="sr-only">Thêm</span></th></tr></thead><tbody>
+<tr><td><b>Giấy A4 Double 80</b><br><span class="phu">GA4-80 · thùng 5 ram</span></td><td class="num">320</td><td class="num">415.000</td><td class="num"><button class="btn o nho" aria-label="Thêm Giấy A4 Double 80">{{plus}}</button></td></tr>
+<tr><td><b>Mực in HP 12A</b><br><span class="phu">MI-12A · hộp</span></td><td class="num">46</td><td class="num">690.000</td><td class="num"><button class="btn o nho" aria-label="Thêm Mực in HP 12A">{{plus}}</button></td></tr>
+<tr><td><b>Bìa còng 7 cm</b><br><span class="phu">BC-07 · cái</span></td><td class="num canh">5</td><td class="num">38.000</td><td class="num"><button class="btn o nho" aria-label="Thêm Bìa còng 7 cm">{{plus}}</button></td></tr></tbody></table></section>
+<form class="panel" aria-label="Đơn đang soạn"><div class="ph"><h2>Đơn đang soạn</h2><span class="dem">2 dòng</span><span class="sp"></span><button type="button" class="lk">Xoá hết</button></div>
+<div class="pb"><div class="f"><label for="kh">Khách hàng <span class="bb">*</span></label><input id="kh" class="o-nhap" value="Công ty An Phát"><span class="phu">Đang nợ 62.500.000 ₫ · hạn mức 100.000.000 ₫</span></div>
+<div class="luoi2"><div class="f"><label for="ng">Ngày giao <span class="bb">*</span></label><input id="ng" class="o-nhap" value="24/12/2026" inputmode="numeric"></div><div class="f"><label for="kho">Kho xuất</label><select id="kho" class="o-nhap"><option>Kho Hà Nội</option></select></div></div></div>
+<ul class="ds dong" style="border-top:1px solid var(--line)"><li><div class="g"><b>Giấy A4 Double 80</b><span class="phu">415.000 ₫ / thùng</span></div><input class="o-nhap num" style="width:72px" value="20" inputmode="numeric" aria-label="Số lượng Giấy A4 Double 80"><b class="num" style="min-width:88px">8.300.000</b><button type="button" class="btn o nho tron" aria-label="Bỏ Giấy A4 Double 80">{{x}}</button></li>
+<li><div class="g"><b>Bìa còng 7 cm</b><span class="phu">38.000 ₫ / cái</span><span class="f"><span class="err" id="e1">{{alert}}Kho còn 5 cái</span></span></div><input class="o-nhap num" style="width:72px" value="12" inputmode="numeric" aria-invalid="true" aria-describedby="e1" aria-label="Số lượng Bìa còng 7 cm"><b class="num" style="min-width:88px">456.000</b><button type="button" class="btn o nho tron" aria-label="Bỏ Bìa còng 7 cm">{{x}}</button></li></ul>
+<div class="pb" style="border-top:1px solid var(--line)"><div class="tong"><div><span class="mo">Tiền hàng</span><span>8.756.000 ₫</span></div><div><span class="mo">VAT 8%</span><span>700.480 ₫</span></div><div class="cuoi"><span>Tổng cộng</span><b>9.456.480 ₫</b></div></div></div>
+<div class="chan"><button type="button" class="btn">Lưu nháp</button><button class="btn pri">Tạo đơn</button></div></form></div></div>
+<div class="st-loading" aria-busy="true"><span class="sr-only" role="status">Đang tải hàng và giá</span><div class="cot phai"><div class="panel pb"><i class="sk cao"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div><div class="panel pb"><i class="sk cao"></i><i class="sk"></i><i class="sk"></i></div></div></div>
+<div class="st-empty"><div class="panel msg"><span class="ic">{{box}}</span><strong>Kho chưa có hàng để bán</strong><p>Nhập kho xong, hàng sẽ hiện ở đây.</p><button class="btn">Mở Nhập kho</button></div></div>
+<div class="st-error"><div class="panel msg loi" role="alert"><span class="ic">{{alert}}</span><strong>Chưa tạo được đơn</strong><p>Mất kết nối tới máy chủ. Nháp của bạn vẫn còn.</p><button class="btn">{{retry}}Thử lại</button></div></div>
+<div class="st-denied"><div class="panel msg"><span class="ic">{{lock}}</span><strong>Bạn chưa có quyền tạo đơn</strong><p>Quản trị viên có thể cấp quyền này.</p><button class="btn">Gửi yêu cầu quyền</button></div></div>
+</main></div></div>
+</template>

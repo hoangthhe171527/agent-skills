@@ -15,7 +15,7 @@ Không chọn DB theo thói quen hay xu hướng — chọn theo **đặc tính 
 | **Cấu trúc tài liệu phân cấp sâu / đa hình / thay đổi nhanh** | Làm được bằng `JSONB` + GIN nhưng sửa sâu trong JSONB cồng kềnh | **Xuất sắc** (Bài học LMS đa dạng block, ngân hàng câu hỏi, catalog đa thuộc tính, hồ sơ cấu hình) | Nội dung linh hoạt, CMS, bài học, quiz, catalog → **MongoDB** (hoặc Postgres `JSONB` nếu hệ thống nhỏ muốn 1 engine) |
 | **Ghi tốc độ cao / chuỗi sự kiện / nhật ký truy cập** | Tốt với Partitioning + BRIN (hoặc TimescaleDB) | **Xuất sắc** với **Bucket Pattern** + Time Series Collection + TTL Index | Tracking học tập, telemetry, audit log lượng lớn → **MongoDB** hoặc **PostgreSQL Partitioned** |
 | **Scale ngang (Sharding tự nhiên)** | Scale dọc rất khoẻ trước; sharding cần Citus/cấu trúc app | **Tích hợp sẵn Sharding** theo Shard Key | Chỉ shard khi thực sự vượt khả năng 1 node mạnh + Read Replicas |
-| **Độ trưởng thành quản trị & bảo vệ schema** | Bắt buộc schema chặt ngay tại DB | Cần chủ động bật **`$jsonSchema` validation** + `schemaVersion` để tránh "schema-less thành chaos" | Với MongoDB, **cấm để collection lõi không có validator** |
+| **Độ trưởng thành quản trị & bảo vệ schema** | Bắt buộc schema chặt ngay tại DB | Cần chủ động bật **`$jsonSchema` validation** + `schema_version` để tránh "schema-less thành chaos" | Với MongoDB, **cấm để collection lõi không có validator** |
 
 ### Nguyên tắc Polyglot Persistence (Đa DB theo Bounded Context)
 - **Được phép và khuyến nghị** khi hai Bounded Context có bản chất dữ liệu khác hẳn nhau (ví dụ: **App Quản lý / Học phí / Kế toán** dùng **PostgreSQL**; **App LMS / Nội dung bài học / Bài làm / Telemetry** dùng **MongoDB**).
@@ -74,7 +74,7 @@ Không chọn DB theo thói quen hay xu hướng — chọn theo **đặc tính 
 | Engine | Quy ước chuẩn | Ví dụ chuẩn |
 |---|---|---|
 | **PostgreSQL** | `snake_case` chữ thường toàn bộ; tên bảng **số nhiều** (`courses`, `lesson_progress`) hoặc đồng nhất 1 kiểu toàn DB; PK `id`; FK `<entity>_id`; boolean `is_*` / `has_*`; timestamp `*_at`; index `idx_<table>_<cols>`; unique `uq_<table>_<cols>`; check `chk_<table>_<rule>` | `lms_enrollments`, `external_student_id`, `completed_at`, `uq_enrollments_student_course_active` |
-| **MongoDB** | Collection `snake_case` số nhiều (`course_snapshots`, `quiz_attempts`); trường document thống nhất `camelCase` **hoặc** `snake_case` toàn bộ DB (khớp với quy ước API/stack để tránh map rườm rà, không trộn hai kiểu trong 1 collection); có `schemaVersion` | `quiz_attempts`, `externalStudentId`, `schemaVersion: 1`, `createdAt` |
+| **MongoDB** | Collection `snake_case` số nhiều (`course_snapshots`, `quiz_attempts`); trường document thống nhất `camelCase` **hoặc** `snake_case` toàn bộ DB (khớp với quy ước API/stack để tránh map rườm rà, không trộn hai kiểu trong 1 collection); có `schema_version` (viết `schemaVersion` nếu cả DB dùng camelCase) | `quiz_attempts`, `externalStudentId`, `schemaVersion: 1`, `createdAt` |
 
 ---
 

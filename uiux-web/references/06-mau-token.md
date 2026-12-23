@@ -240,10 +240,11 @@ Theme `hc` là bộ giá trị semantic thứ ba, sinh từ cùng thang. Giá tr
 
 - **Mô hình 2 lớp** (HIG Materials 2025–2026 · C): lớp **Nội dung** (văn bản, danh sách, thẻ, bảng, media) luôn dùng bề mặt đặc hoặc vật liệu tiêu chuẩn; lớp **Chức năng nổi** (thanh điều hướng, toolbar, sidebar nổi, popover, sheet) mới được dùng kính. Ngoại lệ duy nhất ở lớp nội dung: control tương tác thoáng qua chỉ trong lúc đang kéo/chạm (vd núm slider/toggle).
 - **2 biến thể**:
-  - **Regular** (gợi ý mờ 20–40px, nền 60–80%, bão hoà 1.2–1.5×): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar hoặc nền phức tạp.
+  - **Regular** (mờ 12–20px, nền 50–60%, bão hoà 1.8× ở Sáng, 1.4× ở Tối, viền sáng 1px): dùng cho bề mặt có chữ, thanh điều hướng, popover, sidebar hoặc nền phức tạp.
   - **Clear** (gợi ý mờ 8–16px, nền 20–40%): **chỉ** dùng trên ảnh / video / bản đồ giàu hình ảnh; khi nền dưới sáng, cân nhắc thêm lớp làm tối (`dimming layer`) ~35% đen (HIG · C).
+- **Số ở trên là số đo của mình (23/12/2026, HIG không cho số)**: nền trên 65% không còn thấy nội dung trôi bên dưới, dưới 45% chữ tụt khỏi 4.5:1. Nền sau chữ đổi theo từng vị trí cuộn nên phải đo cả đường cuộn: `node scripts/chup-do/do-kinh.mjs <trang>` (Sàn: chữ 4.5:1, icon 3:1 ở vị trí xấu nhất). Khung thử có sẵn: `so-do-may.md`.
 - **Kỷ luật kính**: cấm xếp kính chồng kính (`backdrop-filter` lồng nhau); không sơn nền đặc che hiệu ứng mép cuộn dưới thanh kính; chữ & icon trên kính mặc định đơn sắc tự đảo theo độ sáng nền (kiểm cả vị trí nghỉ đầu trang); muốn nhấn hành động chính trên kính thì tô **nền nút** (≤ 1–2 nút), không tô màu chữ/icon hàng loạt.
-- **Fallback trợ năng & bẫy trình duyệt**: `prefers-contrast: more` → nền đặc + viền rõ; `prefers-reduced-motion` → tắt hiệu ứng biến hình/khúc xạ; **bẫy**: `prefers-reduced-transparency` chỉ có trên Chromium (chạy ở Chrome/Electron và Tauri Windows, **không** chạy trên Safari/WebKit/Tauri macOS–Linux → luôn gắn fallback theo `prefers-contrast: more` hoặc đọc cờ OS native).
+- **Fallback trợ năng & bẫy trình duyệt**: Safari không vẽ `backdrop-filter: url(#…)` (kính bẻ cong), luôn khai `blur()` trước; thanh đổi cỡ thì gỡ bộ lọc `url()` tới khi đứng yên, không thì lộ bóng cỡ cũ; `prefers-contrast: more` → nền đặc + viền rõ; `prefers-reduced-motion` → tắt hiệu ứng biến hình/khúc xạ; **bẫy**: `prefers-reduced-transparency` chỉ có trên Chromium (chạy ở Chrome/Electron và Tauri Windows, **không** chạy trên Safari/WebKit/Tauri macOS–Linux → luôn gắn fallback theo `prefers-contrast: more` hoặc đọc cờ OS native).
 
 ## 9. Bo góc · độ cao · z-index
 

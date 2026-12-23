@@ -3,12 +3,13 @@
 // focus có bị header / thanh dính che không. Dùng cho lượt C (bàn phím + trình đọc màn hình) của 11 §4 — máy chỉ đo
 // phần đo được; nghe tên / vai trò bằng trình đọc thật vẫn là việc của người chấm.
 //
-//   node ban-phim.mjs <url> [--phien phien.json] [--kho 1440] [--tab 40] [--out DIR] [--anh 4] [--json]
+//   node ban-phim.mjs <url | file.html> [--phien phien.json] [--kho 1440] [--tab 40] [--out DIR] [--anh 4] [--json]
 //
 // Ra: bảng các bước Tab + report-ban-phim.json + ảnh focus-NN.jpg (--anh bước đầu tiên có vòng focus, rải đều).
 // Exit: 0 không lỗi Sàn · 1 có lỗi Sàn (focus không thấy / bị che / bẫy focus / phần tử không tên) · 2 sai tham số.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Browser, sleep } from './lib/cdp.mjs';
 import { docPhien, moTab, choXong } from './lib/phien.mjs';
 
@@ -23,8 +24,9 @@ const soAnh = Number(flag('anh', '4'));
 const asJson = has('json');
 const choHet = flag('cho-het', '.animate-pulse,[aria-busy=true]');
 const choMs = Number(flag('cho-ms', '20000'));
-const url = args[0];
-if (!url || !/^https?:\/\//.test(url)) { console.error('dùng: node ban-phim.mjs <url> [--phien f] [--kho 1440] [--tab 40] [--out DIR]'); process.exit(2); }
+let url = args[0];
+if (url && !/^https?:\/\//.test(url)) { const [tep, tv] = url.split(/\?(.*)/s); if (existsSync(tep)) url = pathToFileURL(resolve(tep)).href + (tv ? '?' + tv : ''); }
+if (!url || !/^(https?|file):\/\//.test(url)) { console.error('dùng: node ban-phim.mjs <url | file.html> [--phien f] [--kho 1440] [--tab 40] [--out DIR]'); process.exit(2); }
 const phien = docPhien(phienFile);
 const H = { 1440: 900, 1280: 800, 768: 1024, 390: 844 }[kho] || 900;
 mkdirSync(outDir, { recursive: true });
@@ -42,13 +44,13 @@ const PROBE = `(() => {
   const ring = focusSig !== restSig && (ow > 0 || cs.boxShadow !== 'none' || cs.borderColor !== cr.borderColor);
   // vòng bị khung cha overflow cắt (thử thật 27/11: tab gạch chân trong khung overflow-x-auto — máy cũ báo 'vòng ✓')
   let vongCat = false;
-  if (ring) { const e = (ow ? ow + Math.max(0, parseFloat(cs.outlineOffset) || 0) : 0) + (cs.boxShadow !== 'none' && !/inset/.test(cs.boxShadow) ? 3 : 0); for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) { const qc = getComputedStyle(q); if (qc.overflowX !== 'visible' || qc.overflowY !== 'visible') { const qr = q.getBoundingClientRect(); vongCat = r.top - e < qr.top - 1 || r.bottom + e > qr.bottom + 1 || r.left - e < qr.left - 1 || r.right + e > qr.right + 1; break; } } }
+  if (ring) { const e = (ow ? Math.max(0, ow + (parseFloat(cs.outlineOffset) || 0)) : 0) + (cs.boxShadow !== 'none' && !/inset/.test(cs.boxShadow) ? 3 : 0); for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) { const qc = getComputedStyle(q); if (qc.overflowX !== 'visible' || qc.overflowY !== 'visible') { const qr = q.getBoundingClientRect(); vongCat = r.top - e < qr.top - 1 || r.bottom + e > qr.bottom + 1 || r.left - e < qr.left - 1 || r.right + e > qr.right + 1; break; } } }
   // WCAG 2.5.3 nhãn trong tên: aria-label phải chứa chữ nhìn thấy
   const seen = (el.innerText || '').trim().replace(/\\s+/g, ' ');
   const al = (el.getAttribute('aria-label') || '').trim();
   // chỉ áp cho nút / link có nhãn là chữ; ô chọn (combobox / listbox / select) hiện GIÁ TRỊ, không phải nhãn → bỏ;
   // từ viết tắt avatar (≤ 3 chữ hoa) không tính là nhãn (thử thật 27/11)
-  const coGiaTri = /^(combobox|listbox|spinbutton|slider|textbox|searchbox)$/.test(el.getAttribute('role') || '') || /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName) || el.hasAttribute('aria-haspopup') && /listbox/.test(el.getAttribute('aria-haspopup'));
+  const coGiaTri = /^(combobox|listbox|spinbutton|slider|textbox|searchbox|region|group|dialog)$/.test(el.getAttribute('role') || '') || /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName) || el.hasAttribute('aria-haspopup') && /listbox/.test(el.getAttribute('aria-haspopup'));
   const tuGoc = (el.innerText || '').split(/[^\\p{L}\\d]+/u).filter((w) => w.length >= 2 && !/^[\\p{Lu}\\d]{1,3}$/u.test(w));
   const lechTen = al && !coGiaTri && tuGoc.length && tuGoc.some((w) => !al.toLowerCase().includes(w.toLowerCase())) ? seen.slice(0, 30) : '';
   // vòng nằm trên phần tử con / cha bọc (focus-within) cũng tính

@@ -3,6 +3,48 @@
 // vùng bấm nhỏ (qđ 1: 24 chuột / 44 cảm ứng; ngoại lệ khoảng cách WCAG 2.5.8) · trạng thái theme.
 // Hiệu chỉnh 27/11 sau thử thật omni-flow: bỏ link "Bỏ qua điều hướng" 1x1 (ẩn tới khi focus), chữ viết tắt trong avatar
 // (≤ 3 ký tự hoa cạnh tên đầy đủ) tách riêng, vùng bấm nhỏ chia "sát nhau" (trượt 2.5.8) / "đủ khoảng cách" (đạt 2.5.8).
+
+/** Chữ đè lên chữ trong khung nhìn (chạy ở từng màn cuộn). Thử thật 23/12: khối cao cố định 32px, ba danh sách đè nhau mà mọi phép đo khác vẫn sạch.
+ *  Bỏ qua: chữ bị cắt bởi overflow, sr-only, SVG, và chữ nằm dưới lớp có nền đặc (menu, thanh dính). */
+export function chuChong() {
+  const doc = document.documentElement, o = [], mau = []; let so = 0;
+  const dac = (el) => { const c = getComputedStyle(el), m = c.backgroundColor.match(/[\d.]+/g) || []; return c.backgroundImage !== 'none' || (c.backgroundColor !== 'transparent' && (m.length < 4 || +m[3] >= 0.9)); };
+  // uiux-web 23/12: chữ trôi dưới thanh kính (backdrop-filter) là chủ ý; đọc được hay không do do-kinh.mjs đo
+  const kinh = (el) => { const f = getComputedStyle(el); return /blur|url/.test(f.backdropFilter || f.webkitBackdropFilter || ''); };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (let n = tw.nextNode(); n && o.length < 1500; n = tw.nextNode()) {
+    const t = n.nodeValue.trim().replace(/\s+/g, ' '), el = n.parentElement;
+    if (t.length < 2 || !el || el.closest('svg, script, style, noscript, template, option, .sr-only')) continue;
+    let cat = { l: 0, t: 0, r: innerWidth, b: innerHeight }, an = getComputedStyle(el).visibility !== 'visible';
+    for (let p = el; p && p !== doc && !an; p = p.parentElement) {
+      const c = getComputedStyle(p);
+      if (+c.opacity === 0 || c.clipPath === 'inset(50%)' || /rect\(0/.test(c.clip)) an = true;
+      if (p !== document.body && c.display !== 'inline' && (c.overflowX !== 'visible' || c.overflowY !== 'visible')) { const r = p.getBoundingClientRect(); cat = { l: Math.max(cat.l, r.left), t: Math.max(cat.t, r.top), r: Math.min(cat.r, r.right), b: Math.min(cat.b, r.bottom) }; }
+    }
+    if (an) continue;
+    rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) { // bỏ 20% trên dưới: phần thừa của chiều cao dòng
+      const h = r.height * 0.2, x = { el, t, l: Math.max(r.left, cat.l), t0: Math.max(r.top + h, cat.t), r: Math.min(r.right, cat.r), b: Math.min(r.bottom - h, cat.b) };
+      if (x.r - x.l >= 6 && x.b - x.t0 >= 3) o.push(x);
+    }
+  }
+  // mép mờ trên của khung điện thoại không nhận chuột nên elementsFromPoint không thấy: phần đặc (70%) coi như che
+  const mep = [...document.querySelectorAll('.mh > .mep.tren')].filter((e) => +getComputedStyle(e).opacity > 0.5).map((e) => e.getBoundingClientRect());
+  const da = new Set();
+  for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) {
+    const a = o[i], b = o[j], l = Math.max(a.l, b.l), r = Math.min(a.r, b.r), t = Math.max(a.t0, b.t0), d = Math.min(a.b, b.b);
+    if (r - l < 6 || d - t < 0.3 * Math.min(a.b - a.t0, b.b - b.t0) || (a.el === b.el && a.t === b.t)) continue;
+    if (!!a.el.closest('.cuon') !== !!b.el.closest('.cuon') && mep.some((m) => (t + d) / 2 < m.top + m.height * 0.7 && (l + r) / 2 > m.left && (l + r) / 2 < m.right)) continue;
+    const k = `"${a.t.slice(0, 28)}" đè "${b.t.slice(0, 28)}"`; if (da.has(k)) continue;
+    const chong = document.elementsFromPoint((l + r) / 2, (t + d) / 2), ia = chong.indexOf(a.el), ib = chong.indexOf(b.el);
+    if (ia < 0 || ib < 0) continue;
+    const duoi = Math.max(ia, ib);
+    if (chong.slice(0, duoi).some((x) => !x.contains(chong[duoi]) && (dac(x) || kinh(x)))) continue;
+    da.add(k); so++; if (mau.length < 4) mau.push(k);
+  }
+  return { so, mau };
+}
+
 export function doUiux(coarse) {
   const W = innerWidth, H = innerHeight;
   const doc = document.documentElement;

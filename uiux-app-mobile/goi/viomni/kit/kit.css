@@ -5,8 +5,8 @@
    Kính (--a-glass) CHỈ: thanh tab, thanh trên khi cuộn, thanh chọn nhiều. Menu / popover / sheet: nền đặc.
    Lịch sử: bảng màu cũ (#0159DB nhấn, Tối ánh xanh) bỏ 26/11; giá trị nay sinh từ code bằng scripts/sync-kit-tokens.py. */
 /* === token:start === */
-/* SINH BỞI scripts/sync-kit-tokens.py (2026-12-16) — ĐỪNG SỬA TAY khối này; code đổi thì chạy lại script.
-   Nguồn: omni-flow-app origin/main @ 89ce79fe (2026-12-16)
+/* SINH BỞI scripts/sync-kit-tokens.py (2026-12-21) — ĐỪNG SỬA TAY khối này; code đổi thì chạy lại script.
+   Nguồn: omni-flow-app HEAD @ e78c0f70 (2026-12-20)
    File: omni_colors.dart, omni_spacing.dart, omni_typography.dart, omni_motion.dart, omni_feature_tones.dart, omni_label_colors.dart, omni_glass.dart, omni_segmented.dart, omni_liquid_fab.dart, message_bubble.dart, message_composer.dart, message_composer_parts.dart
    --oc-*  = OmniColors nguyên bản · --a-* = vai trong kit (Sáng/Tối) · --t-* = OmniType / OmniChatType
    --sp-* OmniSpacing · --r-* OmniRadius · --ic-* OmniIconSize · --dur-* / --ease-* OmniDuration / OmniCurves

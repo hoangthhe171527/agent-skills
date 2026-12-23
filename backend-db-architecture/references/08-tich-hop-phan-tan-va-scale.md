@@ -49,6 +49,11 @@ Khi App B (VD: LMS) nhận dữ liệu từ App A (VD: Quản lý / ERP / Cổng
      - Thử chèn `event_id` vào bảng/collection `inbox_processed_events` (có `UNIQUE(event_id)`). Nếu đã tồn tại → bỏ qua an toàn (`ACK`)!
      - Áp dụng cập nhật lên Local Read-Model (`lms_enrollments` / `lms_learners`) kèm kiểm tra **`occurred_at` / `event_version`** để chống **Out-of-Order Events** (sự kiện cũ tới sau không ghi đè sự kiện mới hơn!).
    - Xử lý thất bại nhiều lần (poison message) → đẩy sang **Dead-Letter Queue (DLQ)** + cảnh báo vận hành để xử lý lại không tắc hàng đợi.
+3. **Trên Laravel:**
+   - `config/queue.php` đặt `'after_commit' => true`: job, listener chạy queue, mail, notification và broadcast chờ transaction commit; rollback thì bị bỏ.
+   - Cờ đó **không** áp cho listener đồng bộ và lời gọi `Http::` nằm trong `DB::transaction()`. Đưa chúng ra ngoài, hoặc bọc `DB::afterCommit()`.
+   - `after_commit` vẫn mất sự kiện nếu tiến trình chết ngay sau commit. Sự kiện không được phép mất thì ghi outbox trong cùng transaction.
+   - `catch` rỗng trong listener / job làm queue tưởng đã xong nên không thử lại. Phải `report($e)` rồi `throw`, hoặc ghi rõ vì sao bỏ qua được đúng loại lỗi đó.
 
 ---
 

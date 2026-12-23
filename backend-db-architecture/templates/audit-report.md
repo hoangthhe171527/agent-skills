@@ -3,7 +3,7 @@
 - **Ngày đánh giá:** `YYYY-MM-DD`
 - **Phạm vi kiểm tra:** `<Danh sách repo / app / service / DB>`
 - **Công nghệ hiện tại:** `<Runtime / Framework · PostgreSQL / MongoDB / Redis · Broker>`
-- **Kết quả tổng hợp:** `Cổng <CHẶN|SỬA|ĐẠT> · Q <0–100> (<k>/12 tiêu chí) · <n>×P0 · <n>×P1 (Sàn <n>) · <n>×P2 · <n>×P3`
+- **Kết quả tổng hợp:** `Cổng <CHẶN|SỬA|CHƯA ĐỦ|ĐẠT> · Q <0–100> (<k>/12 tiêu chí, chưa kiểm: <A..>) · <n>×P0 · <n>×P1 · <n>×P2 · <n>×P3 · vi phạm Sàn: <n>`
 
 ---
 
@@ -26,7 +26,10 @@
 
 ## 3. Bảng Điểm 12 Trục Kiến trúc (`score-audit.mjs`)
 
-*(Dán bảng Markdown xuất ra từ `node scripts/score-audit.mjs findings.json --markdown`)*
+*(Dán bảng Markdown xuất ra từ `node scripts/score-audit.mjs findings.json --repo <repo> --markdown`; cột cuối là bằng chứng của từng trục)*
+
+- **Độ phủ quét máy:** `<status>` · `<scanned>/<codeFiles>` file code · phần chưa soi: `<khu vực hoặc ngôn ngữ; ghi 'không có' nếu đủ>`
+- **Ứng viên đã loại vì báo nhầm:** `<MÃ: số chỗ, lý do>`
 
 ---
 

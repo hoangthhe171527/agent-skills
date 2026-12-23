@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" data-kho="1440" data-state="ready" data-mode="so-sanh" data-mark="on">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>{{ten}}</title>
+<!-- Ghép bởi uiux-web/scripts/dung-artifact.mjs: sửa file thân màn rồi ghép lại, không sửa tay file này.
+     Tham số URL để chụp: ?kho=1440|768|390 &theme=light|dark &state=ready|loading|empty|error|denied &mode=so-sanh|de-xuat &mark=on|off -->
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+<style>
+{{css}}
+/* ===== Khung so sánh ===== */
+.ks { background: var(--surface-1); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 16px; }
+.ks > strong { font-size: 14px; margin-right: 4px; } .ks label { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; } .ks label input { width: 16px; height: 16px; margin: 0; accent-color: var(--action); }
+.ks .seg { flex-wrap: wrap; } @media (max-width: 599px) { .kw.kw { padding: 0 0 16px; } .kg, .kh { padding: 0 12px; } .kv.kv { border: 0; border-radius: 0; } }
+.kw { padding: 16px; display: grid; gap: 16px; max-width: 1920px; margin: 0 auto; }
+.kg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; } .kg section { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; } .kg h2 { font-size: 14px; line-height: 20px; margin-bottom: 4px; } .kg ol { padding-left: 20px; } .kg li + li { margin-top: 4px; }
+.kp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; } [data-mode="de-xuat"] .kp { grid-template-columns: minmax(0, 1fr); } [data-mode="de-xuat"] .kp > [data-pane="cu"] { display: none; } @media (max-width: 899px) { .kp { grid-template-columns: minmax(0, 1fr); } }
+.kh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; } .kh h2 { font-size: 14px; line-height: 20px; flex: none; } .kv { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); } .kf { transform-origin: 0 0; margin-inline: auto; }
+.st-ready, .st-loading, .st-empty, .st-error, .st-denied, .st-thieu { display: none; } [data-state="ready"] .st-ready, [data-state="loading"] .st-loading, [data-state="empty"] .st-empty, [data-state="error"] .st-error, [data-state="denied"] .st-denied { display: grid; gap: 14px; } .screen[data-thieu] .st-thieu { display: block; }
+.st-thieu { margin: 24px; padding: 48px 24px; text-align: center; color: var(--ink-muted); border: 1px dashed var(--line-strong); border-radius: 12px; }
+[data-mark="on"] :is([data-them], [data-giu]) { position: relative; outline: 2px dashed var(--info); outline-offset: 3px; } [data-mark="on"] [data-giu] { outline: 2px solid var(--success); }
+[data-mark="on"] :is([data-them], [data-giu])::after { position: absolute; top: -12px; right: 8px; z-index: 5; padding: 0 8px; border-radius: 4px; font: 600 12px/18px var(--font); white-space: nowrap; background: var(--info-tint); color: var(--info-ink); content: "Khối thêm"; } [data-mark="on"] [data-giu]::after { background: var(--success-tint); color: var(--success-ink); content: "Giữ " attr(data-giu); }
+[data-mark="on"] :is(th, td):is([data-them], [data-giu]) { outline-offset: -3px; } [data-mark="on"] :is(th, td):is([data-them], [data-giu])::after { position: static; margin-left: 6px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{icons}}</svg>
+<header class="ks" role="toolbar" aria-label="Điều khiển so sánh"><strong>{{ten}}</strong>
+  <div class="seg" role="group" aria-label="Chế độ" data-set="mode"><button type="button" data-v="so-sanh">Đang chạy | Đề xuất</button><button type="button" data-v="de-xuat">Chỉ đề xuất</button></div>
+  <div class="seg" role="group" aria-label="Khổ màn" data-set="kho"><button type="button" data-v="1440">1440</button><button type="button" data-v="768">768</button><button type="button" data-v="390">390</button></div>
+  <div class="seg" role="group" aria-label="Giao diện" data-set="theme"><button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button></div>
+  <div class="seg" role="group" aria-label="Trạng thái" data-set="state"><button type="button" data-v="ready">Có dữ liệu</button><button type="button" data-v="loading">Đang tải</button><button type="button" data-v="empty">Trống</button><button type="button" data-v="error">Lỗi</button><button type="button" data-v="denied">Không quyền</button></div>
+  <label><input type="checkbox" id="mark" checked> Đánh dấu</label>
+</header>
+<div class="kw">
+  <div class="kg">{{giu}}{{chot}}</div>
+  <div class="kp">{{cu}}{{moi}}</div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, q = new URLSearchParams(location.search), toi = matchMedia('(prefers-color-scheme: dark)');
+  const ok = { kho: ['1440', '768', '390'], theme: ['light', 'dark'], state: ['ready', 'loading', 'empty', 'error', 'denied'], mode: ['so-sanh', 'de-xuat'] };
+  let chon = false; const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  function fit() {
+    const kho = Number(root.dataset.kho);
+    $$('.kv').forEach((v) => { const f = v.firstElementChild; f.style.width = kho + 'px'; const s = Math.min(1, v.clientWidth / kho); f.style.transform = s < 1 ? `scale(${s})` : ''; v.style.height = Math.ceil(f.offsetHeight * s) + 2 + 'px'; });
+  }
+  function sync() {
+    $$('.seg[data-set]').forEach((g) => $$('button', g).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === root.dataset[g.dataset.set]))));
+    $$('.screen').forEach((s) => s.toggleAttribute('data-thieu', !s.querySelector('.st-' + root.dataset.state))); fit();
+  }
+  function dat(k, v) { if (ok[k].includes(v)) { root.dataset[k] = v; if (k === 'theme') chon = true; sync(); } }
+  toi.addEventListener('change', () => { if (!chon) { root.dataset.theme = toi.matches ? 'dark' : 'light'; sync(); } });
+  if (!document.querySelector('.kp > [data-pane="cu"]')) { root.dataset.mode = 'de-xuat'; document.querySelector('[data-set="mode"]').remove(); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.seg button, .strip button'); if (b) { const g = b.closest('.seg, .strip'); if (g.dataset.set) dat(g.dataset.set, b.dataset.v); else $$('button', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }
+    const t = e.target.closest('.tabs button'); if (t) $$('button', t.parentElement).forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    const c = e.target.closest('.chip button'); if (c) c.closest('.chip').remove();
+    if (e.target.closest('.screen a[href="#"]')) e.preventDefault();
+  });
+  const mark = document.getElementById('mark'); mark.addEventListener('change', () => { root.dataset.mark = mark.checked ? 'on' : 'off'; });
+  if (innerWidth < 600) root.dataset.kho = '390'; else if (innerWidth < 1000) root.dataset.kho = '768'; // mở trên điện thoại / chụp --kho 390: vẽ đúng khổ, không thu nhỏ bản 1440
+  for (const k of Object.keys(ok)) if (q.has(k)) dat(k, q.get(k)); if (q.get('mark') === 'off') { mark.checked = false; root.dataset.mark = 'off'; }
+  const ro = new ResizeObserver(() => requestAnimationFrame(fit)); $$('.kv, .kf').forEach((el) => ro.observe(el)); sync();
+})();
+</script>
+</body>
+</html>
